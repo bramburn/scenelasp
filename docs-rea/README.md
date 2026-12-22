@@ -12,7 +12,7 @@ installer run was performed by the user between two machine snapshots.
 ```
 docs-rea/           investigation write-ups (this folder)
 tools/snapshot.ps1  the PowerShell snapshot script used for 01-install-diff.md
-                    (takes -Label before|after, optional -Root)
+                    (takes -Label before|after, optional -Root and -InstallerPath)
 .gitignore          excludes snapshot evidence, binaries, dumps and OS junk
 ```
 

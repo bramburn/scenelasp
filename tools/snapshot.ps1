@@ -5,7 +5,8 @@
 #>
 param(
   [Parameter(Mandatory=$true)][string]$Label,
-  [string]$Root = 'C:\Users\nitr0\install-snapshots\scene2019-2019.0.0.1457'
+  [string]$Root = 'C:\Users\nitr0\install-snapshots\scene',
+ [string]$InstallerPath = ''
 )
 
 $ErrorActionPreference = 'Continue'
@@ -25,6 +26,11 @@ $t0 = [DateTime]::UtcNow
 "[$Label] snapshot start (UTC): $($t0.ToString('o'))"
 
 # ---------- 1. Metadata ----------
+$instSha = ''; $instSize = ''
+if ($InstallerPath -and (Test-Path -LiteralPath $InstallerPath)) {
+ $instSha = (Get-FileHash -Algorithm SHA256 -LiteralPath $InstallerPath).Hash
+ $instSize = (Get-Item -LiteralPath $InstallerPath).Length
+}
 $meta = [ordered]@{
   label            = $Label
   started_utc      = $t0.ToString('o')
@@ -36,8 +42,9 @@ $meta = [ordered]@{
   os               = (Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber,OSArchitecture,InstallDate | ForEach-Object { "$($_.Caption) | $($_.Version) | build $($_.BuildNumber) | $($_.OSArchitecture) | installed $($_.InstallDate)" })
   tz               = (Get-TimeZone | ForEach-Object { "$($_.Id) ($($_.BaseUtcOffset))" })
   free_bytes_C     = (Get-PSDrive C).Free
-  installer_sha256 = '7AD84BF23A94AB37CFBC37819BE53014BA642EF39D2C65FE15CCD67F75330081'
-  installer_size   = 1426622072
+ installer_path = $InstallerPath
+ installer_sha256 = $instSha
+  installer_size   = $instSize
 }
 ($meta.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join "`r`n" | Set-Content -Path (Join-Path $out 'metadata.txt') -Encoding UTF8
 
