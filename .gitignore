@@ -1,0 +1,64 @@
+# --- OS / shell junk ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+System Volume Information/
+.DS_Store
+._*
+
+# --- Editors / IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.suo
+*.user
+
+# --- Install snapshot evidence (machine-specific, large, contains registry dumps) ---
+snapshots/
+install-snapshots/
+scene20*/
+before/
+after/
+reg/
+fs/
+sys/
+
+# --- Analyzed binaries and installers (never commit vendor/crack payloads) ---
+*.exe
+*.dll
+*.msi
+*.cab
+*.v2c
+*.sys
+*.ocx
+
+# --- Raw analysis output / dumps ---
+*.reg
+*.hive
+*.tsv
+*.csv
+*.log
+*.dmp
+*.core
+*.pdb
+*.idb
+*.i64
+*.gpr
+*.rep
+*.rzdb
+
+# --- Misc local artefacts ---
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+tmp/
+*.tmp
+dist/
+build/
+out/
