@@ -1,0 +1,115 @@
+# scenelasp — environment & status notes
+
+Created: 2026-12-22. Last updated: 2026-12-22 23:45 UTC.
+
+## Host / toolchain
+
+| Item | Value |
+|---|---|
+| Host | `KAPS_I7`, Windows 11 Pro 10.0.26300 (64-bit), user `nitr0` (admin) |
+| Repo | `C:\dev\scenelasp` (GitHub `bramburn/scenelasp`, `main`) |
+| REA | `rea-agents` 7.2.0, MCP tools `mcp_rea_*`; CLI via `node C:/Users/nitr0/AppData/Local/npm-cache/_npx/9b9809298fe40d2c/node_modules/rea-agents/scripts/rea.mjs <cmd> <target> --format json` |
+| Ghidra provider | Ghidra 12.2 PUBLIC (`GHIDRA_INSTALL_DIR=C:\dev\tools\ghidra_12.2_PUBLIC`, `JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot`) |
+| Zword | 0.2.3 at `C:\dev\zword` (`zword.exe`, `zword-mcp.exe`; **not on PATH**); skill `zword` at `C:\Users\nitr0\.agents\skills\zword\SKILL.md`; uses store `C:/Users/nitr0/zword/store`; not yet registered in `C:\Users\nitr0\.pi\agent\mcp.json` |
+| Snapshot script | `C:\Users\nitr0\install-snapshots\snapshot.ps1` (repo copy `tools/snapshot.ps1`); `-Label before\|after`, `-Root <dir>`, optional `-InstallerPath <file>` |
+| Helpers | `tools/snapshot_diff.py` (offline before/after diff), `tools/audit_docs.py`, `tools/verify_doc_hashes.py` |
+| Python | `C:\Users\nitr0\AppData\Local\Python\bin\python` (no PyYAML; stdlib only) |
+
+## Targets
+
+| Version | Installer | SHA-256 / size | Installed at |
+|---|---|---|---|
+| 2019.0.0.1457 | `C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\E1846_SCENE_2019.0.0.1457_wManual_x64_Setup.exe` | `7AD84BF23A94AB37CFBC37819BE53014BA642EF39D2C65FE15CCD67F75330081` / 1,426,622,072 B | `C:\Program Files\FARO\SCENE\` (flat; uninstalled 2026-12-22) |
+| 2027.0.1.17980 | `C:\Users\nitr0\Downloads\SCENE_2027.0.1.17980-Offline_Installer.iso` | TBD — to be recorded by the `after` snapshot (`-InstallerPath`); 13,727,154,176 B, mtime 2026-12-22 22:55 UTC | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (versioned subfolder; installation running at 23:37–23:41 UTC) |
+
+Downloaded 2019 HASP emulator (still on disk):
+`C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\hasp_windows_x64_79264.dll`
+— 2,435,584 B, SHA-256 `C0FED84CDFF3621B36C0C69C5DCF07B1C0ABD74C36D4720AAAFFF15349E92DC99`.
+
+## Pre-restart observations (2026-12-22 23:48 UTC)
+
+- User reported the SCENE 2027 installation is done and is restarting the host.
+  No `SCENE_2027.0.1.17980_Setup*` process was visible in the process list at 23:48 UTC.
+- HASP/Sentinel components were updated during the 2027 install:
+  `C:\Program Files (x86)\Common Files\Aladdin Shared\HASP\` now contains
+  `hasplms.exe` (14,331,112 B, mtime 2026-06-03), `hasplmv.exe` (4,185,832 B, 2026-06-03),
+  `haspvlib_79264.dll` (**806,632 B**, SHA-256 `5e6db66348c31c179c522ee695a8fb556e2e4fc3eb3a5a801f72c3e50a186d87`
+  at 23:48, vs 2019's 760,832 B / `55a11f…9f927`), `haspvlib_2147484.dll`
+  (727,272 B), `hasplm.ini`, `identity.db`, `name.db`, `help/`, `templates/`.
+- Running processes at 23:48: `hasplms.exe` (PID 2344, service session),
+  `hasplmv.exe` (9404, 13980, 17420), `Faro.Licensing.Server.exe` (7136, 110 MB).
+- Loose 2019 emulator DLL no longer present in
+  `C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\` at 23:48 — that
+  folder now contains only the 1,426,622,072 B installer; the 1,415,595,311 B
+  7z archive `HASP AND SCENE 2019.0.0.1457_kaps.7z` is still beside it. (The
+  emulator DLL was present earlier in the session; hash recorded in
+  `docs-rea/hasp-dll-comparison.md`.) Investigate after reboot whether the
+  installer deleted/moved it or it was removed by the user/AV.
+- `after` snapshot NOT yet taken — do it after reboot, once back at the desktop
+  and with SCENE closed, passing the ISO as `-InstallerPath`.
+
+## Snapshot state
+
+| Snapshot | Path | Taken | Notes |
+|---|---|---|---|
+| 2019 before | `C:\Users\nitr0\install-snapshots\scene2019-2019.0.0.1457\before\` | 2026-12-22T21:58:36Z | 47 files, 41.7 s; installer sha256/size recorded in `metadata.txt` |
+| 2019 after | `C:\Users\nitr0\install-snapshots\scene2019-2019.0.0.1457\after\` | 2026-12-22T22:28:35Z | 46 files, 56.1 s; 11 min after install (WindowsApps/background noise filtered in doc) |
+| 2027 before | `C:\Users\nitr0\install-snapshots\scene-new\before\` | started 2026-12-22T22:43:55Z | 46 files, 52.5 s; free C: 390,957,862,912 B; `installer_path` empty (no `-InstallerPath` passed); OS build 26300 |
+| 2027 after | `C:\Users\nitr0\install-snapshots\scene-new\after\` | **NOT TAKEN** | wait for installer processes to exit and SCENE to be closed, then run with `-InstallerPath` |
+
+Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadata.txt`,
+`evidence/raw/baseline-scene-new-before-vendor-paths.txt` (originals remain in
+`scene-new\before`).
+
+## Known pre-2027 residue (in `scene-new\before`)
+
+- `C:\Program Files\FARO` was removed by the 2019 uninstall; two MSI entries
+  remain: `FARO LS 1.1.703.0 (64bit)` `{01A0A63E-E622-47B3-BAE2-F7987112DDAB}` and
+  `SCENE Redistributable Package 2.0.19.1457 (64bit)` `{FE9849E5-9882-4161-86CE-A0BE509601C3}`
+  (both under `HKLM\SOFTWARE\WOW6432Node\...\Uninstall`).
+- Directories left: `C:\Program Files (x86)\Common Files\Aladdin Shared\HASP`,
+  `C:\ProgramData\FARO\SCENE`, `C:\ProgramData\SafeNet Sentinel\Sentinel LDK`,
+  `C:\Users\nitr0\AppData\Local\FARO\SCENE`, `C:\Windows\aksdrvsetup.log`.
+- `installed_apps.tsv` 135 lines at baseline (125 before 2019 → 137 after 2019).
+- Vendor-path probe non-ABSENT at baseline: `Aladdin Shared` (22:16:15),
+  `ProgramData\FARO` (22:42:08), `ProgramData\SafeNet Sentinel` (22:16:54).
+- No HASP service/driver, scheduled tasks, firewall rules or certificate changes.
+
+## Snapshot limitations (expected)
+
+- `HKLM\SECURITY` export exit=1 (`Access is denied`), `HKLM\SAM` 138-byte stub —
+  without backup privilege. Note in every diff doc; do not chase.
+- `.reg` exports are UTF-16LE (use `iconv -f UTF-16LE -t UTF-8` or `snapshot_diff.py`).
+- Ignore `WindowsApps\Deleted` churn and normal background app state between
+  snapshots when interpreting diffs.
+
+## Status
+
+1. [x] 2019 installation analysed (snapshots, install diff, HASP DLL comparison,
+   emulator analysis, `SCENE.exe` static profile + licensing chain).
+2. [x] Pre-2027 baseline snapshot `scene-new\before` taken.
+3. [ ] SCENE 2027.0.1.17980 installation finished (installer processes gone,
+   SCENE closed) — user reported done at 23:48 UTC; **restarting the PC**.
+4. [ ] `after` snapshot taken with `-InstallerPath` (post-reboot); installer hash/size recorded in `notes.md`.
+5. [ ] `tools/snapshot_diff.py` run → `evidence/raw/snapshot-diff-2027.json`;
+   `docs-rea/install-diff-2027.md` written; `install-report.md` updated.
+6. [ ] 2027 deep-dive workstreams (release exposure, hardening, `SCENE.exe`/`iQLib.dll`
+   deep-dive with Zword, licensing chain, plugin/API, data formats, update
+   channel, 2019-vs-2027 version diff).
+
+## docs-rea workstream status (2026-12-22)
+
+- [x] `docs-rea/install-diff-2019.md` — 2019 before/after snapshot diff
+- [x] `docs-rea/hasp-dll-comparison.md` — downloaded vs installed 2019 HASP DLL
+- [x] `docs-rea/hasp-emulator-analysis.md` — downloaded emulator DLL static analysis + `iQLib.dll` 22 ordinals
+- [x] `docs-rea/scene-exe-analysis-2019.md` — `SCENE.exe` 2019 PE profile + licensing chain
+- [ ] `docs-rea/install-diff-2027.md`
+- [ ] `docs-rea/release-exposure.md`
+- [ ] `docs-rea/scene-exe-hardening-2027.md`
+- [ ] `docs-rea/scene-exe-deepdive-2027.md`
+- [ ] `docs-rea/licence-chain-2027.md` (or update `hasp-*` docs)
+- [ ] `docs-rea/plugin-api.md`
+- [ ] `docs-rea/data-formats.md`
+- [ ] `docs-rea/update-channel.md`
+- [ ] `docs-rea/version-diff-2019-2027.md`
+- [x] Workspace scaffold + `tools/{snapshot_diff,audit_docs,verify_doc_hashes}.py`

@@ -1,7 +1,11 @@
-# 03 — Inside the downloaded "emulator" DLL
+# Downloaded HASP emulator DLL — static analysis (2019 package)
 
-Target: `C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\hasp_windows_x64_79264.dll`
-SHA-256 `C0FED84CDFF3621B36C0C69C5DCF07B1C0ABD74C36D4720AAAFF15349E92DC99`
+- Target: `C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\hasp_windows_x64_79264.dll`
+- SHA-256: `C0FED84CDFF3621B36C0C69C5DCF07B1C0ABD74C36D4720AAAFF15349E92DC99`
+- Date: 2026-12-22
+- Method: REA static inspection (PE parsers + Ghidra 12.2) and Python import/exports cross-checks; nothing executed
+- Evidence: REA evidence IDs below (session prefixes marked `…`); companion `hasp-dll-comparison.md`
+- Confidence: observed (tables/bytes); inferred (runtime behaviour, marked below)
 
 All facts below come from REA static inspection (PE parsers + Ghidra 12.2).
 Nothing was executed.
@@ -117,3 +121,13 @@ stubs). That step is optional and has not been performed.
 * hardening: `ev_48de355ca2de09ff6f1f5c92e44b3e9f63992d0239bf55291bfca868e96b5ac7`
 * Ghidra overview `ev_5c120f28…`, segments `ev_8621f352…`, strings `ev_ba35695b…`,
   procedures `ev_f817fe08…`, batch decompile `ev_42cbd7e5…`
+
+## Unknowns / next probes
+
+- Exact runtime return values (`hasp_get_info` vendor/feature data, `hasp_read`
+  licence bytes, `hasp_get_rtc` clock source) are inferred, not observed. A dynamic
+  harness (isolated VM / debugger) would be required; not performed.
+- The VM bodies in `SECTION.3` were not reversed; Ghidra's decompilation is
+  incoherent (out-of-image call targets).
+- Whether a newer SCENE 2027 package ships a changed emulator DLL is unknown
+  (pending install/package inspection).

@@ -1,4 +1,11 @@
-# 04 — `SCENE.exe` static analysis (and how its licensing chain works)
+# `SCENE.exe` static analysis — licensing chain (FARO SCENE 2019.0.0.1457)
+
+- Target: `C:\Program Files\FARO\SCENE\SCENE.exe` (2019 install; uninstalled 2026-12-22)
+- SHA-256: `a08a51e475adeebebffb59d8ca30c4210ade035a29e3a7eee1650827b26ad849`
+- Date: 2026-12-22
+- Method: REA static PE parsers (layout, hardening, imports, delay imports, resources, load-config, overlay, file strings) + independent Python PE cross-checks; Ghidra 12.2 attempted but did not complete (see below); nothing executed
+- Evidence: REA evidence IDs below; raw machine snapshots `C:\Users\nitr0\install-snapshots\scene2019-2019.0.0.1457\{before,after}\`
+- Confidence: observed (PE tables/resources/strings); inferred (functional picture)
 
 Target: `C:\Program Files\FARO\SCENE\SCENE.exe`
 
@@ -199,4 +206,19 @@ Cross-checks done in Python (not REA Evidence, same binary hashes):
 * `SCENE.exe` import table: 36 DLLs, 4,514 imports + 2 delay-load DLLs.
 * `iQLib.dll`: 40 import descriptors, including `hasp_windows_x64_79264.dll`
   imported purely by ordinal — 22 ordinals (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,22,23,24,25,69),
-  which resolve to the 22 functions listed in doc 03.
+  which resolve to the 22 functions listed in `hasp-emulator-analysis.md`.
+
+## Unknowns / next probes
+
+- **No decompiled `SCENE.exe` function bodies yet** for 2019: REA Ghidra 12.2
+  analysis did not finish inside the client request window (`search_strings` timeouts
+  on the 9 MB MFC image) and `rizin`/`objdump` were unavailable. Use Zword 0.2.3
+  (`C:\dev\zword\zword.exe`, skill `zword`) to decompile `SCENE.exe` and its
+  licence handlers (`find-string "ID_LICENSE_MANAGER"`, `callers`, `xrefs`, sweeps)
+  when revisiting this or the 2027 build.
+- The licence activation / update network endpoints were not located in 2019;
+  strings and imports of `iQLib.dll`/`FaroRUS.exe`/`libcef.dll` were not mined for
+  URLs in this pass.
+- No runtime execution of SCENE.exe or the HASP emulator was observed; the
+  activation dialogs, `HASP::getInstance` flows and returned licence values are
+  inferred from names/imports.

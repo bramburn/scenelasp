@@ -1,0 +1,88 @@
+{
+ "index_rows": [
+  {
+   "doc": "install-diff-2019.md",
+   "status": "done",
+   "exists": true
+  },
+  {
+   "doc": "hasp-dll-comparison.md",
+   "status": "done",
+   "exists": true
+  },
+  {
+   "doc": "hasp-emulator-analysis.md",
+   "status": "done",
+   "exists": true
+  },
+  {
+   "doc": "scene-exe-analysis-2019.md",
+   "status": "done",
+   "exists": true
+  }
+ ],
+ "docs": {
+  "hasp-dll-comparison.md": {
+   "bytes": 4784,
+   "title": "# HASP runtime DLL comparison (2019 package vs installed runtime)",
+   "registered_in_index": true,
+   "has_date": true,
+   "has_method": true,
+   "has_confidence_legend": true,
+   "has_unknowns_section": true,
+   "sha256_citations": 2
+  },
+  "hasp-emulator-analysis.md": {
+   "bytes": 7440,
+   "title": "# Downloaded HASP emulator DLL \u2014 static analysis (2019 package)",
+   "registered_in_index": true,
+   "has_date": true,
+   "has_method": true,
+   "has_confidence_legend": true,
+   "has_unknowns_section": true,
+   "sha256_citations": 1
+  },
+  "install-diff-2019.md": {
+   "bytes": 16205,
+   "title": "# What the installer changed \u2014 before/after snapshot diff (FARO SCENE 2019.0.0.1457)",
+   "registered_in_index": true,
+   "has_date": true,
+   "has_method": true,
+   "has_confidence_legend": true,
+   "has_unknowns_section": true,
+   "sha256_citations": 2
+  },
+  "scene-exe-analysis-2019.md": {
+   "bytes": 12170,
+   "title": "# `SCENE.exe` static analysis \u2014 licensing chain (FARO SCENE 2019.0.0.1457)",
+   "registered_in_index": true,
+   "has_date": true,
+   "has_method": true,
+   "has_confidence_legend": true,
+   "has_unknowns_section": true,
+   "sha256_citations": 1
+  }
+ },
+ "evidence_map_missing": [
+  "AGENTS.md",
+  "evidence/audit-docs-consistency.json",
+  "evidence/raw/baseline-scene-new-before-metadata.txt",
+  "evidence/raw/baseline-scene-new-before-vendor-paths.txt",
+  "evidence/raw/snapshot-diff-2019.json",
+  "install-report.md",
+  "tools/audit_docs.py",
+  "tools/snapshot.ps1",
+  "tools/snapshot_diff.py",
+  "tools/verify_doc_hashes.py"
+ ],
+ "sha256_unresolved": [
+  "55a11f8161bad49de4796e6b5099b61e2a98080acc609c98b0140e6b4189f927",
+  "7ad84bf23a94ab37cfbc37819be53014ba642ef39d2c65fe15ccd67f75330081",
+  "a08a51e475adeebebffb59d8ca30c4210ade035a29e3a7eee1650827b26ad849",
+  "b5465b128fcafabe66beb41d31cf0b1ea064c80104a3d1f06220392a939b51a4",
+  "c0fed84cdff3621b36c0c69c5dcf07b1c0abd74c36d4720aaaff15349e92dc99"
+ ],
+ "sha256_citations_total": 5,
+ "sha256_resolved_to_file": 0,
+ "hashed_files": 6752
+}

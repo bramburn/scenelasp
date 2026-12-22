@@ -1,4 +1,10 @@
-# 01 — What the installer actually changed (before / after snapshot diff)
+# What the installer changed — before/after snapshot diff (FARO SCENE 2019.0.0.1457)
+
+- Target: FARO SCENE `2019.0.0.1457` x64 installer, SHA-256 `7AD84BF23A94AB37CFBC37819BE53014BA642EF39D2C65FE15CCD67F75330081`
+- Date: 2026-12-22
+- Method: two full machine snapshots (`tools/snapshot.ps1`) + set diffs of `fs/*.tsv`, `sys/*` dumps and UTF-16LE registry exports (`tools/snapshot_diff.py`)
+- Evidence: `C:\Users\nitr0\install-snapshots\scene2019-2019.0.0.1457\{before,after}\` (external, not committed)
+- Confidence: observed unless marked derived/inferred
 
 Two full machine snapshots were taken of the same Windows 11 host, one before
 and one after the user ran the FARO SCENE 2019 installer, so that every change
@@ -255,3 +261,18 @@ powershell -ExecutionPolicy Bypass -File C:\Users\nitr0\install-snapshots\snapsh
 
 Per-root sorted path lists used for the diffs above were produced from the
 `fs\*.tsv` files (column 2 = full path); compare with `comm -13 before after`.
+
+---
+
+## Unknowns / next probes
+
+- **SCENE 2027.0.1.17980 install diff pending**: the pre-install baseline is
+  `C:\Users\nitr0\install-snapshots\scene-new\before` (taken 2026-12-22T22:43:55Z);
+  run `tools/snapshot.ps1 -Label after -Root C:/Users/nitr0/install-snapshots/scene-new
+  -InstallerPath "<installer>"` once the 2027 installer has finished and SCENE is closed,
+  then `python tools/snapshot_diff.py --root ...` and document the diff.
+- Transient installer artefacts (temp extraction dirs, the staged `.v2c`) were
+  already gone at `after` time; only `C:\Windows\aksdrvsetup.log` keeps their trace.
+- `HKLM\SAM` / `HKLM\SECURITY` could not be exported without backup privilege
+  (`export_log.txt`: exit 1 / 138-byte stub). No security-account or LSA-secret
+  change was verified; nothing in the installer suggests one.

@@ -1,4 +1,12 @@
-# 02 — HASP runtime DLL comparison
+# HASP runtime DLL comparison (2019 package vs installed runtime)
+
+- Targets:
+  - downloaded `hasp_windows_x64_79264.dll`, SHA-256 `C0FED84CDFF3621B36C0C69C5DCF07B1C0ABD74C36D4720AAAFF15349E92DC99`
+  - installed `C:\Program Files\FARO\SCENE\hasp_windows_x64_79264.dll`, SHA-256 `B5465B128FCAFABE66BEB41D31CF0B1EA064C80104A3D1F06220392A939B51A4`
+- Date: 2026-12-22
+- Method: REA static PE inspection (layout, exports, imports, resources, hardening, strings) plus independent Python PE table cross-checks; nothing executed
+- Evidence: `C:\Users\nitr0\install-snapshots\scene2019-2019.0.0.1457\{before,after}\`; companion deep-dive `hasp-emulator-analysis.md`
+- Confidence: observed (table facts); inferred (behaviour/role), marked below
 
 Two files share the exact name `hasp_windows_x64_79264.dll`:
 
@@ -58,3 +66,12 @@ failing everything else — looks like this. The folder name `…_kaps` (likely
   bypass) that must be placed next to `SCENE.exe` to replace the genuine file.
   It is *not* a legitimate copy of the runtime and should be treated as
   untrusted third-party software (unsigned, packer/VM obfuscated).
+
+## Unknowns / next probes
+
+- Runtime behaviour of either DLL was not observed (static analysis only).
+- The 2019 install was uninstalled before the 2027 install; a new comparison must
+  be run against the 2027 installed DLL and any loose DLL shipped/downloaded with
+  the 2027 package (pending installation completion).
+- Whether the 2027 package reuses the same SafeNet runtime version or ships an
+  updated `hasp_windows_x64_79264.dll` is unknown until then.
