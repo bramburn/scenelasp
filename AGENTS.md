@@ -172,7 +172,7 @@ ZS=/c/Users/nitr0/zword/store          # absolute, shared across calls and MCP
   `Autodesk\`, registry/AppData config) → `docs-rea/data-formats.md`
 - [x] Update channel / network strings (URLs/hosts/telemetry; static only)
   → `docs-rea/update-channel.md`
-- [ ] Update index/notes/changelog, run `python tools/audit_docs.py` and
+- [x] Update index/notes/changelog, run `python tools/audit_docs.py` and
   `python tools/verify_doc_hashes.py <doc>`, commit and push
 
 ## Blocker rule
