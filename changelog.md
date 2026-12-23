@@ -2,6 +2,64 @@
 
 All times UTC unless noted. Newest entries on top.
 
+## 2026-12-23 00:25 — SCENE.exe deep-dive, update channel, doc corrections
+
+- Added `docs-rea/scene-exe-deepdive-2027.md`: Zword decompilation of the
+ start-up licence gate (`0x1400bf260`), classic licence check /
+ `DlgLicenseManager` (`0x140031ab0`), HTML overlay licence dialog
+ (`0x1400b1eb0`), `window.sceneLicenseDialog.update`, the
+ `-forceSceneSeatLicense` test switch, CEF switch setup
+ (`0x1400eff60`, `0x1400f1280`), and named `iQ::UpdateChecker` exports
+ (`0x1401cc920`, `0x1401ccfd0`).
+- Added `docs-rea/update-channel.md`: static update/telemetry/crash URLs
+ (`newVersions.json`, `sendUsageData.json`, `crashHandlerV2.json`, Sentry
+ tags), licensing cloud/config endpoints, Loggly references, WebShare/Sphere
+ asset URLs and unresolved fragments, with scan limitations.
+- Corrected `docs-rea/licence-chain-2027.md` (LicensingTool file list, PDF name,
+ licensing endpoints section), `docs-rea/scene-exe-analysis-2027.md`
+ (`FARO.LGU.dll` is graphics, not licensing), and
+ `docs-rea/install-diff-2027.md` (2019 Aladdin HASP residue was updated in place,
+ not left untouched).
+- Registered deep-dive/update-channel docs in `docs-rea/README.md`; ticked
+ queue items in `AGENTS.md`, `notes.md`, `install-report.md`.
+
+## 2026-12-23 00:18 — Version diff 2019 → 2027 doc
+
+- Added `docs-rea/version-diff-2019-2027.md` (common/added/removed/size-changed
+  paths, removed/added modules, `SCENE.exe`/`iQLib.dll` import/export/licensing
+  changes, and `zword diff` explicitly recorded as blocked because the 2019
+  binaries were uninstalled and no static Inno extractor is installed).
+- Registered in `docs-rea/README.md`; ticked version-diff queue item in `AGENTS.md`.
+
+## 2026-12-23 00:17 — SCENE 2027 install diff + SCENE.exe profile docs
+
+- Added `docs-rea/install-diff-2027.md` (before/after snapshot diff,
+ filesystem/programs/registry/services/drivers, HASP/Sentinel runtime update,
+ ProgramData/user data and 2019 residue) and updated `install-report.md`.
+- Added `docs-rea/scene-exe-analysis-2027.md` (`SCENE.exe` PE layout/hardening/
+ signing, 445 resources, imports/exports, Zword strings/sweep, 2019 comparison).
+- Registered both docs in `docs-rea/README.md` index + evidence map; ticked the
+  snapshot/install-diff items in the `AGENTS.md` work queue.
+
+## 2026-12-23 00:15 — Licensing chain 2027 facts + doc
+
+- Collected read-only static licensing evidence for SCENE 2027.0.1.17980 into
+  `evidence/raw/licence-2027-facts.json` (46 targets): SHA-256, PE headers,
+  imports/exports (named + ordinal), version resources, DriverStore packages,
+  Sentinel LDK/Common Files store, InTouch Repository hash matches and vendor
+  XML feature/product tables.
+- Key observed changes vs 2019: `SCENE.exe`/`iQLib.dll` no longer statically
+  import any HASP/Sentinel DLL; `iQLib.dll` imports `Faro.Licensing.Standalone.dll`
+  (22 symbols); `haspvlib_79264.dll` is 806,632 B SHA-256 `5e6db663…186d87`;
+  InTouch Licensing Service ships Sentinel LDK 10.31/32.1 (THALES) alongside a
+  2019-era 7.90 copy in `LicensingTool`; vendor XML is unchanged (21,565 B,
+  137 features, vendor 79264/AZXYA); Sentinel LDK store has three identical
+  vendor dirs (87 files / 2,532 B).
+- Added `docs-rea/licence-chain-2027.md` with observed-vs-inferred labels and
+  Unknowns/next probes; registered in `docs-rea/README.md` and evidence map.
+- Saved pure-parser REA/Zword evidence for `SCENE.exe`/`iQLib.dll` under
+  `evidence/rea-2027/`.
+
 ## 2026-12-22 23:45 — Workspace aligned with fjdtrion conventions; ready for SCENE 2027 analysis
 
 - Studied `C:\dev\fjdtrion` workspace conventions (AGENTS.md ground rules,

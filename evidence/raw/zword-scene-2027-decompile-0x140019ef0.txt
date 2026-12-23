@@ -1,0 +1,1462 @@
+struct s_140019ef0_1 {
+    uint8_t pad_0[0x48];
+    uint32_t field_48;
+    uint8_t pad_4c[0x10];
+    uint32_t field_5c;
+};
+struct s_140019ef0_2 {
+    uint64_t field_0;
+    uint32_t field_8;
+    uint32_t field_c;
+};
+struct s_140019ef0_3 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+struct s_140019ef0_4 {
+    uint8_t pad_0[0x28];
+    uint64_t field_28;
+    uint64_t field_30;
+};
+struct s_140019ef0_5 {
+    struct s_140019ef0_5 *field_0;
+    uint8_t pad_8[0x10];
+    uint64_t field_18;
+    uint8_t field_20;
+};
+struct s_140019ef0_6 {
+    struct s_140019ef0_6 *field_0;
+    uint8_t pad_8[0x10];
+    uint64_t field_18;
+    uint8_t field_20;
+};
+struct s_140019ef0_7 {
+    uint64_t field_0;
+    uint8_t pad_8[0x38];
+    uint64_t field_40;
+};
+// assumes: microsoft_x64 at 539 calls with inferred arguments; 18 stores of stack arguments shown only as the arguments of their calls; saves of rbp, rbx, rsi, rdi, r12, r13, r14, r15, xmm6 not shown
+// name: vtable_140273dd8::vfunc_22 (inferred)
+uint64_t CAppApp::slot_22(uint8_t *rcx) {
+    extern uint64_t g_1403aa770, g_14026f9e0, g_14026b090, g_14026b098, g_14026a0a8, g_14026a0a0, g_1403aa800, g_1403aa7f8, g_1403aa7f0, g_1403aa7d8, g_1403aa7e8, g_14026ad38, g_14026ad30;
+    bool v5, v218;
+    uint8_t v57, v136, v145, v262;
+    uint32_t v38, v47, v56, v193, v194, v219;
+    uint64_t v3, v6, v8, v20, v21, v24, v26, v29, v48, v51, v59, v66, v69, v71, v73, v75, v77, v79, v81, v83, v85, v87, v88, v90, v92, v94, v96, v98, v115, v116, v128, v139, v141, v149, v150, v175, v184, v198, v199, v203, v207, v208, v209, v212, v213, v220, v223, v233, v237, v241, v245, v249, v256, v268, v269, v271;
+    LPCWSTR v187;
+    LPCWSTR v189;
+    const wchar_t *v13;
+    struct s_140019ef0_5 *v110;
+    struct s_140019ef0_6 *v124;
+    struct s_140019ef0_7 *v130;
+    uint32_t *v32;
+    uint32_t *v217;
+    uint32_t *v222;
+    uint64_t *v18;
+    uint64_t *v104;
+    uint64_t *v263;
+    uint8_t *v264;
+    *(uint32_t*)(rsp + 0x18) = 0;
+    uint64_t v1 = rcx == 0 ? 0 : (uint64_t)(rcx + 0x1c8);
+    g_1403aa770 = v1;
+    if ((uint8_t)sub_140034520(rcx + 0xd48, *(uint32_t*)(rcx + 0xcf0), *(uint64_t*)(rcx + 0xcf8)) /* arguments inferred */ == 0) return 0;
+    sub_14003f330(rcx) /* arguments inferred */;
+    sub_14003e630();
+    cv::ocl::useOpenCL();
+    SetDllDirectoryW(0);
+    uint64_t v2 = mi_new(0x10) /* arguments inferred */;
+    *(uint64_t*)(rsp + 8) = v2;
+    if (v2 == 0) {
+        v3 = 0;
+    } else {
+        v3 = sub_140014190(v2) /* arguments inferred */;
+    }
+    *(uint64_t*)(rsp + 0x20) = v3;
+    uint64_t v4 = *(uint64_t*)(mfc140u_ordinal_2212() + 0x10);
+    if ((uint8_t)LS_1_1::Module::internalInit(sub_140040120(), v4) /* arguments inferred */ == 0 || (uint32_t)iQ::AppObject::InitInstance(rcx) /* arguments inferred */ == 0 || (v6 = *(uint64_t*)(sub_140040120() + 0x10), *(uint64_t*)(mfc140u_ordinal_2212() + 0x18) = v6, (uint32_t)mfc140u_ordinal_2273() == 0)) {
+        v5 = 0;
+    } else {
+        mfc140u_ordinal_2178(0) /* arguments inferred */;
+        struct s_140019ef0_1 *v7 = (struct s_140019ef0_1 *)*(uint64_t*)(mfc140u_ordinal_2222() + 0x80);
+        if (v7 != 0) {
+            v7->field_5c = 0x2710;
+            v7->field_48 = 0;
+        }
+        mfc140u_ordinal_7673(rcx) /* arguments inferred */;
+        mfc140u_ordinal_7734(rcx) /* arguments inferred */;
+        ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0x60))(rcx + 0x1c8) /* arguments inferred */;  // virtual: iQ::AppInterface::migrateRegistrySettings
+        ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0x88))(rcx + 0x1c8, rsp - 0x520) /* arguments inferred */;  // virtual: iQ::AppInterface::getRegistryAppSettingsVerPath
+        iQ::RegKeys::setPrefix(rcx + 0xc60, rsp - 0x520, 0xffffffff80000001, 0) /* arguments inferred */;
+        iQ::RegKeys::setPrefix(rcx + 0xc98, rsp - 0x520, 0xffffffff80000002, 0) /* arguments inferred */;
+        v8 = mi_new(0x50) /* arguments inferred */;
+        *(uint64_t*)(rsp + 8) = v8;
+        if (v8 == 0) {
+            v8 = 0;
+        } else {
+            *(uint128_t*)v8 = 0;
+            *(uint32_t*)(v8 + 8) = 1;
+            *(uint32_t*)(v8 + 0xc) = 1;
+            *(uint64_t*)v8 = (uint64_t)&g_1402778b0;
+            uint64_t v9 = v8 + 0x10;
+            iQ::RegKeysAgent::RegKeysAgent(v9, rsp - 0x520, 0) /* arguments inferred */;
+            *(uint64_t*)v9 = (uint64_t)&g_140274d90;
+        }
+        *(uint64_t*)(rsp - 0x4d8) = v8 + 0x10;
+        *(uint64_t*)(rsp - 0x4d0) = v8;
+        sub_140017650(rcx + 0xcd0, rsp - 0x4d8) /* arguments inferred */;
+        struct s_140019ef0_2 *v10 = (struct s_140019ef0_2 *)*(uint64_t*)(rsp - 0x4d0);
+        if (v10 != 0) {
+            uint32_t v11 = v10->field_8;
+            v10->field_8 = v11 - 1;
+            if (v11 == 1) {
+                ((uint64_t (*)())*(uint64_t*)(v10->field_0))(v10) /* arguments inferred */;
+                uint32_t v12 = v10->field_c;
+                v10->field_c = v12 - 1;
+                if (v12 == 1) ((uint64_t (*)())*(uint64_t*)(v10->field_0 + 8))(v10) /* arguments inferred */;
+            }
+        }
+        if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+        mfc140u_ordinal_13545(rcx, L"FARO" /* 0x140276708 */) /* arguments inferred */;
+        free(*(uint64_t*)(rcx + 0xd8));
+        iQ::AppInterface::getAppNameWithAppendix(rcx + 0x1c8, rsp - 0x548) /* arguments inferred */;
+        *(uint64_t*)(rsp - 0x4b8) = (uint64_t)&g_14027399c;
+        v13 = (*(uint8_t*)(rsp - 0x528) != 0) ? *(uint64_t*)(rsp - 0x530) > 7 ? *(uint64_t*)(rsp - 0x548) : rsp - 0x548 : &g_14027399c;
+        *(uint64_t*)(rcx + 0xd8) = _wcsdup(v13);
+        if (*(uint8_t*)(rsp - 0x528) != 0) sub_140020e40(rsp - 0x548) /* arguments inferred */;
+        uint64_t v14 = iQ::CrashHandler::getInstance();
+        if ((uint8_t)iQ::CrashHandler::isHandlerStarted(v14) /* arguments inferred */ != 0) {
+            if (rcx[0xe40] != 0 || rcx[0xecd] != 0) iQ::CrashHandler::showCrashDialog(v14, 0) /* arguments inferred */;
+            uint64_t v15 = iQ::AppInterface::getLocale(rcx + 0x1c8, rsp - 0x548) /* arguments inferred */;
+            uint64_t v16 = iQ::Version::getAppVersion(g_14026f9e0) /* arguments inferred */;
+            uint64_t v17 = iQ::AppInterface::getAppNameWithAppendix(rcx + 0x1c8, rsp - 0x520) /* arguments inferred */;
+            iQ::CrashHandler::setDialogContext(v14, v17, v16, v15) /* arguments inferred */;
+            if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+            if (*(uint8_t*)(rsp - 0x528) != 0) sub_140020e40(rsp - 0x548) /* arguments inferred */;
+        }
+        mfc140u_ordinal_8159(rcx, 0xa) /* arguments inferred */;
+        ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0xd0))(rcx + 0x1c8, *(uint64_t*)(*(uint64_t*)(rsp + 0x20) + 8)) /* arguments inferred */;  // virtual: CAppApp::slot_26
+        sub_1400402c0(rcx) /* arguments inferred */;
+        *(uint128_t*)(rsp - 0x548) = 0;
+        *(uint64_t*)(rsp - 0x538) = 0;
+        iQ::SettingsService::getLanguagesInstallStatusStatic(rsp + 8, rsp - 0x548) /* arguments inferred */;
+        v18 = *(uint64_t **)(rsp + 8);
+        if (v18 == 0) {
+            *(uint128_t*)(rsp - 0x3c0) = 0;
+            *(uint64_t*)(rsp - 0x3b0) = 0;
+            uint64_t v19 = *(uint64_t*)(rsp - 0x540);
+            v20 = *(uint64_t*)(rsp - 0x3b8);
+            if (*(uint64_t*)(rsp - 0x548) != v19) {
+                v21 = *(uint64_t*)(rsp - 0x548) + 0x28;
+                while (true) {
+                    if (*(uint8_t*)(v21 + 0x28) == 0) {
+                        if (v20 == *(uint64_t*)(rsp - 0x3b0)) {
+                            sub_14000f8b0(rsp - 0x3c0, v20, v21) /* arguments inferred */;
+                            v20 = *(uint64_t*)(rsp - 0x3b8);
+                        } else {
+                            LS_1_1::String::String(v20, v21) /* arguments inferred */;
+                            v20 = *(uint64_t*)(rsp - 0x3b8) + 0x28;
+                            *(uint64_t*)(rsp - 0x3b8) = v20;
+                        }
+                    }
+                    if (v21 + 0x30 == v19) break;
+                    v21 = v21 + 0x58;
+                }
+            }
+            if ((uint64_t)(rcx + 0x1e0) != rsp - 0x3c0) {
+                int64_t v22 = (uint64_t)(((__int128)(int64_t)0x6666666666666667 * (__int128)(int64_t)(v20 - *(uint64_t*)(rsp - 0x3c0))) >> 64);
+                uint64_t v23 = (uint64_t)(v22 >> 4);
+                sub_14000ed60(rcx + 0x1e0, *(uint64_t*)(rsp - 0x3c0), (v23 >> 0x3f) + v23) /* arguments inferred */;
+            }
+            sub_140020cf0(rsp - 0x3c0) /* arguments inferred */;
+            v18 = *(uint64_t **)(rsp + 8);
+        }
+        if (v18 != 0) ((uint64_t (*)())*(uint64_t*)(*v18))(v18, 1) /* arguments inferred */;
+        v24 = *(uint64_t*)(rsp - 0x548);
+        if (v24 != 0) {
+            uint64_t v25 = *(uint64_t*)(rsp - 0x540);
+            if (v24 != v25) {
+                v26 = v24 + 0x28;
+                while (true) {
+                    if (*(uint8_t*)(v26 + 0x20) != 0) sub_140020e40(v26) /* arguments inferred */;
+                    if (*(uint8_t*)(v26 - 8) != 0) sub_140020e40(v26 - 0x28) /* arguments inferred */;
+                    if (v26 + 0x30 == v25) break;
+                    v26 = v26 + 0x58;
+                }
+                v24 = *(uint64_t*)(rsp - 0x548);
+            }
+            int64_t v27 = (uint64_t)(((__int128)(int64_t)0x2e8ba2e8ba2e8ba3 * (__int128)(int64_t)(*(uint64_t*)(rsp - 0x538) - v24)) >> 64);
+            uint64_t v28 = (uint64_t)(v27 >> 4);
+            v29 = (v28 + (v28 >> 0x3f)) * 0x58;
+            if (v29 >= 0x1000) {
+                v29 = v29 + 0x27;
+                uint64_t v30 = *(uint64_t*)(v24 - 8);
+                if (v24 - v30 - 8 > 0x1f) {
+                    _invoke_watson(0, 0, 0, 0, 0);
+                    __no_fallthrough(); /* inferred after call */
+                }
+                v24 = v30;
+            }
+            mi_free_size(v24, v29, v24) /* arguments inferred */;
+        }
+        iQ::AppInterface::setUILanguage(rcx + 0x1c8) /* arguments inferred */;
+        uint32_t v31 = iQ::AppInterface::getUIStyle(rcx + 0x1c8) /* arguments inferred */;
+        if (v31 == 1) {
+            sub_14000eab0(rsp + 0x10, v1, 5, *(uint64_t*)(*(uint64_t*)(rsp + 0x20) + 8), /*?*/ (uint8_t)v31) /* arguments inferred */;
+            v32 = *(uint32_t **)(rsp + 0x10);
+            if (v32 != 0) {
+                uint64_t v33 = sub_14002cec0(v32, 9) /* arguments inferred */;
+                *(uint32_t*)(rsp + 8) = 1;
+                uint64_t v34 = *(uint64_t*)(*(uint64_t*)v33 + 0xc8);
+                ((uint64_t (*)())v34)(v33, rsp + 8, 0, v34) /* arguments inferred */;
+                v32 = *(uint32_t **)(rsp + 0x10);
+            }
+            if (v32 != 0) {
+                uint32_t *v35 = v32 + 6 /* 0x18 bytes */;
+                uint32_t v36 = *v35;
+                *v35 = v36 - 1;
+                if (v36 == 1) {
+                    if ((uint8_t)LS_1_1::WeakHandle::tryDestroy(*(uint64_t*)(v32 + 2 /* 8 bytes */)) /* arguments inferred */ != 0) {
+                        *v35 = 0xf000dead;
+                        ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v32 + 8))(v32, 1) /* arguments inferred */;
+                    }
+                }
+            }
+        }
+        if (rcx[0xde0] != 0 && *(uint64_t*)(rcx + 0xdd0) != 0) {
+            uint64_t v37 = iQ::Models::the();
+            iQ::Models::setLogFile(v37, rcx + 0xdc0, 0) /* arguments inferred */;
+            iQ::Models::setLoggingLevel(v37, *(uint32_t*)(rcx + 0xde8)) /* arguments inferred */;
+            iQ::Models::switchLogTo(v37, 1, 1) /* arguments inferred */;
+        }
+        if (*(uint64_t*)(rcx + 0x1030) != 0) {
+            v38 = 0x18000;
+        L_14001a786:
+            ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0x438))(rcx + 0x1c8) /* arguments inferred */;  // virtual: CAppApp::slot_135
+            sub_1400234c0(rcx) /* arguments inferred */;
+            *(uint64_t*)(rcx + 0x1000) = LoadLibraryW(L"Plugin_API.dll" /* 0x140276718 */);
+            uint64_t v39 = iQ::AppManager::getInstance();
+            bool v40 = v39 == 0;
+            if (!v40) iQ::AppManager::initInstalledApps(v39) /* arguments inferred */;
+            if ((uint8_t)iQ::Models::isLogOn(iQ::Models::the()) /* arguments inferred */ != 0) {
+                uint64_t v41 = iQ::Models::the();
+                LS_1_1::String::String(rsp - 0x520, L"CAppApp::InitInstance" /* 0x140276738 */) /* arguments inferred */;
+                iQ::Models::appendLogMsgExt(v41, rsp - 0x520, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\App.cpp" /* 0x140275150 */, /*?*/ 0x131e, /*?*/ 0) /* arguments inferred */;
+                if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+            }
+            iQ::HardwareCheck::startCollecting();
+            if ((uint8_t)iQ::HardwareCheck::isAvx2Supported() != 0) {
+                uint64_t v42 = iQ::Version::getAppVersion(g_14026f9e0) /* arguments inferred */;
+                uint64_t v43 = *(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0x90);
+                uint64_t v44 = ((uint64_t (*)())v43)(rcx + 0x1c8, v43) /* arguments inferred */;  // virtual: CAppApp::slot_18
+                LS_1_1::String::String(rsp - 0x520, v44) /* arguments inferred */;
+                uint32_t v45 = v38 | 2;
+                *(uint32_t*)(rsp + 0x18) = v45;
+                uint64_t v46 = iQ::iQLicenseManager::the(rsp - 0x3a8, rsp - 0x520, v42) /* arguments inferred */;
+                v47 = v45 | 4;
+                *(uint32_t*)(rsp + 0x18) = v45 | 4;
+                if (*(uint64_t*)v46 == 0) {
+                    v48 = (v42 & 0xffffffffffffff00) | 1;
+                } else {
+                    uint64_t v49 = iQ::iQLicenseManager::the(rsp - 0x428) /* arguments inferred */;
+                    uint32_t v50 = v45 | 4 | 8;
+                    v47 = v50;
+                    *(uint32_t*)(rsp + 0x18) = v50;
+                    v48 = ((uint8_t)iQ::iQLicenseManager::needsTrustedInfo(*(uint64_t*)v49) /* arguments inferred */ == 0 || (v51 = iQ::iQLicenseManager::the(rsp - 0x4d8) /* arguments inferred */, v47 = v50 | 0x10, *(uint32_t*)(rsp + 0x18) = v50 | 0x10, (uint8_t)iQ::iQLicenseManager::canStoreTrustedInfo(*(uint64_t*)v51) /* arguments inferred */ != 0)) ? (v42 & 0xffffffffffffff00) | 0 : (v42 & 0xffffffffffffff00) | 1;
+                }
+                if ((v47 & 0x10) != 0) {
+                    v47 = v47 & 0xffffffef;
+                    sub_140015680(rsp - 0x4d8) /* arguments inferred */;
+                }
+                if ((v47 & 8) != 0) {
+                    v47 = v47 & 0xfffffff7;
+                    sub_140015680(rsp - 0x428) /* arguments inferred */;
+                }
+                if ((v47 & 4) != 0) {
+                    v47 = v47 & 0xfffffffb;
+                    sub_140015680(rsp - 0x3a8) /* arguments inferred */;
+                }
+                if ((v47 & 2) != 0) {
+                    v47 = v47 & 0xfffffffd;
+                    if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                }
+                if ((uint8_t)v48 == 0) {
+                    uint32_t v52 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0xa0))(rcx + 0x1c8) /* arguments inferred */;  // virtual: iQ::AppInterface::preInit
+                    uint32_t v53 = sub_14002b8c0(v52) /* arguments inferred */;
+                    if (v53 != 0) {
+                        v5 = 0;
+                    } else if (*(uint32_t*)(rcx + 0xe18) == v53) {
+                        if (rcx[0xe1c] != 0) {
+                            v5 = 0;
+                        } else {
+                            uint64_t v54 = sub_14002cc10(rcx + 0xd48, rsp - 0x4d8) /* arguments inferred */;
+                            uint32_t v55 = v47 | 0x20;
+                            v56 = v55;
+                            v57 = (*(uint64_t*)(v54 + 8) == 0 || v40) ? (v48 & 0xffffffffffffff00) | 0 : (v48 & 0xffffffffffffff00) | 1;
+                            if ((v55 & 0x20) != 0) {
+                                v56 = v55 & 0xffffffdf;
+                                sub_140010bc0(rsp - 0x4d8, rsp - 0x4d8, *(uint64_t*)(*(uint64_t*)(rsp - 0x4d8) + 8)) /* arguments inferred */;
+                                mi_free_size(*(uint64_t*)(rsp - 0x4d8), 0x48) /* arguments inferred */;
+                            }
+                            if (v57 == 0) {
+                                if (rcx[0xecb] == 0) {
+                                    if (rcx[0xecc] == 0) {
+                                    L_14001b3db:
+                                        uint64_t v58 = mi_new(0x148) /* arguments inferred */;
+                                        *(uint64_t*)(rsp + 8) = v58;
+                                        if (v58 == 0) {
+                                            v59 = 0;
+                                        } else {
+                                            uint64_t v60 = mfc140u_ordinal_7173();
+                                            uint64_t v61 = vtable_1402847e0::vfunc_0();
+                                            v59 = sub_1400a9da0(v58, 2, vtable_140282968::vfunc_0(), v61, /*?*/ v60) /* arguments inferred */;
+                                        }
+                                        mfc140u_ordinal_1844(rcx, v59) /* arguments inferred */;
+                                        uint64_t v62 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0x90))(rcx + 0x1c8) /* arguments inferred */;  // virtual: CAppApp::slot_18
+                                        uint64_t v63 = LS_1_1::String::String(rsp - 0x520, v62) /* arguments inferred */;
+                                        uint32_t v64 = LS_1_1::String::compareIgnoreCase(v63, L"SCENE Capture" /* 0x1402736e0 */) /* arguments inferred */;
+                                        if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                        if (v64 != 0) {
+                                        L_14001b688:
+                                            if (rcx[0xe40] != 0) rcx[0x1d9] = 1;
+                                            uint64_t v65 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v65;
+                                            if (v65 == 0) {
+                                                v66 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x140278088;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x140278050;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v66 = sub_140014b40(v65, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v66;
+                                            uint32_t v67 = v56 | 0x200000;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            uint64_t v68 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v68;
+                                            if (v68 == 0) {
+                                                v69 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x1402780f8;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x1402780c0;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v69 = sub_140014b40(v68, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v69;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            uint64_t v70 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v70;
+                                            if (v70 == 0) {
+                                                v71 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x140278168;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x140278130;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v71 = sub_140014b40(v70, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v71;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            uint64_t v72 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v72;
+                                            if (v72 == 0) {
+                                                v73 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x1402781a0;
+                                                *(uint64_t*)(rsp - 0x4a0) = g_14026b090;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x1402781a0;
+                                                *(uint64_t*)(rsp - 0x518) = g_14026b098;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v73 = sub_140014b40(v72, rsp - 0x520, rsp - 0x4a8, v72) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v73;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            uint64_t v74 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v74;
+                                            if (v74 == 0) {
+                                                v75 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x140278210;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x1402781d8;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v75 = sub_140014b40(v74, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v75;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            uint64_t v76 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v76;
+                                            if (v76 == 0) {
+                                                v77 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x140278280;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x140278248;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v77 = sub_140014b40(v76, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v77;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            uint64_t v78 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v78;
+                                            if (v78 == 0) {
+                                                v79 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x1402782f0;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x1402782b8;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v79 = sub_140014b40(v78, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v79;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            uint64_t v80 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v80;
+                                            if (v80 == 0) {
+                                                v81 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x140278360;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x140278328;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v81 = sub_140014b40(v80, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v81;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            iQ::setupHandlerLibRoutes();
+                                            uint64_t v82 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v82;
+                                            if (v82 == 0) {
+                                                v83 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x1402783d0;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x140278398;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v83 = sub_140014b40(v82, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v83;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            uint64_t v84 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v84;
+                                            if (v84 == 0) {
+                                                v85 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x140278440;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x140278408;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v85 = sub_140014b40(v84, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v85;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            uint64_t v86 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v86;
+                                            if (v86 == 0) {
+                                                v87 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x1402784b0;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x140278478;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v87 = sub_140014b40(v86, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v87;
+                                            v88 = v67 | 0x400000 | 0x800000 | 0x1000000 | 0x2000000 | 0x4000000 | 0x8000000 | 0x10000000 | 0x20000000 | 0x40000000 | 0x80000000;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            uint64_t v89 = mi_new(0x40) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v89;
+                                            if (v89 == 0) {
+                                                v90 = 0;
+                                            } else {
+                                                *(uint64_t*)(rsp - 0x4a8) = 0x140278520;
+                                                *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                *(uint64_t*)(rsp - 0x520) = 0x1402784e8;
+                                                *(uint64_t*)(rsp - 0x4e8) = rsp - 0x520;
+                                                v90 = sub_140014b40(v89, rsp - 0x520, rsp - 0x4a8) /* arguments inferred */;
+                                            }
+                                            *(uint64_t*)(rsp + 8) = v90;
+                                            sub_140037010(rcx + 0x1010, rsp + 8) /* arguments inferred */;
+                                            sub_140016220(rsp + 8) /* arguments inferred */;
+                                            iQ::setupWebAPIRoutes();
+                                            sub_140013ff0(rsp + 8, g_14026a0a8) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 0x10) = 0x140389558;
+                                            sub_14002ba00(g_14026a0a0, rsp + 0x18, rsp + 0x10) /* arguments inferred */;
+                                            struct s_140019ef0_4 *v91 = (struct s_140019ef0_4 *)*(uint64_t*)(rsp + 0x18);
+                                            if ((uint64_t)v91 == *(uint64_t*)(g_14026a0a0)) {
+                                                *(uint128_t*)(rsp - 0x428) = 0;
+                                                _Mtx_unlock(*(uint64_t*)(rsp + 8)) /* arguments inferred */;
+                                                v92 = 0;
+                                            } else {
+                                                v92 = v91->field_28;
+                                                uint32_t *v93 = v91->field_30;
+                                                if (v93 != 0) v93[2] = v93[2] + 1;
+                                                *(uint64_t*)(rsp - 0x428) = v92;
+                                                *(uint64_t*)(rsp - 0x420) = v91->field_30;
+                                                _Mtx_unlock(*(uint64_t*)(rsp + 8)) /* arguments inferred */;
+                                            }
+                                            ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v92 + 8))(v92, rsp - 0x368) /* arguments inferred */;
+                                            *(uint16_t*)(rsp + 0x10) = *(uint16_t*)(rcx + 0xf32);
+                                            *(uint8_t*)(rsp + 8) = rcx[0xf30] == 0;
+                                            if (rcx[0xf58] != 0) {
+                                                *(uint64_t*)(rsp + 0x18) = (uint64_t)(rcx + 0xf38);
+                                                if (*(uint64_t*)(rcx + 0xf50) > 7) {
+                                                    v94 = *(uint64_t*)(rcx + 0xf38);
+                                                    *(uint64_t*)(rsp + 0x18) = v94;
+                                                }
+                                            } else {
+                                                v94 = 0x14027399c;
+                                                *(uint64_t*)(rsp + 0x18) = v94;
+                                            }
+                                            *(uint128_t*)(rsp - 0x3e8) = 0;
+                                            *(uint64_t*)(rsp - 0x3d8) = 0;
+                                            uint64_t v95 = (uint64_t)((int64_t)(g_1403aa800 - g_1403aa7f8) >> 5);
+                                            if (v95 != 0) {
+                                                sub_14001f500(rsp - 0x3e8, v95) /* arguments inferred */;
+                                                *(uint64_t*)(rsp - 0x3a8) = rsp - 0x3e8;
+                                                v96 = g_1403aa7f8;
+                                                uint64_t v97 = g_1403aa800;
+                                                v98 = *(uint64_t*)(rsp - 0x3e8);
+                                                *(uint64_t*)(rsp - 0x548) = *(uint64_t*)(rsp - 0x540) = v98;
+                                                *(uint64_t*)(rsp - 0x538) = rsp - 0x3e8;
+                                                while (v96 != v97) {
+                                                    sub_140013bd0(v98, v96) /* arguments inferred */;
+                                                    v98 = v98 + 0x20;
+                                                    *(uint64_t*)(rsp - 0x540) = v98;
+                                                    v96 = v96 + 0x20;
+                                                }
+                                                *(uint64_t*)(rsp - 0x3e0) = v98;
+                                            }
+                                            uint64_t v99 = iQ::getApplicationFilePath(rsp - 0x3a8) /* arguments inferred */;
+                                            uint64_t v100 = LS_1_1::File::fromString(rsp - 0x410, v99) /* arguments inferred */;
+                                            uint64_t v101 = *(uint64_t*)LS_1_1::File::getDirectory(*(uint64_t*)v100, rsp - 0x548) /* arguments inferred */;
+                                            LS_1_1::String::String(rsp - 0x520, (g_1403aa7f0 > 7 ? g_1403aa7d8 : 0x1403aa7d8)) /* arguments inferred */;
+                                            LS_1_1::Directory::appendLevel(v101, rsp - 0x3d0, rsp - 0x520) /* arguments inferred */;
+                                            if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                            sub_140015680(rsp - 0x548) /* arguments inferred */;
+                                            sub_140015680(rsp - 0x410) /* arguments inferred */;
+                                            if (*(uint8_t*)(rsp - 0x388) != 0) sub_140020e40(rsp - 0x3a8) /* arguments inferred */;
+                                            uint64_t v102 = *(uint64_t*)(rsp - 0x3d0);
+                                            uint64_t v103 = LS_1_1::String::String(rsp - 0x4a8, L"resources_*.dat" /* 0x140276a50 */) /* arguments inferred */;
+                                            LS_1_1::Directory::collectFiles(v102, rsp - 0x4d8, v103, 0) /* arguments inferred */;
+                                            if (*(uint8_t*)(rsp - 0x488) != 0) sub_140020e40(rsp - 0x4a8) /* arguments inferred */;
+                                            v104 = *(uint64_t **)(rsp - 0x4d8);
+                                            *(uint64_t*)(rsp - 0x4b0) = *(uint64_t*)(rsp - 0x4d0);
+                                            if ((uint64_t)v104 != *(uint64_t*)(rsp - 0x4d0)) {
+                                                uint64_t v105 = *(uint8_t*)(rsp + 8);
+                                                do {
+                                                    uint64_t *v106 = v104 + 1 /* 8 bytes */;
+                                                    uint32_t *v107 = *(uint32_t **)v106;
+                                                    if (v107 != 0) v107[2] = v107[2] + 1;
+                                                    uint64_t v108 = *v104;
+                                                    *(uint64_t*)(rsp - 0x548) = v108;
+                                                    uint64_t v109 = *v106;
+                                                    *(uint64_t*)(rsp - 0x540) = v109;
+                                                    v110 = (struct s_140019ef0_5 *)LS_1_1::File::getName(v108, rsp - 0x4a8) /* arguments inferred */;
+                                                    if (v110->field_20 != 0) {
+                                                        if (v110->field_18 > 7) v110 = v110->field_0;
+                                                    } else {
+                                                        v110 = (struct s_140019ef0_5 *)0x14027399c;
+                                                    }
+                                                    uint64_t v111 = g_1403aa7e8;
+                                                    if (0x7ffffffffffffffe - v111 < 1) {
+                                                        sub_140020ee0(v111) /* arguments inferred */;
+                                                        __x86_system_breakpoint();
+                                                        __trap();
+                                                    }
+                                                    uint64_t v112 = g_1403aa7f0 > 7 ? g_1403aa7d8 : 0x1403aa7d8;
+                                                    sub_140013ef0(rsp - 0x410, v105, 0x1403aa7d8, v112, /*?*/ v111, /*?*/ 0x14027397c, /*?*/ 1) /* arguments inferred */;
+                                                    v88 = (uint32_t)v88 | 0x80000;
+                                                    uint64_t *v113 = (uint64_t *)sub_14000d1e0(rsp - 0x3a8, rsp - 0x410, v110) /* arguments inferred */;
+                                                    uint64_t *v114 = *(uint64_t **)(rsp - 0x3e0);
+                                                    if ((uint64_t)v114 == *(uint64_t*)(rsp - 0x3d8)) {
+                                                        sub_14000fc80(rsp - 0x3e8, v114, v113) /* arguments inferred */;
+                                                    } else {
+                                                        *(uint128_t*)v114 = 0;
+                                                        v114[2] = v114[3] = 0;
+                                                        *(uint128_t*)v114 = *(uint128_t*)v113;
+                                                        *(uint128_t*)(v114 + 2 /* 0x10 bytes */) = *(uint128_t*)(v113 + 2 /* 0x10 bytes */);
+                                                        *(uint16_t*)v113 = 0;
+                                                        v113[2] = 0;
+                                                        v113[3] = 7;
+                                                        *(uint64_t*)(rsp - 0x3e0) = *(uint64_t*)(rsp - 0x3e0) + 0x20;
+                                                    }
+                                                    sub_140020e40(rsp - 0x3a8) /* arguments inferred */;
+                                                    sub_140020e40(rsp - 0x410) /* arguments inferred */;
+                                                    if (*(uint8_t*)(rsp - 0x488) != 0) sub_140020e40(rsp - 0x4a8) /* arguments inferred */;
+                                                    if (v109 != 0) sub_14001f940(v109) /* arguments inferred */;
+                                                    v104 = v104 + 2 /* 0x10 bytes */;
+                                                } while ((uint64_t)v104 != *(uint64_t*)(rsp - 0x4b0));
+                                            }
+                                            sub_1400164f0(rsp - 0x4d8) /* arguments inferred */;
+                                            sub_140015680(rsp - 0x3d0) /* arguments inferred */;
+                                            sub_140012030(rsp - 0x3d0) /* arguments inferred */;
+                                            v115 = *(uint64_t*)(rsp - 0x3d0);
+                                            if (v115 == 0) {
+                                                v116 = *(uint16_t*)(rsp + 0x10);
+                                            } else {
+                                                uint64_t v117 = *(uint64_t*)(*(uint64_t*)v115 + 8);
+                                                sub_140013cc0(rsp - 0x548, *(uint64_t*)(rsp + 0x18)) /* arguments inferred */;
+                                                uint32_t v118 = v88 | 0x1000;
+                                                v88 = v118;
+                                                *(uint32_t*)(rsp + 0x18) = v118;
+                                                *(uint128_t*)(rsp - 0x4d8) = 0;
+                                                uint32_t *v119 = *(uint32_t **)(rsp - 0x360);
+                                                if (v119 != 0) v119[2] = v119[2] + 1;
+                                                *(uint128_t*)(rsp - 0x4d8) = *(uint128_t*)(rsp - 0x368);
+                                                v116 = *(uint16_t*)(rsp + 0x10);
+                                                v115 = (uint8_t)((uint64_t (*)())v117)(v115, rsp - 0x4d8, *(uint8_t*)(rsp + 8), v116, /*?*/ rsp - 0x548, /*?*/ rsp - 0x3e8) /* arguments inferred */;
+                                            }
+                                            uint32_t v120 = v88;
+                                            if (!!((v88 >> 12) & 1)) {
+                                                v88 = v120 & 0xffffefff;
+                                                sub_140020e40(rsp - 0x548) /* arguments inferred */;
+                                            }
+                                            uint8_t v121 = v115;
+                                            if (v121 == 0) {
+                                                LS_1_1::String::loadFromResource(rsp - 0x548, 0xb310, sub_140040120()) /* arguments inferred */;
+                                                *(uint8_t*)(rsp - 0x500) = v121;
+                                                struct s_140019ef0_6 *v122 = (struct s_140019ef0_6 *)LS_1_1::String::String(rsp - 0x4a8, rsp - 0x548) /* arguments inferred */;
+                                                *(uint64_t*)(rsp + 8) = (uint64_t)v122;
+                                                uint64_t v123 = (uint16_t)v116;
+                                                if (v122->field_20 != 0) {
+                                                    v124 = (v122->field_18 <= 7) ? v122 : v122->field_0;
+                                                } else {
+                                                    v124 = (struct s_140019ef0_6 *)0x14027399c;
+                                                }
+                                                LS_1_1::String::printf_apply(rsp - 0x520, v124, v123) /* arguments inferred */;
+                                                if (v122->field_20 != 0) sub_140020e40(v122) /* arguments inferred */;
+                                                SyncMessageBoxUserInform(rsp - 0x520, 0x30, 0) /* arguments inferred */;
+                                                iQ::AppInterface::lockUnique(rcx + 0x1c8, rsp + 0x18) /* arguments inferred */;
+                                                sub_14000e6a0(rsp + 0x10, v1 + 8, 0x9e, 1) /* arguments inferred */;
+                                                *(uint8_t*)(rsp + 8) = 0;
+                                                uint64_t *v125 = *(uint64_t **)(rsp + 0x10);
+                                                ((uint64_t (*)())*(uint64_t*)(*v125 + 0xc8))(v125, rsp + 8, 0) /* arguments inferred */;
+                                                uint64_t *v126 = *(uint64_t **)(rsp + 0x18);
+                                                if (v126 != 0) ((uint64_t (*)())*(uint64_t*)(*v126))(v126, 1) /* arguments inferred */;
+                                                if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                                if (*(uint8_t*)(rsp - 0x528) != 0) sub_140020e40(rsp - 0x548) /* arguments inferred */;
+                                            }
+                                            uint64_t v127 = LS_1_1::LocateHelpFile(rsp - 0x548, *(uint64_t*)(rcx + 0x88), 0x409, 0) /* arguments inferred */;
+                                            sub_140017460(rcx + 0xc40, v127) /* arguments inferred */;
+                                            sub_140020e40(rsp - 0x548) /* arguments inferred */;
+                                            if (*(uint64_t*)(rcx + 0xc50) != 0) {
+                                                v128 = (*(uint64_t*)(rcx + 0xc58) <= 7) ? (uint64_t)(rcx + 0xc40) : *(uint64_t*)(rcx + 0xc40);
+                                                *(uint64_t*)(rcx + 0xd0) = v128;
+                                                *(uint32_t*)(rcx + 0xe0) = 1;
+                                            }
+                                            uint64_t v129 = mi_new(0x4990) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = v129;
+                                            if (v129 == 0) {
+                                                v130 = 0;
+                                            } else {
+                                                v130 = (struct s_140019ef0_7 *)sub_140117270(v129) /* arguments inferred */;
+                                            }
+                                            uint64_t *v131 = v130->field_0;
+                                            if ((uint32_t)((uint64_t (*)())v131[0x5c])(v130, 1, 0xcf8000, 0, /*?*/ 0) /* arguments inferred */ == 0) {
+                                                v5 = 0;
+                                            } else {
+                                                *(uint64_t*)(rcx + 0x40) = (uint64_t)v130;
+                                                rcx[0xbe1] = rcx[0xec8];
+                                                rcx[0x1d8] = rcx[0xec9];
+                                                rcx[0x1db] = rcx[0xf60];
+                                                iQ::AppInterface::staticGetPC2Settings(rsp - 0x378) /* arguments inferred */;
+                                                if (*(uint64_t*)(rsp - 0x378) != 0) {
+                                                    uint64_t v132 = sub_14002cec0(*(uint64_t*)(rsp - 0x378), 1) /* arguments inferred */;
+                                                    if (v132 != 0) {
+                                                        *(uint8_t*)(rsp + 8) = 1;
+                                                        uint64_t v133 = *(uint64_t*)(*(uint64_t*)v132 + 0xc8);
+                                                        ((uint64_t (*)())v133)(v132, rsp + 8, 0, v133) /* arguments inferred */;
+                                                    }
+                                                }
+                                                uint8_t v134 = rcx[0xe40];
+                                                sub_140014a60(rsp - 0x548, rsp + 0x20) /* arguments inferred */;
+                                                bool v135 = v134 != 0;
+                                                if (v135) {
+                                                    mfc140u_ordinal_13864(v130, 0) /* arguments inferred */;
+                                                    UpdateWindow(v130->field_40);
+                                                    mfc140u_ordinal_4335(v130, 0) /* arguments inferred */;
+                                                } else {
+                                                    mfc140u_ordinal_13864(v130, *(uint32_t*)(rcx + 0x98)) /* arguments inferred */;
+                                                    UpdateWindow(v130->field_40);
+                                                }
+                                                sub_140016fb0(rsp - 0x548) /* arguments inferred */;
+                                                v136 = ((uint64_t)(rcx + 0x1c8) & 0xffffffffffffff00) | 0;
+                                                uint64_t v137 = iQ::Models::the();
+                                                if (*(uint64_t*)(v137 + 0xe0) != 0) {
+                                                    v136 = (uint8_t)sub_14000e8e0(*(uint64_t*)(v137 + 0xe0), 0x9e, 1) /* arguments inferred */;
+                                                }
+                                                mfc140u_ordinal_4307(rcx) /* arguments inferred */;
+                                                sub_140030050(rcx) /* arguments inferred */;
+                                                if (v135) {
+                                                    uint64_t v138 = mi_new(1) /* arguments inferred */;
+                                                    *(uint64_t*)(rsp + 8) = v138;
+                                                    if (v138 == 0) {
+                                                        v139 = 0;
+                                                    } else {
+                                                        v139 = iQ::Exception::Block::Block(v138) /* arguments inferred */;
+                                                    }
+                                                } else {
+                                                    v139 = 0;
+                                                }
+                                                *(uint64_t*)(rsp + 8) = v139;
+                                                if (v135) {
+                                                    uint64_t v140 = mi_new(1) /* arguments inferred */;
+                                                    *(uint64_t*)(rsp + 0x10) = v140;
+                                                    if (v140 == 0) {
+                                                        v141 = 0;
+                                                    } else {
+                                                        v141 = iQ::DlgBaseBlock::DlgBaseBlock(v140) /* arguments inferred */;
+                                                    }
+                                                } else {
+                                                    v141 = 0;
+                                                }
+                                                *(uint64_t*)(rsp + 0x10) = v141;
+                                                sub_140014a60(rsp - 0x4d8, rsp + 0x20) /* arguments inferred */;
+                                                if ((uint8_t)sub_140031ab0(rcx, *(uint32_t*)(rcx + 0xcf0), *(uint64_t*)(rcx + 0xcf8)) /* arguments inferred */ == 0 || (rcx[0xff8] = 1, (uint32_t)mfc140u_ordinal_11928(rcx, rcx + 0xd00) /* arguments inferred */ == 0)) {
+                                                    sub_140016fb0(rsp - 0x4d8) /* arguments inferred */;
+                                                    if (v141 != 0) {
+                                                        iQ::DlgBaseBlock::~DlgBaseBlock(v141) /* arguments inferred */;
+                                                        mi_free_size(v141, 1) /* arguments inferred */;
+                                                    }
+                                                    if (v139 != 0) {
+                                                        iQ::Exception::Block::~Block(v139) /* arguments inferred */;
+                                                        mi_free_size(v139, 1) /* arguments inferred */;
+                                                    }
+                                                    v5 = 0;
+                                                } else {
+                                                    sub_14002ea00(rcx) /* arguments inferred */;
+                                                    sub_140016fb0(rsp - 0x4d8) /* arguments inferred */;
+                                                    if (v141 != 0) {
+                                                        iQ::DlgBaseBlock::~DlgBaseBlock(v141) /* arguments inferred */;
+                                                        mi_free_size(v141, 1) /* arguments inferred */;
+                                                    }
+                                                    if (v139 != 0) {
+                                                        iQ::Exception::Block::~Block(v139) /* arguments inferred */;
+                                                        mi_free_size(v139, 1) /* arguments inferred */;
+                                                    }
+                                                    if (rcx[0x1d9] == 0) {
+                                                        uint8_t v142 = sub_14000e8e0(v1, 0xdc, 1) /* arguments inferred */;
+                                                        uint8_t v143 = v136;
+                                                        if (v142 != 0) {
+                                                            uint32_t v144 = rcx[0xd70] == 0 ? (uint32_t)(uint8_t)(v143 ^ 1) : 0;
+                                                            v145 = v144;
+                                                            if ((uint8_t)v144 != 0) {
+                                                                uint64_t v146 = sub_14002d1f0(rcx) /* arguments inferred */;
+                                                                if (v146 == 0) {
+                                                                    v145 = (uint8_t)v144;
+                                                                } else {
+                                                                    v145 = (uint64_t)((uint8_t)mfc140u_ordinal_7893(v146 + 0x48) /* arguments inferred */ == 0 ? 0 : (uint32_t)(uint8_t)v144);
+                                                                }
+                                                            }
+                                                        } else {
+                                                            v145 = (v141 & 0xffffffffffffff00) | 0;
+                                                        }
+                                                        uint8_t v147 = iQ::DlgBaseBlock::isBlocked(/* unknown arguments */);
+                                                        if (v147 == 0 && rcx[0xf90] == v147) {
+                                                            sub_140014a60(rsp - 0x548, rsp + 0x20) /* arguments inferred */;
+                                                            sub_1400228f0();
+                                                            sub_140016fb0(rsp - 0x548) /* arguments inferred */;
+                                                        }
+                                                        if (v145 != 0) {
+                                                            sub_140014a60(rsp - 0x410, rsp + 0x20) /* arguments inferred */;
+                                                            uint64_t v148 = iQ::Models::the();
+                                                            if (*(uint64_t*)(v148 + 0xe0) != 0) iQ::AppInterface::refreshProjectStats(*(uint64_t*)(v148 + 0xe0)) /* arguments inferred */;
+                                                            sub_1400406d0(rsp + 8, 0xffffffffffffffff) /* arguments inferred */;
+                                                            if (*(uint64_t*)(rsp + 8) == 0) {
+                                                                *(uint128_t*)(rsp - 0x4d8) = 0;
+                                                                v149 = (uint32_t)v88 | 0x4000;
+                                                                v150 = rsp - 0x4d8;
+                                                            } else {
+                                                                v150 = iQ::ModelContext::getStateContext(*(uint64_t*)(rsp + 8), rsp - 0x548) /* arguments inferred */;
+                                                                v149 = (uint32_t)v88 | 0x2000;
+                                                            }
+                                                            sub_140014050(rsp - 0x3a8, v150) /* arguments inferred */;
+                                                            uint32_t v151 = v149;
+                                                            if (!!((v149 >> 14) & 1)) {
+                                                                v149 = v151 & 0xffffbfff;
+                                                                sub_140015680(rsp - 0x4d8) /* arguments inferred */;
+                                                            }
+                                                            if (!!((v149 >> 13) & 1)) sub_140015680(rsp - 0x548) /* arguments inferred */;
+                                                            LS_1_1::String::String(rsp - 0x520, L"ProjectSelector:Open" /* 0x1402770d8 */) /* arguments inferred */;
+                                                            uint64_t v152 = iQ::UIDispatcher::getCommand(rsp - 0x520) /* arguments inferred */;
+                                                            if (*(uint8_t*)(rsp - 0x500) != 0) sub_140018a60(rsp - 0x520, 0) /* arguments inferred */;
+                                                            if (v152 != 0 && *(uint64_t*)(rsp - 0x3a8) != 0) {
+                                                                ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v152 + 0x20))(v152, rsp + 0x10, *(uint64_t*)(rsp - 0x3a8)) /* arguments inferred */;
+                                                                sub_140015630(rsp + 0x10) /* arguments inferred */;
+                                                            }
+                                                            sub_140015680(rsp - 0x3a8) /* arguments inferred */;
+                                                            sub_140015630(rsp + 8) /* arguments inferred */;
+                                                            sub_140016fb0(rsp - 0x410) /* arguments inferred */;
+                                                        }
+                                                        uint64_t v153 = iQ::AutoSaveManager::getDefaultAutoSavesDir(rsp - 0x548) /* arguments inferred */;
+                                                        if ((uint8_t)iQ::AutoSaveManager::existLeftoverAutoSaves(v153) /* arguments inferred */ != 0) {
+                                                            uint8_t v154 = iQ::DlgBaseBlock::isBlocked();
+                                                            if (v154 == 0 && rcx[0xf90] == v154) {
+                                                                sub_140014a60(rsp - 0x548, rsp + 0x20) /* arguments inferred */;
+                                                                uint64_t v155 = iQ::getSafeMainWnd();
+                                                                if (v155 != 0) {
+                                                                    if ((uint32_t)mfc140u_ordinal_7928(v155, vtable_1402925c0::vfunc_0()) /* arguments inferred */ != 0) sub_14002d970(v155) /* arguments inferred */;
+                                                                }
+                                                                sub_1400123e0(rsp - 0x4d8) /* arguments inferred */;
+                                                                uint64_t *v156 = *(uint64_t **)(rsp - 0x4d8);
+                                                                ((uint64_t (*)())*(uint64_t*)(*v156 + 0x2f8))(v156) /* arguments inferred */;
+                                                                sub_140015680(rsp - 0x4d8) /* arguments inferred */;
+                                                                sub_140016fb0(rsp - 0x548) /* arguments inferred */;
+                                                            }
+                                                        }
+                                                        uint64_t v157 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0x90))(rcx + 0x1c8) /* arguments inferred */;  // virtual: CAppApp::slot_18
+                                                        uint64_t v158 = LS_1_1::String::String(rsp - 0x4a8, v157) /* arguments inferred */;
+                                                        uint32_t v159 = LS_1_1::String::compareIgnoreCase(v158, L"SCENE LT" /* 0x140273700 */) /* arguments inferred */;
+                                                        if (*(uint8_t*)(rsp - 0x488) != 0) sub_140020e40(rsp - 0x4a8) /* arguments inferred */;
+                                                        if (v159 != 0) {
+                                                            sub_140014a60(rsp - 0x410, rsp + 0x20) /* arguments inferred */;
+                                                            uint64_t v160 = iQ::SDCardManager::create(rsp - 0x548) /* arguments inferred */;
+                                                            sub_140017650(rcx + 0xb28, v160) /* arguments inferred */;
+                                                            sub_140015680(rsp - 0x548) /* arguments inferred */;
+                                                            sub_140016fb0(rsp - 0x410) /* arguments inferred */;
+                                                        }
+                                                        if (v143 == 0) {
+                                                            if ((uint8_t)iQ::DlgBaseBlock::isBlocked() == 0) {
+                                                                if ((uint32_t)sub_14000e580(*(uint64_t*)(iQ::Models::the() + 0xe0), 0xb8, 1) /* arguments inferred */ == 1 && rcx[0xf90] == v143) {
+                                                                    uint64_t *v161 = *(uint64_t **)(iQ::Models::the() + 0xe0);
+                                                                    LS_1_1::String::String(rsp - 0x410, ((uint64_t (*)())*(uint64_t*)(*v161 + 0x90))(v161) /* arguments inferred */) /* arguments inferred */;
+                                                                    LS_1_1::String::String(rsp - 0x520, L"https://farosoftwareupdate.websharecloud.com/scene/newVersions.json" /* 0x140277110 */) /* arguments inferred */;
+                                                                    uint64_t v162 = sub_140013820(rsp - 0x4a8, rcx, rsp - 0x410, rsp - 0x520) /* arguments inferred */;
+                                                                    uint64_t v163 = sub_14000ca60(rsp - 0x548, v162) /* arguments inferred */;
+                                                                    sub_14002b310(v163) /* arguments inferred */;
+                                                                    if (*(uint32_t*)(rsp - 0x540) != 0) {
+                                                                        terminate();
+                                                                        __no_fallthrough(); /* inferred after call */
+                                                                    }
+                                                                    sub_1400155f0(rsp - 0x4a8) /* arguments inferred */;
+                                                                    if (*(uint8_t*)(rsp - 0x500) != 0) sub_140018a60(rsp - 0x520, 0) /* arguments inferred */;
+                                                                    if (*(uint8_t*)(rsp - 0x3f0) != 0) sub_140018a60(rsp - 0x410, 0) /* arguments inferred */;
+                                                                }
+                                                            }
+                                                            if ((uint8_t)iQ::DlgBaseBlock::isBlocked() == 0) {
+                                                                if ((uint32_t)sub_14000e580(*(uint64_t*)(iQ::Models::the() + 0xe0), 0xb9, 1) /* arguments inferred */ == 0xffffffff && rcx[0xf90] == 0) {
+                                                                    sub_140014a60(rsp - 0x548, rsp + 0x20) /* arguments inferred */;
+                                                                    uint32_t v164 = sub_14001f4a0(0xb379, 4, 0) /* arguments inferred */;
+                                                                    sub_140016fb0(rsp - 0x548) /* arguments inferred */;
+                                                                    iQ::AppInterface::lockUnique(rcx + 0x1c8, rsp + 0x10) /* arguments inferred */;
+                                                                    uint64_t *v165 = *(uint64_t **)sub_14000e550(rsp + 0x18, v1, 0xb9, *(uint64_t*)(rsp + 0x10), /*?*/ 1) /* arguments inferred */;
+                                                                    bool v166 = v164 == 6;
+                                                                    *(uint32_t*)(rsp + 8) = v166;
+                                                                    ((uint64_t (*)())*(uint64_t*)(*v165 + 0xc8))(v165, rsp + 8, 0) /* arguments inferred */;
+                                                                    ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0x430))(rcx + 0x1c8, v166) /* arguments inferred */;  // virtual: CAppApp::slot_134
+                                                                    sub_140015ef0(rsp + 0x10) /* arguments inferred */;
+                                                                }
+                                                            }
+                                                        }
+                                                        rcx[0xbe0] = 1;
+                                                        v5 = 1;
+                                                    } else {
+                                                        sub_14000e6a0(rsp + 0x18, v1 + 8, 0xa3, 1) /* arguments inferred */;
+                                                        uint64_t *v167 = *(uint64_t **)(rsp + 0x18);
+                                                        uint64_t *v168 = *(uint64_t **)v167;
+                                                        *(uint8_t*)(rsp + 8) = 0;
+                                                        ((uint64_t (*)())v168[0x19])(v167, rsp + 8, 0) /* arguments inferred */;
+                                                        sub_14000e6a0(rsp + 0x18, v1 + 8, 0xa3, 1) /* arguments inferred */;
+                                                        uint64_t *v169 = *(uint64_t **)(rsp + 0x18);
+                                                        uint64_t *v170 = *(uint64_t **)v169;
+                                                        *(uint8_t*)(rsp + 8) = 1;
+                                                        ((uint64_t (*)())v170[0x19])(v169, rsp + 8, 0) /* arguments inferred */;
+                                                        uint64_t v171 = iQ::getApplicationFilePath(rsp - 0x520) /* arguments inferred */;
+                                                        LPCWSTR v172 = (LPCWSTR)iQ::getDirectory(rsp - 0x4a8, v171) /* arguments inferred */;
+                                                        if (*(uint8_t*)(v172 + 0x10) != 0) {
+                                                            *(LPCWSTR*)(rsp - 0x4b8) = v172;
+                                                            if (*(uint64_t*)(v172 + 0xc) > 7) *(uint64_t*)(rsp - 0x4b8) = *(uint64_t*)v172;
+                                                        }
+                                                        SetCurrentDirectoryW(*(uint64_t*)(rsp - 0x4b8));
+                                                        if (*(uint8_t*)(rsp - 0x488) != 0) sub_140020e40(rsp - 0x4a8) /* arguments inferred */;
+                                                        if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                                        sub_14003b740(rsp + 0x20, 0) /* arguments inferred */;
+                                                        uint64_t v173 = iQ::AppManager::getInstance();
+                                                        if (v173 != 0) {
+                                                            *(uint128_t*)(rsp - 0x548) = 0;
+                                                            *(uint64_t*)(rsp - 0x538) = 0;
+                                                            LS_1_1::String::String(rsp - 0x520, L"TestScene" /* 0x140276a70 */) /* arguments inferred */;
+                                                            uint32_t v174 = iQ::AppManager::activateApp(v173, rsp - 0x520) /* arguments inferred */;
+                                                            if (*(uint8_t*)(rsp - 0x500) != 0) sub_140018a60(rsp - 0x520, 0) /* arguments inferred */;
+                                                            if (v174 == 0) {
+                                                                *(uint64_t*)(rsp - 0x358) = 0x140276b30;
+                                                                *(uint64_t*)(rsp - 0x350) = 0x140276b50;
+                                                                *(uint64_t*)(rsp - 0x348) = 0x140276b78;
+                                                                *(uint64_t*)(rsp - 0x340) = 0x140276b98;
+                                                                *(uint64_t*)(rsp - 0x338) = 0x140276bc0;
+                                                                *(uint64_t*)(rsp - 0x330) = 0x140276c00;
+                                                                *(uint64_t*)(rsp - 0x328) = 0x140276c28;
+                                                                *(uint64_t*)(rsp - 0x320) = 0x140276c50;
+                                                                *(uint64_t*)(rsp - 0x318) = 0x140276c70;
+                                                                *(uint64_t*)(rsp - 0x310) = 0x140276c98;
+                                                                *(uint64_t*)(rsp - 0x308) = 0x140276cb8;
+                                                                *(uint64_t*)(rsp - 0x300) = 0x140276cd8;
+                                                                *(uint64_t*)(rsp - 0x2f8) = 0x140276d00;
+                                                                *(uint64_t*)(rsp - 0x2f0) = 0x140276d48;
+                                                                *(uint64_t*)(rsp - 0x2e8) = 0x140276d70;
+                                                                *(uint64_t*)(rsp - 0x2e0) = 0x140276db0;
+                                                                *(uint64_t*)(rsp - 0x2d8) = 0x140276de0;
+                                                                *(uint64_t*)(rsp - 0x2d0) = 0x140276e20;
+                                                                *(uint64_t*)(rsp - 0x2c8) = 0x140276e60;
+                                                                *(uint64_t*)(rsp - 0x2c0) = 0x140276ea0;
+                                                                *(uint64_t*)(rsp - 0x2b8) = 0x140276ed0;
+                                                                *(uint64_t*)(rsp - 0x2b0) = 0x140276f10;
+                                                                *(uint64_t*)(rsp - 0x2a8) = 0x140276f58;
+                                                                *(uint64_t*)(rsp - 0x2a0) = 0x140276f80;
+                                                                v175 = rsp - 0x358;
+                                                                do {
+                                                                    LPCWSTR v176 = *(uint64_t*)v175;
+                                                                    HMODULE v177 = LoadLibraryW(v176);
+                                                                    *(uint64_t*)(rsp + 8) = v177;
+                                                                    if (v177 != 0) {
+                                                                        sub_140036ff0(rsp - 0x548, rsp + 8) /* arguments inferred */;
+                                                                    } else {
+                                                                        DWORD v178 = GetLastError();
+                                                                        *(uint8_t*)(rsp - 0x500) = 0;
+                                                                        sub_140012c80(rsp - 0x520, L"Failed loading library %ls by error code %d" /* 0x140276fa0 */, v176, v178) /* arguments inferred */;
+                                                                        LPCWSTR v179 = sub_1400402a0(rsp - 0x520) /* arguments inferred */;
+                                                                        OutputDebugStringW(v179);
+                                                                        uint64_t v180 = sub_1400402a0(rsp - 0x520) /* arguments inferred */;
+                                                                        sub_14000cf60(g_14026ad30, v180) /* arguments inferred */;
+                                                                        if (*(uint8_t*)(rsp - 0x500) != 0) sub_140018a60(rsp - 0x520, 0) /* arguments inferred */;
+                                                                    }
+                                                                    v175 = v175 + 8;
+                                                                } while (v175 != rsp - 0x298);
+                                                                LS_1_1::String::String(rsp - 0x520, L"Plugin_API_Test" /* 0x140276ff8 */) /* arguments inferred */;
+                                                                uint32_t v181 = iQ::AppManager::activateApp(v173, rsp - 0x520) /* arguments inferred */;
+                                                                if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                                                if (v181 != 0) {
+                                                                    OutputDebugStringW(L"\012\012Plugin_API_Test.dll not found or could not be loaded!\012\012" /* 0x140277020 */);
+                                                                    sub_14000ccf0(g_14026ad38, "\012\012Plugin_API_Test.dll not found or could not be loaded!\012\012" /* 0x140277098 */) /* arguments inferred */;
+                                                                }
+                                                                sub_140014380(rsp - 0x418) /* arguments inferred */;
+                                                                iQ::DlgBaseBlock::DlgBaseBlock(rsp + 8) /* arguments inferred */;
+                                                                iQ::Logger::forceLoggingForUnitTests(1) /* arguments inferred */;
+                                                                sub_140014ec0(rsp - 0x4a8) /* arguments inferred */;
+                                                                *(uint32_t*)(rsp - 0x4a8) = *(uint32_t*)(rcx + 0xe98);
+                                                                *(uint32_t*)(rsp - 0x4a4) = *(uint32_t*)(rcx + 0xe9c);
+                                                                sub_1400175f0(rsp - 0x4a0, rcx + 0xea0) /* arguments inferred */;
+                                                                sub_1400175f0(rsp - 0x478, rcx + 0xef8) /* arguments inferred */;
+                                                                sub_1400175f0(rsp - 0x450, rcx + 0xed0) /* arguments inferred */;
+                                                                uint32_t v182 = iQ::UnitTestBase::runTests(g_14026ad38, rcx + 0xe20, rcx + 0xe48, rcx + 0xe70, /*?*/ rsp - 0x4a8) /* arguments inferred */;
+                                                                *(uint32_t*)(rcx + 0xfc8) = *(uint32_t*)(rcx + 0xfc8) | v182;
+                                                                uint64_t v183 = *(uint64_t*)sub_1400406d0(rsp - 0x4b0, 0xffffffffffffffff) /* arguments inferred */;
+                                                                sub_140015630(rsp - 0x4b0) /* arguments inferred */;
+                                                                if (v183 != 0) {
+                                                                    sub_140013870(rsp + 0x18, v183) /* arguments inferred */;
+                                                                    iQ::AllocMain::AllocMain(rsp - 0x410, 1, rsp + 0x18) /* arguments inferred */;
+                                                                    sub_140015630(rsp + 0x18) /* arguments inferred */;
+                                                                    iQ::ModelContext::setModified(v183, 0) /* arguments inferred */;
+                                                                    iQ::AllocMain::release(rsp - 0x410) /* arguments inferred */;
+                                                                    sub_140015630(rsp - 0x410) /* arguments inferred */;
+                                                                }
+                                                                sub_140017100(rsp - 0x4a8) /* arguments inferred */;
+                                                                iQ::DlgBaseBlock::~DlgBaseBlock(rsp + 8) /* arguments inferred */;
+                                                                sub_140016940(rsp - 0x418) /* arguments inferred */;
+                                                            } else {
+                                                                OutputDebugStringW(L"\012\012TestScene.dll not found or could not be loaded!\012\012" /* 0x140276a90 */);
+                                                                sub_14000ccf0(g_14026ad38, "\012\012TestScene.dll not found or could not be loaded!\012\012" /* 0x140276af8 */) /* arguments inferred */;
+                                                            }
+                                                            iQ::SharedPtrRegistry::cleanUpPrivate(iQ::SharedPtrRegistry::GetInstance()) /* arguments inferred */;
+                                                            v184 = *(uint64_t*)(rsp - 0x540);
+                                                            while (v184 != *(uint64_t*)(rsp - 0x548)) {
+                                                                v184 = v184 - 8;
+                                                                FreeLibrary(*(uint64_t*)v184);
+                                                            }
+                                                            iQ::AppManager::cleanup();
+                                                            iQ::DlgBaseBlock::DlgBaseBlock(rsp + 0x10) /* arguments inferred */;
+                                                            ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0xf8))(rcx + 0x1c8) /* arguments inferred */;  // virtual: CAppApp::slot_31
+                                                            ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0xb0))(rcx + 0x1c8) /* arguments inferred */;  // virtual: iQ::AppInterface::onInformPreExit
+                                                            ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0xb8))(rcx + 0x1c8) /* arguments inferred */;  // virtual: iQ::AppInterface::onInformExit
+                                                            iQ::DlgBaseBlock::~DlgBaseBlock(rsp + 0x10) /* arguments inferred */;
+                                                            if (*(uint64_t*)(rsp - 0x548) != 0) sub_14002b160(rsp - 0x548, *(uint64_t*)(rsp - 0x548), (uint64_t)((int64_t)(*(uint64_t*)(rsp - 0x538) - *(uint64_t*)(rsp - 0x548)) >> 3)) /* arguments inferred */;
+                                                        }
+                                                        v5 = 0;
+                                                    }
+                                                }
+                                                sub_140015630(rsp - 0x378) /* arguments inferred */;
+                                            }
+                                            sub_140015680(rsp - 0x3d0) /* arguments inferred */;
+                                            sub_140020bb0(rsp - 0x3e8) /* arguments inferred */;
+                                            sub_140015680(rsp - 0x368) /* arguments inferred */;
+                                            sub_140015680(rsp - 0x428) /* arguments inferred */;
+                                        } else {
+                                            uint64_t v185 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0x90))(rcx + 0x1c8) /* arguments inferred */;  // virtual: CAppApp::slot_18
+                                            uint64_t v186 = LS_1_1::String::String(rsp - 0x520, v185) /* arguments inferred */;
+                                            LS_1_1::String::String(rsp - 0x548, LS_1_1::String::operator_shift_left(v186, L"{111BF741-C62B-4AF8-9F98-ADC0AAC30E9A}" /* 0x140276a00 */) /* arguments inferred */) /* arguments inferred */;
+                                            if (*(uint8_t*)(rsp - 0x500) != (uint8_t)v64) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                            v187 = (*(uint8_t*)(rsp - 0x528) != 0) ? *(uint64_t*)(rsp - 0x530) > 7 ? *(uint64_t*)(rsp - 0x548) : rsp - 0x548 : 0x14027399c;
+                                            HANDLE v188 = OpenMutexW(0x1f0001, 0, v187);
+                                            *(uint64_t*)(rcx + 0x1008) = v188;
+                                            if (v188 == 0) {
+                                                v189 = (*(uint8_t*)(rsp - 0x528) != 0) ? *(uint64_t*)(rsp - 0x530) > 7 ? *(uint64_t*)(rsp - 0x548) : rsp - 0x548 : 0x14027399c;
+                                                *(uint64_t*)(rcx + 0x1008) = CreateMutexW(0, 0, v189);
+                                                if (*(uint8_t*)(rsp - 0x528) != 0) sub_140020e40(rsp - 0x548) /* arguments inferred */;
+                                                goto L_14001b688;
+                                            }
+                                            uint64_t v190 = iQ::getApplicationFilePath(rsp - 0x3a8) /* arguments inferred */;
+                                            uint64_t v191 = iQ::getFileName(rsp - 0x410, v190) /* arguments inferred */;
+                                            *(uint32_t*)(rsp - 0x298) = 0x238;
+                                            HANDLE v192 = CreateToolhelp32Snapshot(2, 0);
+                                            if ((uint32_t)Process32FirstW(v192, rsp - 0x298) != 1 || (uint32_t)Process32NextW(v192, rsp - 0x298) != 1) {
+                                                v193 = 0;
+                                                CloseHandle(v192);
+                                                v194 = v193;
+                                                if (v194 != 0) {
+                                                    *(uint32_t*)(rsp - 0x4d8) = v194;
+                                                    *(uint64_t*)(rsp - 0x4d0) = 0;
+                                                    EnumWindows(0x14002bb60, rsp - 0x4d8);
+                                                    if (*(uint64_t*)(rsp - 0x4d0) != 0) {
+                                                        ShowWindow(*(uint64_t*)(rsp - 0x4d0), 5);
+                                                        SetForegroundWindow(*(uint64_t*)(rsp - 0x4d0));
+                                                    }
+                                                }
+                                            } else {
+                                                while (true) {
+                                                    uint64_t v195 = LS_1_1::String::String(rsp - 0x520, rsp - 0x26c) /* arguments inferred */;
+                                                    uint8_t v196 = LS_1_1::String::compareEquality(v195, v191) /* arguments inferred */;
+                                                    if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                                    if (v196 != 0) {
+                                                        v193 = *(uint32_t*)(rsp - 0x290);
+                                                        CloseHandle(v192);
+                                                        v194 = v193;
+                                                        if (v194 != 0) {
+                                                            *(uint32_t*)(rsp - 0x4d8) = v194;
+                                                            *(uint64_t*)(rsp - 0x4d0) = 0;
+                                                            EnumWindows(0x14002bb60, rsp - 0x4d8);
+                                                            if (*(uint64_t*)(rsp - 0x4d0) != 0) {
+                                                                ShowWindow(*(uint64_t*)(rsp - 0x4d0), 5);
+                                                                SetForegroundWindow(*(uint64_t*)(rsp - 0x4d0));
+                                                            }
+                                                        }
+                                                        break;
+                                                    }
+                                                    if ((uint32_t)Process32NextW(v192, rsp - 0x298) != 1) {
+                                                        CloseHandle(v192);
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                            if (*(uint8_t*)(rsp - 0x3f0) != 0) sub_140020e40(rsp - 0x410) /* arguments inferred */;
+                                            if (*(uint8_t*)(rsp - 0x388) != 0) sub_140020e40(rsp - 0x3a8) /* arguments inferred */;
+                                            if (*(uint8_t*)(rsp - 0x528) != 0) sub_140020e40(rsp - 0x548) /* arguments inferred */;
+                                            v5 = 0;
+                                        }
+                                    } else if (v40) {
+                                        goto L_14001b3db;
+                                    } else {
+                                        iQ::AttrContainer::getField(*(uint64_t*)(rcx + 0x1d0), rsp + 8, 7) /* arguments inferred */;
+                                        sub_140013660(rsp + 0x18, rsp + 8) /* arguments inferred */;
+                                        sub_140015630(rsp + 8) /* arguments inferred */;
+                                        uint64_t *v197 = *(uint64_t **)(rsp + 0x18);
+                                        if (v197 == 0) {
+                                            v198 = sub_140013870(rsp - 0x4b0, 0) /* arguments inferred */;
+                                            v199 = v56 | 0x800;
+                                        } else {
+                                            v198 = ((uint64_t (*)())*(uint64_t*)(*v197 + 0x190))(v197, rsp - 0x418) /* arguments inferred */;
+                                            v199 = v56 | 0x400;
+                                        }
+                                        uint64_t v200 = *(uint64_t*)v198;
+                                        *(uint64_t*)(rsp + 0x10) = v200;
+                                        *(uint64_t*)v198 = 0;
+                                        uint32_t v201 = v199;
+                                        if (!!((v199 >> 11) & 1)) {
+                                            v199 = v201 & 0xfffff7ff;
+                                            sub_140015630(rsp - 0x4b0) /* arguments inferred */;
+                                        }
+                                        if (!!((v199 >> 10) & 1)) sub_140015630(rsp - 0x418) /* arguments inferred */;
+                                        if (v200 != 0) {
+                                            iQ::AppManager::getInstalledApps(v39, rsp - 0x4d8) /* arguments inferred */;
+                                            uint64_t v202 = *(uint64_t*)sub_14000e6a0(rsp - 0x3a8, rsp + 0x10, 2, 1) /* arguments inferred */;
+                                            *(uint64_t*)(rsp + 8) = 0;
+                                            v203 = *(uint64_t*)(rsp - 0x4d8);
+                                            uint64_t v204 = *(uint64_t*)v203;
+                                            *(uint64_t*)(rsp + 8) = v204;
+                                            if (v204 != v203) {
+                                                do {
+                                                    *(uint64_t*)(rsp - 0x4a8) = 0x140277f48;
+                                                    *(uint64_t*)(rsp - 0x4a0) = rsp + 8;
+                                                    *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                    sub_140012bf0(v202, rsp - 0x4a8, v203) /* arguments inferred */;
+                                                    sub_140017bd0(rsp + 8) /* arguments inferred */;
+                                                    v203 = *(uint64_t*)(rsp - 0x4d8);
+                                                } while (*(uint64_t*)(rsp + 8) != v203);
+                                            }
+                                            sub_140010bc0(rsp - 0x4d8, rsp - 0x4d8, *(uint64_t*)(v203 + 8)) /* arguments inferred */;
+                                            mi_free_size(*(uint64_t*)(rsp - 0x4d8), 0x48) /* arguments inferred */;
+                                        }
+                                        sub_140015630(rsp + 0x10) /* arguments inferred */;
+                                        sub_140015630(rsp + 0x18) /* arguments inferred */;
+                                        v5 = 0;
+                                    }
+                                } else {
+                                    iQ::AttrContainer::getField(*(uint64_t*)(rcx + 0x1d0), rsp + 8, 7) /* arguments inferred */;
+                                    uint32_t v205 = v56 | 0x100000;
+                                    sub_140013660(rsp + 0x10, rsp + 8) /* arguments inferred */;
+                                    sub_140015630(rsp + 8) /* arguments inferred */;
+                                    uint64_t *v206 = *(uint64_t **)(rsp + 0x10);
+                                    if (v206 == 0) {
+                                        v207 = v205 | 0x200;
+                                        v208 = 0;
+                                        v209 = rsp + 0x18;
+                                    } else {
+                                        v209 = ((uint64_t (*)())*(uint64_t*)(*v206 + 0x190))(v206, rsp - 0x4b0) /* arguments inferred */;
+                                        v207 = v205 | 0x100;
+                                        v208 = *(uint64_t*)v209;
+                                    }
+                                    *(uint64_t*)(rsp + 8) = v208;
+                                    *(uint64_t*)v209 = 0;
+                                    uint32_t v210 = v207;
+                                    if (!!((v207 >> 9) & 1)) {
+                                        v207 = v210 & 0xfffffdff;
+                                        sub_140015630(rsp + 0x18) /* arguments inferred */;
+                                    }
+                                    if (!!((v207 >> 8) & 1)) sub_140015630(rsp - 0x4b0) /* arguments inferred */;
+                                    if (v208 != 0) {
+                                        uint64_t v211 = sub_14000e6a0(rsp + 0x18, rsp + 8, 2, 1) /* arguments inferred */;
+                                        *(uint64_t*)(rsp - 0x4a8) = 0x140277f10;
+                                        *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                        sub_140012bf0(*(uint64_t*)v211, rsp - 0x4a8) /* arguments inferred */;
+                                    }
+                                    sub_140015630(rsp + 8) /* arguments inferred */;
+                                    sub_140015630(rsp + 0x10) /* arguments inferred */;
+                                    v5 = 0;
+                                }
+                            } else {
+                                sub_14002cc10(rcx + 0xd48, rsp - 0x4d8) /* arguments inferred */;
+                                v212 = *(uint64_t*)(rsp - 0x4d8);
+                                v213 = *(uint64_t*)v212;
+                                *(uint64_t*)(rsp - 0x380) = v213;
+                                while (v213 != v212) {
+                                    struct s_140019ef0_3 *v214 = (struct s_140019ef0_3 *)LS_1_1::File::fromString(rsp - 0x548, v213 + 0x20, v212) /* arguments inferred */;
+                                    uint64_t v215 = v214->field_0;
+                                    *(uint64_t*)(rsp - 0x410) = v215;
+                                    uint64_t v216 = v214->field_8;
+                                    *(uint64_t*)(rsp - 0x408) = v216;
+                                    v214->field_0 = v214->field_8 = 0;
+                                    if (*(uint64_t*)(rsp - 0x540) != 0) sub_14001f940(*(uint64_t*)(rsp - 0x540)) /* arguments inferred */;
+                                    if (v215 != 0) {
+                                        if ((uint8_t)LS_1_1::File::exists(v215) /* arguments inferred */ != 0) {
+                                            *(uint128_t*)(rsp - 0x428) = 0;
+                                            iQ::AppPackage::read(v215, rsp - 0x428) /* arguments inferred */;
+                                            if (*(uint64_t*)(rsp - 0x428) != 0) {
+                                                iQ::AppPackage::getManifest(*(uint64_t*)(rsp - 0x428), rsp + 0x18) /* arguments inferred */;
+                                                if (*(uint64_t*)(rsp + 0x18) != 0) {
+                                                    *(uint64_t*)(rsp + 8) = sub_14002cec0(*(uint64_t*)(rsp + 0x18), 0) /* arguments inferred */;
+                                                    sub_140017810(rsp + 8, rsp - 0x520) /* arguments inferred */;
+                                                    if ((uint32_t)iQ::AppManager::installApp(v39, v215) /* arguments inferred */ != 0) {
+                                                        if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                                        v217 = *(uint32_t **)(rsp + 0x18);
+                                                        v218 = v217 == 0;
+                                                        if (!v218) {
+                                                            v219 = v217[6];
+                                                            v217[6] = v219 - 1;
+                                                            if (v219 == 1) {
+                                                                v220 = sub_14000d1d0(v217 + 2 /* 8 bytes */) /* arguments inferred */;
+                                                                if ((uint8_t)LS_1_1::WeakHandle::tryDestroy(v220) /* arguments inferred */ != 0) {
+                                                                    v217[6] = 0xf000dead;
+                                                                    if (!v218) ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v217 + 8))(v217, 1) /* arguments inferred */;
+                                                                }
+                                                            }
+                                                        }
+                                                    } else {
+                                                        iQ::AttrContainer::getField(*(uint64_t*)(rcx + 0x1d0), rsp - 0x4b8, 7) /* arguments inferred */;
+                                                        sub_140013660(rsp + 0x10, rsp - 0x4b8) /* arguments inferred */;
+                                                        sub_140015630(rsp - 0x4b8) /* arguments inferred */;
+                                                        uint64_t *v221 = *(uint64_t **)(rsp + 0x10);
+                                                        if (v221 == 0) {
+                                                            v56 = v56 | 0x80;
+                                                            v222 = 0;
+                                                            v223 = rsp - 0x418;
+                                                        } else {
+                                                            v223 = ((uint64_t (*)())*(uint64_t*)(*v221 + 0x190))(v221, rsp - 0x4b0) /* arguments inferred */;
+                                                            v56 = v56 | 0x40;
+                                                            v222 = *(uint32_t **)v223;
+                                                        }
+                                                        *(uint64_t*)(rsp + 8) = (uint64_t)v222;
+                                                        *(uint64_t*)v223 = 0;
+                                                        if ((int8_t)v56 < 0) {
+                                                            v56 = v56 & 0xffffff7f;
+                                                            sub_140015630(rsp - 0x418) /* arguments inferred */;
+                                                        }
+                                                        if ((v56 & 0x40) != 0) {
+                                                            v56 = v56 & 0xffffffbf;
+                                                            sub_140015630(rsp - 0x4b0) /* arguments inferred */;
+                                                        }
+                                                        if (v222 != 0) {
+                                                            uint64_t v224 = sub_14000e6a0(rsp - 0x3d0, rsp + 8, 2, 1) /* arguments inferred */;
+                                                            *(uint64_t*)(rsp - 0x4a8) = 0x140277ed8;
+                                                            *(uint64_t*)(rsp - 0x4a0) = rsp - 0x520;
+                                                            *(uint64_t*)(rsp - 0x470) = rsp - 0x4a8;
+                                                            sub_140012bf0(*(uint64_t*)v224, rsp - 0x4a8) /* arguments inferred */;
+                                                            uint32_t *v225 = v222 + 6 /* 0x18 bytes */;
+                                                            uint32_t v226 = *v225;
+                                                            *v225 = v226 - 1;
+                                                            if (v226 == 1) {
+                                                                uint64_t v227 = sub_14000d1d0(v222 + 2 /* 8 bytes */) /* arguments inferred */;
+                                                                if ((uint8_t)LS_1_1::WeakHandle::tryDestroy(v227) /* arguments inferred */ != 0) {
+                                                                    *v225 = 0xf000dead;
+                                                                    ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v222 + 8))(v222, 1) /* arguments inferred */;
+                                                                }
+                                                            }
+                                                            sub_140015630(rsp + 0x10) /* arguments inferred */;
+                                                            if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                                            v217 = *(uint32_t **)(rsp + 0x18);
+                                                            v218 = v217 == 0;
+                                                            if (!v218) {
+                                                                v219 = v217[6];
+                                                                v217[6] = v219 - 1;
+                                                                if (v219 == 1) {
+                                                                    v220 = sub_14000d1d0(v217 + 2 /* 8 bytes */) /* arguments inferred */;
+                                                                    if ((uint8_t)LS_1_1::WeakHandle::tryDestroy(v220) /* arguments inferred */ != 0) {
+                                                                        v217[6] = 0xf000dead;
+                                                                        if (!v218) ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v217 + 8))(v217, 1) /* arguments inferred */;
+                                                                    }
+                                                                }
+                                                            }
+                                                        } else {
+                                                            sub_140015630(rsp + 0x10) /* arguments inferred */;
+                                                            if (*(uint8_t*)(rsp - 0x500) != (uint8_t)(uint64_t)v222) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                                            uint32_t *v228 = *(uint32_t **)(rsp + 0x18);
+                                                            bool v229 = v228 == 0;
+                                                            if (!v229) {
+                                                                uint32_t v230 = v228[6];
+                                                                v228[6] = v230 - 1;
+                                                                if (v230 == 1) {
+                                                                    uint64_t v231 = sub_14000d1d0(v228 + 2 /* 8 bytes */) /* arguments inferred */;
+                                                                    if ((uint8_t)LS_1_1::WeakHandle::tryDestroy(v231) /* arguments inferred */ != 0) {
+                                                                        v228[6] = 0xf000dead;
+                                                                        if (!v229) ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v228 + 8))(v228, 1) /* arguments inferred */;
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if (*(uint64_t*)(rsp - 0x420) != 0) sub_14001f940(*(uint64_t*)(rsp - 0x420)) /* arguments inferred */;
+                                        }
+                                    }
+                                    if (v216 != 0) sub_14001f940(v216) /* arguments inferred */;
+                                    sub_140017bd0(rsp - 0x380) /* arguments inferred */;
+                                    v213 = *(uint64_t*)(rsp - 0x380);
+                                    v212 = *(uint64_t*)(rsp - 0x4d8);
+                                }
+                                sub_140010bc0(rsp - 0x4d8, rsp - 0x4d8, *(uint64_t*)(v212 + 8)) /* arguments inferred */;
+                                mi_free_size(*(uint64_t*)(rsp - 0x4d8), 0x48) /* arguments inferred */;
+                                v5 = 0;
+                            }
+                        }
+                    } else {
+                        uint64_t v232 = mi_new(0x148) /* arguments inferred */;
+                        *(uint64_t*)(rsp + 8) = v232;
+                        if (v232 == 0) {
+                            v233 = 0;
+                        } else {
+                            uint64_t v234 = mfc140u_ordinal_7173();
+                            uint64_t v235 = vtable_1402847e0::vfunc_0();
+                            v233 = sub_1400a9da0(v232, 2, vtable_140282968::vfunc_0(), v235, /*?*/ v234) /* arguments inferred */;
+                        }
+                        mfc140u_ordinal_1844(rcx, v233) /* arguments inferred */;
+                        uint64_t v236 = mi_new(0x148) /* arguments inferred */;
+                        *(uint64_t*)(rsp + 8) = v236;
+                        if (v236 == 0) {
+                            v237 = 0;
+                        } else {
+                            uint64_t v238 = mfc140u_ordinal_7173();
+                            uint64_t v239 = vtable_1402847e0::vfunc_0();
+                            v237 = sub_1400a9da0(v236, 3, vtable_140282968::vfunc_0(), v239, /*?*/ v238) /* arguments inferred */;
+                        }
+                        mfc140u_ordinal_1844(rcx, v237) /* arguments inferred */;
+                        uint64_t v240 = mi_new(0x148) /* arguments inferred */;
+                        *(uint64_t*)(rsp + 8) = v240;
+                        if (v240 == 0) {
+                            v241 = 0;
+                        } else {
+                            uint64_t v242 = mfc140u_ordinal_7173();
+                            uint64_t v243 = vtable_1402847e0::vfunc_0();
+                            v241 = sub_1400a9da0(v240, 0x18, vtable_140282968::vfunc_0(), v243, /*?*/ v242) /* arguments inferred */;
+                        }
+                        mfc140u_ordinal_1844(rcx, v241) /* arguments inferred */;
+                        uint64_t v244 = mi_new(0x148) /* arguments inferred */;
+                        *(uint64_t*)(rsp + 8) = v244;
+                        if (v244 == 0) {
+                            v245 = 0;
+                        } else {
+                            uint64_t v246 = mfc140u_ordinal_7173();
+                            uint64_t v247 = vtable_1402847e0::vfunc_0();
+                            v245 = sub_1400a9da0(v244, 0x19, vtable_140282968::vfunc_0(), v247, /*?*/ v246) /* arguments inferred */;
+                        }
+                        mfc140u_ordinal_1844(rcx, v245) /* arguments inferred */;
+                        uint64_t v248 = mi_new(0x148) /* arguments inferred */;
+                        *(uint64_t*)(rsp + 8) = v248;
+                        if (v248 == 0) {
+                            v249 = 0;
+                        } else {
+                            uint64_t v250 = mfc140u_ordinal_7173();
+                            uint64_t v251 = vtable_1402847e0::vfunc_0();
+                            v249 = sub_1400a9da0(v248, 0x1a, vtable_140282968::vfunc_0(), v251, /*?*/ v250) /* arguments inferred */;
+                        }
+                        mfc140u_ordinal_1844(rcx, v249) /* arguments inferred */;
+                        if (*(uint32_t*)(rcx + 0xe18) != 1) {
+                            mfc140u_ordinal_14091(rcx) /* arguments inferred */;
+                        } else {
+                            mfc140u_ordinal_12217(rcx, 1) /* arguments inferred */;
+                        }
+                        uint64_t v252 = mfc140u_ordinal_5401(rcx) /* arguments inferred */;
+                        *(uint64_t*)(rsp + 0x10) = v252;
+                        if (v252 != 0) {
+                            do {
+                                uint64_t v253 = mfc140u_ordinal_5971(rcx, rsp + 0x10) /* arguments inferred */;
+                                mfc140u_ordinal_296(rsp + 8) /* arguments inferred */;
+                                uint64_t v254 = *(uint64_t*)(*(uint64_t*)v253 + 0xd8);
+                                if ((uint32_t)((uint64_t (*)())v254)(v253, rsp + 8, 4, v254) /* arguments inferred */ != 0) {
+                                    sub_140014c00(rsp - 0x548, rsp + 8) /* arguments inferred */;
+                                    iQ::RegKeys::RegKeys(rsp - 0x4a8, rsp - 0x548, 0xffffffff80000000, 0) /* arguments inferred */;
+                                    if (*(uint8_t*)(rsp - 0x528) != 0) sub_140020e40(rsp - 0x548) /* arguments inferred */;
+                                    sub_140014c00(rsp - 0x520, rsp + 8) /* arguments inferred */;
+                                    uint64_t v255 = LS_1_1::operator_plus(rsp - 0x548, rsp - 0x520, L"\\ShellNew" /* 0x1402769e8 */) /* arguments inferred */;
+                                    sub_1400176d0(rsp - 0x520, v255) /* arguments inferred */;
+                                    if (*(uint8_t*)(rsp - 0x528) != 0) sub_140020e40(rsp - 0x548) /* arguments inferred */;
+                                    iQ::RegKeys::deleteKey(rsp - 0x4a8, rsp - 0x520) /* arguments inferred */;
+                                    if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                                    iQ::RegKeys::~RegKeys(rsp - 0x4a8) /* arguments inferred */;
+                                }
+                                mfc140u_ordinal_1033(rsp + 8) /* arguments inferred */;
+                            } while (*(uint64_t*)(rsp + 0x10) != 0);
+                        }
+                        v5 = 0;
+                    }
+                } else {
+                    v256 = mi_new(0xb0) /* arguments inferred */;
+                    *(uint64_t*)(rsp + 8) = v256;
+                    if (v256 == 0) {
+                        v256 = 0;
+                    } else {
+                        *(uint128_t*)v256 = 0;
+                        *(uint32_t*)(v256 + 8) = 1;
+                        *(uint32_t*)(v256 + 0xc) = 1;
+                        *(uint64_t*)v256 = (uint64_t)&g_140277c20;
+                        LS_1_1::String::String(rsp - 0x548, &g_14027399c) /* arguments inferred */;
+                        LS_1_1::String::String(rsp - 0x520, &g_14027399c) /* arguments inferred */;
+                        iQ::Exception::Exception(v256 + 0x10, 6, rsp - 0x520, rsp - 0x548) /* arguments inferred */;
+                        if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                        if (*(uint8_t*)(rsp - 0x528) != 0) sub_140020e40(rsp - 0x548) /* arguments inferred */;
+                    }
+                    uint64_t v257 = v256 + 0x10;
+                    *(uint64_t*)(rsp - 0x4d8) = v257;
+                    *(uint64_t*)(rsp - 0x4d0) = v256;
+                    ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v257 + 0x20))(v257) /* arguments inferred */;
+                    if (v256 != 0) sub_14001f940(v256) /* arguments inferred */;
+                    v5 = 0;
+                }
+            } else {
+                uint64_t v258 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0x90))(rcx + 0x1c8) /* arguments inferred */;  // virtual: CAppApp::slot_18
+                LPCWSTR v259 = (LPCWSTR)LS_1_1::String::String(rsp - 0x520, v258) /* arguments inferred */;
+                if (*(uint8_t*)(v259 + 0x10) != 0) {
+                    *(LPCWSTR*)(rsp - 0x4b8) = v259;
+                    if (*(uint64_t*)(v259 + 0xc) > 7) *(uint64_t*)(rsp - 0x4b8) = *(uint64_t*)v259;
+                }
+                MessageBoxW(0, L"The processor of this computer does not support the AVX2 instruction set, which SCENE requires.\n\nPlease use a computer with an Intel Core processor of the 4th generation (2013) or newer, or an AMD Ryz" /* 0x140276770, truncated, 628 bytes */, *(uint64_t*)(rsp - 0x4b8), 0x10);
+                if (*(uint8_t*)(rsp - 0x500) != 0) sub_140020e40(rsp - 0x520) /* arguments inferred */;
+                v5 = 0;
+            }
+        } else {
+            uint64_t v260 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)(rcx + 0x1c8) + 0x90))(rcx + 0x1c8) /* arguments inferred */;  // virtual: CAppApp::slot_18
+            LS_1_1::String::String(rsp - 0x548, v260) /* arguments inferred */;
+            uint32_t v261 = LS_1_1::String::compareIgnoreCase(rsp - 0x548, L"SCENE Capture" /* 0x1402736e0 */) /* arguments inferred */;
+            if (*(uint32_t*)(rcx + 0xe18) != 0) {
+                v38 = 0x18000;
+                v262 = (v14 & 0xffffffffffffff00) | 1;
+            } else {
+                if (*(uint64_t*)(sub_14002cc10(rcx + 0xd48, rsp - 0x4d8) /* arguments inferred */ + 8) != 0 || rcx[0xecc] != 0 || rcx[0xecb] != 0) {
+                    v38 = 0x18001;
+                    v262 = (v14 & 0xffffffffffffff00) | 1;
+                } else {
+                    v262 = (v14 & 0xffffffffffffff00) | 0;
+                    v38 = 0x18001;
+                }
+            }
+            if ((v38 & 1) != 0) {
+                v38 = v38 & 0xfffffffe;
+                v263 = *(uint64_t **)(rsp - 0x4d8);
+                v264 = *(uint8_t **)(v263 + 1 /* 8 bytes */);
+                if (v264[0x19] == 0) {
+                    while (true) {
+                        sub_140010bc0(rsp - 0x4d8, rsp - 0x4d8, *(uint64_t*)(v264 + 0x10)) /* arguments inferred */;
+                        uint8_t *v265 = *(uint8_t **)v264;
+                        uint8_t *v266 = v264 + 0x20;
+                        if (v264[0x40] != 0) sub_140020e40(v266) /* arguments inferred */;
+                        mi_free_size(v264, 0x48) /* arguments inferred */;
+                        if (v265[0x19] != 0) break;
+                        v264 = v265;
+                    }
+                    v263 = *(uint64_t **)(rsp - 0x4d8);
+                }
+                mi_free_size(v263, 0x48) /* arguments inferred */;
+            }
+            if (v261 == 0) {
+            L_14001a76e:
+                if (*(uint8_t*)(rsp - 0x528) != 0) sub_140020e40(rsp - 0x548) /* arguments inferred */;
+                goto L_14001a786;
+            }
+            if (v262 != 0) goto L_14001a76e;
+            uint64_t v267 = iQ::Version::getLicenseVersion(g_14026f9e0) /* arguments inferred */;
+            LS_1_1::String::String(rsp - 0x410, v267) /* arguments inferred */;
+            sub_14002d360(rcx, rsp - 0x548, rsp - 0x410) /* arguments inferred */;
+            v268 = mi_new(0x68) /* arguments inferred */;
+            *(uint64_t*)(rsp + 8) = v268;
+            if (v268 == 0) {
+                v268 = 0;
+            } else {
+                *(uint128_t*)v268 = 0;
+                *(uint32_t*)(v268 + 8) = 1;
+                *(uint32_t*)(v268 + 0xc) = 1;
+                *(uint64_t*)v268 = (uint64_t)&g_140277bf8;
+                iQ::LicensingToolManager::LicensingToolManager(v268 + 0x10) /* arguments inferred */;
+            }
+            v38 = v38 | 0x40000;
+            v269 = v268 + 0x10;
+            *(uint64_t*)(rcx + 0x1030) = v269;
+            uint64_t v270 = *(uint64_t*)(rcx + 0x1038);
+            *(uint64_t*)(rcx + 0x1038) = v268;
+            if (v270 != 0) {
+                sub_14001f940(v270) /* arguments inferred */;
+                v269 = *(uint64_t*)(rcx + 0x1030);
+            }
+            v271 = (rcx[0xe40] != 0 || rcx[0xe1c] != 0) ? (unknown_r9_14001a68c & 0xffffffffffffff00) | 1 : (unknown_r9_14001a68c & 0xffffffffffffff00) | 0;
+            uint8_t v272 = iQ::LicensingToolManager::init(v269, rsp - 0x548, rsp - 0x410, v271) /* arguments inferred */;
+            if (v272 != 0) {
+                if (*(uint8_t*)(rsp - 0x3f0) != 0) sub_140020e40(rsp - 0x410) /* arguments inferred */;
+                goto L_14001a76e;
+            }
+            if (*(uint8_t*)(rsp - 0x3f0) != v272) sub_140020e40(rsp - 0x410) /* arguments inferred */;
+            if (*(uint8_t*)(rsp - 0x528) != 0) sub_140020e40(rsp - 0x548) /* arguments inferred */;
+            v5 = 0;
+        }
+    }
+    uint64_t *v273 = *(uint64_t **)(rsp + 0x20);
+    if (v273 != 0) {
+        if (v273[1] != 0) {
+            uint64_t *v274 = *(uint64_t **)(v273[1]);
+            ((uint64_t (*)())*v274)(v273[1], 1, v274) /* arguments inferred */;
+        }
+        sub_140016080(v273) /* arguments inferred */;
+        mi_free_size(v273, 0x10) /* arguments inferred */;
+    }
+    return (uint32_t)v5;
+}

@@ -1,0 +1,662 @@
+struct s_1400bf260_1 {
+    uint64_t field_0;
+    uint32_t field_8;
+    uint32_t field_c;
+};
+struct s_1400bf260_2 {
+    uint64_t field_0;
+    uint32_t field_8;
+    uint32_t field_c;
+};
+struct s_1400bf260_3 {
+    uint64_t field_0;
+    uint32_t field_8;
+    uint32_t field_c;
+};
+struct s_1400bf260_4 {
+    uint8_t field_0;
+    uint8_t field_1;
+    uint16_t field_2;
+    uint8_t pad_4[4];
+};
+struct s_1400bf260_5 {
+    uint64_t field_0;
+    uint64_t field_8;
+    uint8_t pad_10[8];
+};
+struct s_1400bf260_6 {
+    uint128_t field_0 __attribute__((packed));
+    uint128_t field_10 __attribute__((packed));
+    uint8_t field_20;
+    uint8_t field_21;
+    uint16_t field_22 __attribute__((packed));
+    uint32_t field_24 __attribute__((packed));
+};
+struct s_1400bf260_7 {
+    uint8_t pad_0[8];
+    uint64_t field_8;
+    uint8_t pad_10[0x10];
+};
+struct s_1400bf260_8 {
+    uint32_t field_0;
+    uint8_t pad_4[4];
+};
+struct s_1400bf260_9 {
+    uint8_t pad_0[0x20];
+    uint8_t field_20;
+    uint8_t pad_21[0xf];
+    uint64_t field_30;
+    uint8_t field_38;
+    uint8_t pad_39[7];
+    uint64_t field_40;
+    uint64_t field_48;
+    uint8_t pad_50[8];
+};
+struct s_1400bf260_10 {
+    uint8_t pad_0[0x20];
+    uint8_t field_20;
+    uint8_t pad_21[7];
+    uint64_t field_28;
+};
+struct s_1400bf260_11 {
+    uint64_t field_0;
+    uint64_t field_8;
+    uint64_t field_10;
+    uint64_t field_18;
+    uint64_t field_20;
+    uint64_t field_28;
+    uint64_t field_30;
+};
+struct s_1400bf260_12 {
+    uint128_t field_0 __attribute__((packed));
+    uint128_t field_10 __attribute__((packed));
+    uint8_t field_20;
+    uint8_t field_21;
+    uint16_t field_22 __attribute__((packed));
+    uint32_t field_24 __attribute__((packed));
+};
+struct s_1400bf260_13 {
+    uint128_t field_0;
+    uint128_t field_10;
+    uint8_t field_20;
+    uint8_t field_21;
+    uint16_t field_22;
+    uint32_t field_24;
+    uint64_t field_28;
+};
+struct s_1400bf260_14 {
+    uint128_t field_0 __attribute__((packed));
+    uint128_t field_10 __attribute__((packed));
+    uint8_t field_20;
+    uint8_t field_21;
+    uint16_t field_22 __attribute__((packed));
+    uint32_t field_24 __attribute__((packed));
+};
+struct s_1400bf260_15 {
+    uint128_t field_0 __attribute__((packed));
+    uint128_t field_10 __attribute__((packed));
+    uint8_t field_20;
+    uint8_t field_21;
+    uint16_t field_22 __attribute__((packed));
+    uint32_t field_24 __attribute__((packed));
+};
+struct s_1400bf260_16 {
+    uint128_t field_0 __attribute__((packed));
+    uint128_t field_10 __attribute__((packed));
+    uint8_t field_20;
+    uint8_t field_21;
+    uint16_t field_22 __attribute__((packed));
+    uint32_t field_24 __attribute__((packed));
+};
+struct s_1400bf260_17 {
+    uint128_t field_0;
+    uint128_t field_10;
+    uint8_t field_20;
+    uint8_t field_21;
+    uint16_t field_22;
+    uint32_t field_24;
+    uint64_t field_28;
+};
+struct s_1400bf260_18 {
+    uint128_t field_0 __attribute__((packed));
+    uint128_t field_10 __attribute__((packed));
+    uint8_t field_20;
+    uint8_t field_21;
+    uint16_t field_22 __attribute__((packed));
+    uint32_t field_24 __attribute__((packed));
+};
+struct s_1400bf260_19 {
+    uint128_t field_0;
+    uint128_t field_10;
+    uint8_t field_20;
+    uint8_t field_21;
+    uint16_t field_22;
+    uint32_t field_24;
+    uint8_t pad_28[0x48];
+};
+// assumes: microsoft_x64 at 160 calls with inferred arguments; a callee given a frame address touches only the object there; 28 stores of stack arguments shown only as the arguments of their calls; saves of rbx, rbp, rsi, rdi, r12, r13, r14, r15 not shown
+uint64_t sub_1400bf260(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9, uint64_t stack_28, uint64_t stack_30) {
+    uint64_t local_208;
+    extern uint32_t g_1400c02b8[];
+    struct s_1400bf260_4 local_res20;
+    struct s_1400bf260_5 local_2a0;
+    struct s_1400bf260_6 local_2c8;
+    struct s_1400bf260_7 local_228;
+    struct s_1400bf260_8 local_288;
+    struct s_1400bf260_9 local_280;
+    struct s_1400bf260_10 local_120;
+    struct s_1400bf260_11 local_158;
+    struct s_1400bf260_12 local_200;
+    struct s_1400bf260_13 local_1d8;
+    struct s_1400bf260_14 local_1a8;
+    struct s_1400bf260_15 local_180;
+    struct s_1400bf260_16 local_f0;
+    struct s_1400bf260_17 local_c8;
+    struct s_1400bf260_18 local_98;
+    struct s_1400bf260_19 local_70;
+    bool v17;
+    uint8_t v1, v18, v32;
+    uint32_t v55;
+    uint64_t v2, v4, v8, v57, v62, v64, v66, v76, v77;
+    uint64_t *v59;
+    uint64_t *v61;
+    uint64_t *v65;
+    uint64_t *v75;
+    *(uint8_t*)(rsp + 0x18) = r8;
+    local_res20.field_0 = local_res20.field_1 = local_res20.field_2 = 0;
+    local_2a0.field_0 = rsp + 0x18;
+    local_2a0.field_8 = r9;
+    if ((uint8_t)r8 != 0) {
+        v1 = r8;
+        v2 = (rdi & 0xffffffffffffff00) | 0;
+    } else {
+        uint32_t v3 = iQ::LicensingToolManager::lastUsedLicenseType(r9) /* arguments inferred */;
+        v1 = *(uint8_t*)(rsp + 0x18);
+        v2 = (v3 != 2) ? (rdi & 0xffffffffffffff00) | 0 : (rdi & 0xffffffffffffff00) | 1;
+    }
+    if (v1 == 0) {
+        if ((uint8_t)v2 == 0) {
+            v4 = *(uint64_t*)iQ::LicensingToolManager::loginMainProductOnce(r9, &local_228, rcx, rdx) /* arguments inferred */;
+            struct s_1400bf260_1 *v5 = (struct s_1400bf260_1 *)local_228.field_8;
+            if (v5 != 0) {
+                uint32_t v6 = v5->field_8;
+                v5->field_8 = v6 - 1;
+                if (v6 == 1) {
+                    ((uint64_t (*)())*(uint64_t*)(v5->field_0))(v5) /* arguments inferred */;
+                    uint32_t v7 = v5->field_c;
+                    v5->field_c = v7 - 1;
+                    if (v7 == 1) ((uint64_t (*)())*(uint64_t*)(v5->field_0 + 8))(v5) /* arguments inferred */;
+                }
+            }
+            if (v4 != 0) {
+                v8 = local_2a0.field_0;
+                if (*(uint8_t*)v8 == 0) v8 = iQ::LicensingToolManager::rememberLicenseType(local_2a0.field_8, 1) /* arguments inferred */;
+                uint64_t *v9 = stack_28;
+                uint64_t v10 = v9[7];
+                if (v10 != 0) {
+                    v8 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v10 + 0x20))(v10, v10 != (uint64_t)v9) /* arguments inferred */;
+                    v9[7] = 0;
+                }
+                uint64_t *v11 = stack_30;
+                uint64_t v12 = v11[7];
+                if (v12 == 0) return (v8 & 0xffffffffffffff00) | 1;
+                uint64_t v13 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v12 + 0x20))(v12, v12 != (uint64_t)v11) /* arguments inferred */;
+                v11[7] = 0;
+                return (v13 & 0xffffffffffffff00) | 1;
+            }
+        } else {
+            uint64_t v14 = iQ::Models::the(/* unknown arguments */);
+            LS_1_1::String::String(&local_2c8, L"The Sphere XG seat license was used last time, checking it first." /* 0x140286c40 */) /* arguments inferred */;
+            iQ::Models::appendLogMsgExt(v14, &local_2c8, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x123, /*?*/ 0) /* arguments inferred */;
+            if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+            v4 = 0;
+        }
+    } else {
+        uint64_t v15 = iQ::Models::the(/* unknown arguments */);
+        LS_1_1::String::String(&local_2c8, L"-forceSceneSeatLicense: skipping the classic license and asking Sphere XG for a seat. This is a test setting." /* 0x140286b60 */) /* arguments inferred */;
+        iQ::Models::appendLogMsgExt(v15, &local_2c8, 3, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x11f, /*?*/ (uint64_t)"iQ::startupLicenseGate" /* 0x140286b48 */) /* arguments inferred */;
+        if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+        v4 = 0;
+    }
+    uint64_t v16 = iQ::LicensingToolManager::checkSceneSeatLicense(r9, &local_288) /* arguments inferred */;
+    if ((uint8_t)v2 == 0) {
+        v17 = 0;
+        v18 = (v2 & 0xffffffffffffff00) | 0;
+    } else if (local_288.field_0 != 0) {
+        v16 = iQ::LicensingToolManager::loginMainProductOnce(r9, &local_228, rcx, rdx) /* arguments inferred */;
+        if (*(uint64_t*)v16 == 0) {
+            v17 = 1;
+            v18 = (v2 & 0xffffffffffffff00) | 0;
+        } else {
+            v17 = 1;
+            v18 = 1;
+        }
+    } else {
+        if (local_280.field_38 == 0 || local_280.field_40 == 0 || (v16 = (v16 & 0xffffffffffffff00) | ((int64_t)local_280.field_48 <= 0x2a300), (int64_t)local_280.field_48 > 0x2a300)) {
+            v17 = 0;
+            v18 = (v2 & 0xffffffffffffff00) | 0;
+        } else {
+            v16 = iQ::LicensingToolManager::loginMainProductOnce(r9, &local_228, rcx, rdx) /* arguments inferred */;
+            if (*(uint64_t*)v16 == 0) {
+                v17 = 1;
+                v18 = (v2 & 0xffffffffffffff00) | 0;
+            } else {
+                v17 = 1;
+                v18 = 1;
+            }
+        }
+    }
+    if ((v17 & 1) != 0) {
+        struct s_1400bf260_2 *v19 = (struct s_1400bf260_2 *)local_228.field_8;
+        if (v19 != 0) {
+            uint32_t v20 = v19->field_8;
+            v16 = v20;
+            v19->field_8 = v20 - 1;
+            if (v20 == 1) {
+                ((uint64_t (*)())*(uint64_t*)(v19->field_0))(v19) /* arguments inferred */;
+                uint32_t v21 = v19->field_c;
+                v16 = v21;
+                v19->field_c = v21 - 1;
+                if (v21 == 1) v16 = ((uint64_t (*)())*(uint64_t*)(v19->field_0 + 8))(v19) /* arguments inferred */;
+            }
+        }
+    }
+    if (v18 != 0) {
+        iQ::LicensingToolManager::discardSceneSeatVerdict(r9) /* arguments inferred */;
+        uint64_t v22 = iQ::Models::the();
+        LS_1_1::String::String(&local_2c8, L"A classic license was found, the Sphere XG seat license is not used." /* 0x140286cd0 */) /* arguments inferred */;
+        iQ::Models::appendLogMsgExt(v22, &local_2c8, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x13a, /*?*/ v4) /* arguments inferred */;
+        if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+        v8 = local_2a0.field_0;
+        if (*(uint8_t*)v8 == 0) v8 = iQ::LicensingToolManager::rememberLicenseType(local_2a0.field_8, 1) /* arguments inferred */;
+        if (local_280.field_20 != 0) v8 = sub_140020e40(&local_280) /* arguments inferred */;
+        uint64_t *v23 = stack_28;
+        uint64_t v24 = v23[7];
+        if (v24 != 0) {
+            v8 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v24 + 0x20))(v24, v24 != (uint64_t)v23) /* arguments inferred */;
+            v23[7] = v4;
+        }
+        uint64_t *v25 = stack_30;
+        uint64_t v26 = v25[7];
+        if (v26 == 0) return (v8 & 0xffffffffffffff00) | 1;
+        uint64_t v27 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v26 + 0x20))(v26, v26 != (uint64_t)v25) /* arguments inferred */;
+        v25[7] = v4;
+        return (v27 & 0xffffffffffffff00) | 1;
+    }
+    if (local_288.field_0 == 0) {
+        iQ::LicensingToolManager::startSceneSeatLicenseMonitor(r9) /* arguments inferred */;
+        if (local_280.field_38 != 0 && local_280.field_40 != 0 && (int64_t)local_280.field_48 <= 0x2a300) {
+            uint64_t v28 = iQ::Models::the();
+            sub_1400bd2b0(&local_228, local_280.field_48) /* arguments inferred */;
+            uint64_t v29 = LS_1_1::String::String(&local_120, &local_228) /* arguments inferred */;
+            uint64_t v30 = LS_1_1::operator_plus(&local_158, L"The Sphere XG licensing session runs out in less than " /* 0x140286dc0 */, v29) /* arguments inferred */;
+            uint64_t v31 = LS_1_1::operator_plus(&local_2c8, v30, L" seconds, asking the user to sign in again." /* 0x140286d60 */) /* arguments inferred */;
+            iQ::Models::appendLogMsgExt(v28, v31, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x14e, /*?*/ 0) /* arguments inferred */;
+            if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+            if ((uint8_t)local_158.field_20 != 0) sub_140020e40(&local_158) /* arguments inferred */;
+            if (local_120.field_20 != 0) sub_140020e40(&local_120) /* arguments inferred */;
+            v16 = sub_140015ae0(&local_228) /* arguments inferred */;
+            v32 = (local_288.field_0 != 0 && local_288.field_0 != 1) ? (v16 & 0xffffffffffffff00) | 0 : (v16 & 0xffffffffffffff00) | 1;
+            goto L_1400bf6fd;
+        }
+        uint64_t v33 = iQ::Models::the();
+        LS_1_1::String::String(&local_2c8, L"A Sphere XG seat license was found, continuing start-up." /* 0x140286ad0 */) /* arguments inferred */;
+        iQ::Models::appendLogMsgExt(v33, &local_2c8, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x144, /*?*/ v4) /* arguments inferred */;
+        if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+        v8 = local_2a0.field_0;
+        if (*(uint8_t*)v8 == 0) v8 = iQ::LicensingToolManager::rememberLicenseType(local_2a0.field_8, 2) /* arguments inferred */;
+        if (local_280.field_20 != 0) v8 = sub_140020e40(&local_280) /* arguments inferred */;
+        uint64_t *v34 = stack_28;
+        uint64_t v35 = v34[7];
+        if (v35 != 0) {
+            v8 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v35 + 0x20))(v35, v35 != (uint64_t)v34) /* arguments inferred */;
+            v34[7] = v4;
+        }
+        uint64_t *v36 = stack_30;
+        uint64_t v37 = v36[7];
+        if (v37 == 0) return (v8 & 0xffffffffffffff00) | 1;
+        uint64_t v38 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v37 + 0x20))(v37, v37 != (uint64_t)v36) /* arguments inferred */;
+        v36[7] = v4;
+        return (v38 & 0xffffffffffffff00) | 1;
+    }
+    v32 = (local_288.field_0 == 1) ? (v16 & 0xffffffffffffff00) | 1 : (v16 & 0xffffffffffffff00) | 0;
+    goto L_1400bf6fd;
+L_1400bf6fd:
+    uint8_t v39 = v32;
+    local_res20.field_0 = v39;
+    if (local_288.field_0 != 1) {
+        if (v39 == 0) {
+            uint64_t v40 = iQ::Models::the();
+            LS_1_1::String::String(&local_2c8, L"No license found, asking the user through the splash screen dialog." /* 0x140286fe0 */) /* arguments inferred */;
+            iQ::Models::appendLogMsgExt(v40, &local_2c8, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x16e, /*?*/ 0) /* arguments inferred */;
+            if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+        }
+    } else {
+        iQ::LicensingToolManager::startSceneSeatLicenseMonitor(r9) /* arguments inferred */;
+        if (local_280.field_38 != 0 && (int64_t)local_280.field_30 >= 0x93a80) {
+            uint64_t v41 = iQ::Models::the();
+            sub_1400bd2b0(&local_228, local_280.field_30) /* arguments inferred */;
+            uint64_t v42 = LS_1_1::String::String(&local_158, &local_228) /* arguments inferred */;
+            uint64_t v43 = LS_1_1::operator_plus(&local_120, L"Running on a cached Sphere XG seat license with more than the reminder period left, starting without a reminder. Time remaining: " /* 0x140286e30 */, v42) /* arguments inferred */;
+            iQ::Models::appendLogMsgExt(v41, v43, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x166, /*?*/ 0) /* arguments inferred */;
+            if (local_120.field_20 != 0) sub_140020e40(&local_120) /* arguments inferred */;
+            if ((uint8_t)local_158.field_20 != 0) sub_140020e40(&local_158) /* arguments inferred */;
+            sub_140015ae0(&local_228) /* arguments inferred */;
+            v8 = local_2a0.field_0;
+            if (*(uint8_t*)v8 == 0) v8 = iQ::LicensingToolManager::rememberLicenseType(local_2a0.field_8, 2) /* arguments inferred */;
+            if (local_280.field_20 != 0) v8 = sub_140020e40(&local_280) /* arguments inferred */;
+            uint64_t *v44 = stack_28;
+            uint64_t v45 = v44[7];
+            if (v45 != 0) {
+                v8 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v45 + 0x20))(v45, v45 != (uint64_t)v44) /* arguments inferred */;
+                v44[7] = 0;
+            }
+            uint64_t *v46 = stack_30;
+            uint64_t v47 = v46[7];
+            if (v47 == 0) return (v8 & 0xffffffffffffff00) | 1;
+            uint64_t v48 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v47 + 0x20))(v47, v47 != (uint64_t)v46) /* arguments inferred */;
+            v46[7] = 0;
+            return (v48 & 0xffffffffffffff00) | 1;
+        }
+        uint64_t v49 = iQ::Models::the();
+        LS_1_1::String::String(&local_2c8, L"Running on a cached Sphere XG seat license, reminding the user to sign in." /* 0x140286f40 */) /* arguments inferred */;
+        iQ::Models::appendLogMsgExt(v49, &local_2c8, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x16a, /*?*/ 0) /* arguments inferred */;
+        if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+    }
+    iQ::StartupLicenseGate::activate();
+    uint64_t v50 = (v4 & 0xffffffffffffff00) | 0;
+    local_208 = 0x1402867c0;
+    local_200.field_0 = local_200.field_10 = 0;
+    local_200.field_20 = local_200.field_21 = local_200.field_22 = local_200.field_24 = 0;
+    local_200.field_20 = 0;
+    local_1d8.field_0 = local_1d8.field_10 = 0;
+    local_1d8.field_20 = local_1d8.field_21 = local_1d8.field_22 = local_1d8.field_24 = 0;
+    local_1d8.field_20 = 0;
+    local_1d8.field_28 = 0x140285338;
+    local_1a8.field_0 = local_1a8.field_10 = 0;
+    local_1a8.field_20 = local_1a8.field_21 = local_1a8.field_22 = local_1a8.field_24 = 0;
+    local_1a8.field_20 = 0;
+    local_180.field_0 = local_180.field_10 = 0;
+    local_180.field_20 = local_180.field_21 = local_180.field_22 = local_180.field_24 = 0;
+    local_180.field_20 = 0;
+    iQ::applySeatCheckToDialog(&local_208, &local_288, rcx) /* arguments inferred */;
+    local_158.field_0 = (uint64_t)&local_208;
+    uint64_t *v51 = stack_30;
+    local_158.field_8 = (uint64_t)v51;
+    local_158.field_10 = rcx;
+    local_158.field_18 = (uint64_t)&local_288;
+    local_158.field_20 = r9;
+    local_158.field_28 = (uint64_t)&local_res20;
+    local_158.field_30 = (uint64_t)&local_2a0;
+    uint64_t v52 = sub_1400bd9c0(&local_2c8, rcx, &local_208) /* arguments inferred */;
+    uint64_t *v53 = *(uint64_t **)(v51 + 7 /* 0x38 bytes */);
+    if (v53 == 0) {
+        std::_Xbad_function_call(/* unknown arguments */);
+        __x86_system_breakpoint();
+        __trap();
+    }
+    while (true) {
+        ((uint64_t (*)())*(uint64_t*)(*v53 + 0x10))(v53, v52) /* arguments inferred */;
+        if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+        bool v54 = (uint8_t)v50 == 0;
+        if (v54) {
+            v55 = iQ::StartupLicenseGate::wait();
+        } else {
+            v55 = iQ::StartupLicenseGate::wait(0x7d0) /* arguments inferred */;
+        }
+        uint32_t v56 = v55;
+        if (v56 <= 6) {
+            v57 = (uint64_t)g_1400c02b8[(uint64_t)(int32_t)v56] + 0x140000000;
+            switch (v56) {
+            case 0:
+                if ((uint8_t)iQ::StartupLicenseGate::isActive(v57) /* arguments inferred */ == 0) {
+                    uint64_t v58 = iQ::Models::the();
+                    LS_1_1::String::String(&local_2c8, L"SCENE is closing while the start-up license dialog is open." /* 0x140287070 */) /* arguments inferred */;
+                    iQ::Models::appendLogMsgExt(v58, &local_2c8, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x1af, /*?*/ 0) /* arguments inferred */;
+                    if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+                    v59 = stack_28;
+                    uint64_t *v60 = v59 + 7 /* 0x38 bytes */;
+                    v61 = *(uint64_t **)v60;
+                    if (v61 == 0) {
+                        std::_Xbad_function_call(v61) /* arguments inferred */;
+                        std::_Xbad_function_call(/* unknown arguments */);
+                        __x86_system_breakpoint();
+                        __trap();
+                    }
+                    ((uint64_t (*)())*(uint64_t*)(*v61 + 0x10))(v61) /* arguments inferred */;
+                    sub_1400bd440(&local_208) /* arguments inferred */;
+                    v62 = iQ::StartupLicenseGate::deactivate();
+                    if (local_280.field_20 != 0) v62 = sub_140020e40(&local_280) /* arguments inferred */;
+                    uint64_t v63 = *v60;
+                    if (v63 != 0) {
+                        v62 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v63 + 0x20))(v63, v63 != (uint64_t)v59) /* arguments inferred */;
+                        v59[7] = 0;
+                    }
+                    v64 = v51[7];
+                    if (v64 != 0) {
+                        v65 = *(uint64_t **)v64;
+                        v66 = (unknown_rdx_1400bff9d & 0xffffffffffffff00) | (v64 != (uint64_t)v51);
+                        v62 = ((uint64_t (*)())v65[4])(v64, v66) /* arguments inferred */;
+                        v51[7] = 0;
+                    }
+                    return (v62 & 0xffffffffffffff00) | 0;
+                }
+                if (v54) {
+                    uint64_t v67 = iQ::Models::the();
+                    LS_1_1::String::String(&local_2c8, L"The start-up license gate reported nothing while it was open." /* 0x1402870f0 */) /* arguments inferred */;
+                    iQ::Models::appendLogMsgExt(v67, &local_2c8, 1, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x1b7, /*?*/ "iQ::startupLicenseGate" /* 0x140286b48 */) /* arguments inferred */;
+                    if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+                    v59 = stack_28;
+                    uint64_t *v68 = v59 + 7 /* 0x38 bytes */;
+                    v61 = *(uint64_t **)v68;
+                    if (v61 == 0) {
+                        std::_Xbad_function_call(v61) /* arguments inferred */;
+                        std::_Xbad_function_call(/* unknown arguments */);
+                        __x86_system_breakpoint();
+                        __trap();
+                    }
+                    ((uint64_t (*)())*(uint64_t*)(*v61 + 0x10))(v61) /* arguments inferred */;
+                    sub_1400bd440(&local_208) /* arguments inferred */;
+                    v62 = iQ::StartupLicenseGate::deactivate();
+                    if (local_280.field_20 != 0) v62 = sub_140020e40(&local_280) /* arguments inferred */;
+                    uint64_t v69 = *v68;
+                    if (v69 != 0) {
+                        v62 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v69 + 0x20))(v69, v69 != (uint64_t)v59) /* arguments inferred */;
+                        v59[7] = 0;
+                    }
+                    v64 = v51[7];
+                    if (v64 != 0) {
+                        v65 = *(uint64_t **)v64;
+                        v66 = (unknown_rdx_1400bff9d & 0xffffffffffffff00) | (v64 != (uint64_t)v51);
+                        v62 = ((uint64_t (*)())v65[4])(v64, v66) /* arguments inferred */;
+                        v51[7] = 0;
+                    }
+                    return (v62 & 0xffffffffffffff00) | 0;
+                }
+                uint64_t v70 = *(uint64_t*)iQ::LicensingToolManager::loginMainProductOnce(r9, &local_228, rcx, rdx) /* arguments inferred */;
+                struct s_1400bf260_3 *v71 = (struct s_1400bf260_3 *)local_228.field_8;
+                if (v71 != 0) {
+                    uint32_t v72 = v71->field_8;
+                    v71->field_8 = v72 - 1;
+                    if (v72 == 1) {
+                        ((uint64_t (*)())*(uint64_t*)(v71->field_0))(v71) /* arguments inferred */;
+                        uint32_t v73 = v71->field_c;
+                        v71->field_c = v73 - 1;
+                        if (v73 == 1) ((uint64_t (*)())*(uint64_t*)(v71->field_0 + 8))(v71) /* arguments inferred */;
+                    }
+                }
+                if (v70 == 0) break;
+                uint64_t v74 = iQ::Models::the();
+                LS_1_1::String::String(&local_2c8, L"A classic license was activated, continuing start-up." /* 0x140287170 */) /* arguments inferred */;
+                iQ::Models::appendLogMsgExt(v74, &local_2c8, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x1bf, /*?*/ 0) /* arguments inferred */;
+                if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+                v75 = stack_28;
+                v61 = *(uint64_t **)(v75 + 7 /* 0x38 bytes */);
+                if (v61 == 0) {
+                    std::_Xbad_function_call(v61) /* arguments inferred */;
+                    std::_Xbad_function_call(/* unknown arguments */);
+                    __x86_system_breakpoint();
+                    __trap();
+                }
+                ((uint64_t (*)())*(uint64_t*)(*v61 + 0x10))(v61) /* arguments inferred */;
+                if (*(uint8_t*)(local_2a0.field_0) == 0) iQ::LicensingToolManager::rememberLicenseType(local_2a0.field_8, 1) /* arguments inferred */;
+                sub_1400bd440(&local_208) /* arguments inferred */;
+                v76 = iQ::StartupLicenseGate::deactivate();
+                if (local_280.field_20 != 0) v76 = sub_140020e40(&local_280) /* arguments inferred */;
+                v77 = v75[7];
+                if (v77 != 0) {
+                    v76 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v77 + 0x20))(v77, v77 != (uint64_t)v75) /* arguments inferred */;
+                    v75[7] = 0;
+                }
+            L_1400c018b:
+                uint64_t v78 = v51[7];
+                if (v78 == 0) {
+                    v8 = v76;
+                } else {
+                    v8 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v78 + 0x20))(v78, v78 != (uint64_t)v51) /* arguments inferred */;
+                    v51[7] = 0;
+                }
+                return (v8 & 0xffffffffffffff00) | 1;
+            case 1: case 2:
+                v50 = (v50 & 0xffffffffffffff00) | 0;
+                if ((uint8_t)sub_1400bd4a0(&local_158) /* arguments inferred */ == 0) break;
+                v75 = stack_28;
+                uint64_t *v79 = v75 + 7 /* 0x38 bytes */;
+                v61 = *(uint64_t **)v79;
+                if (v61 == 0) {
+                    std::_Xbad_function_call(v61) /* arguments inferred */;
+                    std::_Xbad_function_call(/* unknown arguments */);
+                    __x86_system_breakpoint();
+                    __trap();
+                }
+                ((uint64_t (*)())*(uint64_t*)(*v61 + 0x10))(v61) /* arguments inferred */;
+                if (local_180.field_20 != 0) sub_140020e40(&local_180) /* arguments inferred */;
+                if (local_1a8.field_20 != 0) sub_140020e40(&local_1a8) /* arguments inferred */;
+                if (local_1d8.field_20 != 0) sub_140020e40(&local_1d8) /* arguments inferred */;
+                if (local_200.field_20 != 0) sub_140020e40(&local_200) /* arguments inferred */;
+                v76 = iQ::StartupLicenseGate::deactivate();
+                if (local_280.field_20 != 0) v76 = sub_140020e40(&local_280) /* arguments inferred */;
+                uint64_t v80 = *v79;
+                if (v80 != 0) {
+                    v76 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v80 + 0x20))(v80, v80 != (uint64_t)v75) /* arguments inferred */;
+                    v75[7] = 0;
+                }
+                goto L_1400c018b;
+            case 4:
+                if (local_res20.field_0 != 0) {
+                    uint64_t v81 = iQ::Models::the(v57) /* arguments inferred */;
+                    LS_1_1::String::String(&local_2c8, L"The user postponed the Sphere XG sign-in, continuing." /* 0x140287250 */) /* arguments inferred */;
+                    iQ::Models::appendLogMsgExt(v81, &local_2c8, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x1e0, /*?*/ 0) /* arguments inferred */;
+                    if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+                    v75 = stack_28;
+                    v61 = *(uint64_t **)(v75 + 7 /* 0x38 bytes */);
+                    if (v61 == 0) {
+                        std::_Xbad_function_call(v61) /* arguments inferred */;
+                        std::_Xbad_function_call(/* unknown arguments */);
+                        __x86_system_breakpoint();
+                        __trap();
+                    }
+                    ((uint64_t (*)())*(uint64_t*)(*v61 + 0x10))(v61) /* arguments inferred */;
+                    if (*(uint8_t*)(local_2a0.field_0) == 0) iQ::LicensingToolManager::rememberLicenseType(local_2a0.field_8, 2) /* arguments inferred */;
+                    sub_1400bd440(&local_208) /* arguments inferred */;
+                    v76 = iQ::StartupLicenseGate::deactivate();
+                    if (local_280.field_20 != 0) v76 = sub_140020e40(&local_280) /* arguments inferred */;
+                    v77 = v75[7];
+                    if (v77 != 0) {
+                        v76 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v77 + 0x20))(v77, v77 != (uint64_t)v75) /* arguments inferred */;
+                        v75[7] = 0;
+                    }
+                    goto L_1400c018b;
+                }
+                uint64_t v82 = iQ::Models::the(v57) /* arguments inferred */;
+                LS_1_1::String::String(&local_2c8, L"Ignoring the postponed sign-in: SCENE holds no license." /* 0x1402871e0 */) /* arguments inferred */;
+                iQ::Models::appendLogMsgExt(v82, &local_2c8, 3, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x1db, /*?*/ "iQ::startupLicenseGate" /* 0x140286b48 */) /* arguments inferred */;
+                if (local_2c8.field_20 == 0) break;
+                sub_140020e40(&local_2c8) /* arguments inferred */;
+                break;
+            case 3:
+                iQ::LicensingToolManager::signOffSceneSeatLicense(r9) /* arguments inferred */;
+                v50 = (v50 & 0xffffffffffffff00) | 0;
+                local_120.field_28 = 0x1402867c0;
+                local_f0.field_0 = local_f0.field_10 = 0;
+                local_f0.field_20 = local_f0.field_21 = local_f0.field_22 = local_f0.field_24 = 0;
+                local_f0.field_20 = 0;
+                local_c8.field_0 = local_c8.field_10 = 0;
+                local_c8.field_20 = local_c8.field_21 = local_c8.field_22 = local_c8.field_24 = 0;
+                local_c8.field_20 = 0;
+                local_c8.field_28 = 0x140285338;
+                local_98.field_0 = local_98.field_10 = 0;
+                local_98.field_20 = local_98.field_21 = local_98.field_22 = local_98.field_24 = 0;
+                local_98.field_20 = 0;
+                local_70.field_0 = local_70.field_10 = 0;
+                local_70.field_20 = local_70.field_21 = local_70.field_22 = local_70.field_24 = 0;
+                local_70.field_20 = 0;
+                local_208 = 0x1402867c0;
+                sub_1400176d0(&local_200, &local_f0) /* arguments inferred */;
+                sub_1400176d0(&local_1d8, &local_c8) /* arguments inferred */;
+                local_1d8.field_28 = local_c8.field_28;
+                sub_1400176d0(&local_1a8, &local_98) /* arguments inferred */;
+                sub_1400176d0(&local_180, &local_70) /* arguments inferred */;
+                if (local_70.field_20 != 0) sub_140020e40(&local_70) /* arguments inferred */;
+                if (local_98.field_20 != 0) sub_140020e40(&local_98) /* arguments inferred */;
+                if (local_c8.field_20 != 0) sub_140020e40(&local_c8) /* arguments inferred */;
+                if (local_f0.field_20 == 0) break;
+                sub_140020e40(&local_f0) /* arguments inferred */;
+                break;
+            case 5:
+                v50 = (v50 & 0xffffffffffffff00) | 1;
+                local_2c8.field_0 = local_2c8.field_10 = 0;
+                local_2c8.field_20 = local_2c8.field_21 = local_2c8.field_22 = local_2c8.field_24 = 0;
+                sub_1400176d0(&local_180, &local_2c8) /* arguments inferred */;
+                if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+                uint64_t v83 = LS_1_1::String::loadFromResource(&local_120, 0xb3c4, sub_140040120()) /* arguments inferred */;
+                sub_1400176d0(&local_1a8, v83) /* arguments inferred */;
+                if (local_120.field_20 != 0) sub_140020e40(&local_120) /* arguments inferred */;
+                iQ::LicensingToolManager::openLicenseManager(r9) /* arguments inferred */;
+                break;
+            case 6:
+                goto L_1400c01ab;
+            }
+        }
+        v52 = sub_1400bd9c0(&local_2c8, rcx, &local_208) /* arguments inferred */;
+        v53 = *(uint64_t **)(v51 + 7 /* 0x38 bytes */);
+        if (v53 == 0) {
+            std::_Xbad_function_call(/* unknown arguments */);
+            __x86_system_breakpoint();
+            __trap();
+        }
+    }
+L_1400c01ab:
+    uint64_t v84 = iQ::Models::the(v57) /* arguments inferred */;
+    LS_1_1::String::String(&local_2c8, L"The user cancelled the start-up license dialog, shutting down." /* 0x1402872c0 */) /* arguments inferred */;
+    iQ::Models::appendLogMsgExt(v84, &local_2c8, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\SplashScreenDialog.cpp" /* 0x140286a70 */, /*?*/ 0x1fc, /*?*/ 0) /* arguments inferred */;
+    if (local_2c8.field_20 != 0) sub_140020e40(&local_2c8) /* arguments inferred */;
+    uint64_t *v85 = stack_28;
+    v61 = *(uint64_t **)(v85 + 7 /* 0x38 bytes */);
+    if (v61 == 0) {
+        std::_Xbad_function_call(v61) /* arguments inferred */;
+        std::_Xbad_function_call(/* unknown arguments */);
+        __x86_system_breakpoint();
+        __trap();
+    }
+    ((uint64_t (*)())*(uint64_t*)(*v61 + 0x10))(v61) /* arguments inferred */;
+    if (local_180.field_20 != 0) sub_140020e40(&local_180) /* arguments inferred */;
+    if (local_1a8.field_20 != 0) sub_140020e40(&local_1a8) /* arguments inferred */;
+    if (local_1d8.field_20 != 0) sub_140020e40(&local_1d8) /* arguments inferred */;
+    if (local_200.field_20 != 0) sub_140020e40(&local_200) /* arguments inferred */;
+    v62 = iQ::StartupLicenseGate::deactivate();
+    if (local_280.field_20 != 0) v62 = sub_140020e40(&local_280) /* arguments inferred */;
+    uint64_t v86 = v85[7];
+    if (v86 != 0) {
+        v62 = ((uint64_t (*)())*(uint64_t*)(*(uint64_t*)v86 + 0x20))(v86, v86 != (uint64_t)v85) /* arguments inferred */;
+        v85[7] = 0;
+    }
+    v64 = v51[7];
+    if (v64 != 0) {
+        v66 = (unknown_rdx_1400c025e & 0xffffffffffffff00) | (v64 != (uint64_t)v51);
+        v65 = *(uint64_t **)v64;
+        v62 = ((uint64_t (*)())v65[4])(v64, v66) /* arguments inferred */;
+        v51[7] = 0;
+    }
+    return (v62 & 0xffffffffffffff00) | 0;
+}

@@ -18,6 +18,7 @@ HASH_ROOTS = [
     r"C:/Program Files (x86)/Common Files/Aladdin Shared/HASP",
     r"C:/ProgramData/SafeNet Sentinel",
     r"C:/ProgramData/FARO",
+ r"C:/ProgramData/FARO Technologies",
     r"C:/Users/nitr0/AppData/Local/FARO",
     r"C:/Users/nitr0/AppData/Roaming/FARO",
     r"C:/Users/nitr0/Downloads/HASP AND SCENE 2019.0.0.1457_kaps",

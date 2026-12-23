@@ -1,0 +1,578 @@
+{
+ "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+ "queries": {
+  "ID_LICENSE_MANAGER": {
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x1403f59e8",
+     "evidence": "inside_run",
+     "extent": "byte_bound",
+     "functions": [],
+     "references_total": 0,
+     "text": "ID_LICENSE_MANAGER\" object=\"LicenseManager:Create\"/>\r\n  <command id=\"ID_ONLINE_SUPPORT\" object=\"OnlineSupport:Create\"/>\r\n  <command id=\"ID_HELP_ONLINETUTORIAL\" object=\"OnlineTutorial:Create\"/>\r\n  <command id=\"ID_FILE_IMPORT\" object=\"Model:Import\"/>\r\n  <com",
+     "text_truncated": true
+    },
+    {
+     "address": "0x140408a13",
+     "evidence": "inside_run",
+     "extent": "byte_bound",
+     "functions": [],
+     "references_total": 0,
+     "text": "ID_LICENSE_MANAGER              45199\r\n#define ID_ZOOM_100                     45200\r\n#define ID_MERGE                        45201\r\n#define ID_ADJUST_OBJ                   45202\r\n#define ID_SELECT_POLY_3D               45203\r\n#define ID_DELETE_INSIDE_SEL ",
+     "text_truncated": true
+    }
+   ],
+   "total": 2
+  },
+  "ID_PRODUCT_ACTIVATION": {
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x1403f5de1",
+     "evidence": "inside_run",
+     "extent": "byte_bound",
+     "functions": [],
+     "references_total": 0,
+     "text": "ID_PRODUCT_ACTIVATION\" object=\"ProductActivation:Create\"/>\r\n\r\n\r\n  <command id=\"ID_AUTO_CONTRAST\" object=\"ViewQuick:AutoContrast#1\"/>\r\n  <command id=\"ID_AUTO_CONTRAST2\" object=\"ViewQuick:AutoContrast#2\"/>\r\n  <command id=\"ID_AUTO_CONTRAST3\" object=\"ViewQuick",
+     "text_truncated": true
+    },
+    {
+     "address": "0x14040e50a",
+     "evidence": "inside_run",
+     "extent": "byte_bound",
+     "functions": [],
+     "references_total": 0,
+     "text": "ID_PRODUCT_ACTIVATION           45731\r\n#define ID_HELP_PRODUCTACTIVATION       45732\r\n#define ID_MANAGE_APPS                  45733\r\n#define ID_CREATECLIPPINGBOX_ATTACHED_TO_SURFACE 45734\r\n#define ID_APPLY_CLIPPING_BOXES         45735\r\n#define ID_SELECT_BO",
+     "text_truncated": true
+    }
+   ],
+   "total": 2
+  },
+  "startupLicenseGate": {
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x140286b48",
+     "functions": [
+      {
+       "address": "0x1400bf260",
+       "confidence": "runtime_table",
+       "end": "0x1400c02d4",
+       "extent": "declared"
+      }
+     ],
+     "references_total": 3,
+     "text": "iQ::startupLicenseGate"
+    }
+   ],
+   "total": 1
+  },
+  "forceSceneSeatLicense": {
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x140277220",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x140031ab0",
+       "confidence": "runtime_table",
+       "end": "0x1400324e1",
+       "extent": "declared",
+       "sites": [
+        "0x140031f0c"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "-forceSceneSeatLicense is ignored: "
+    },
+    {
+     "address": "0x140286b60",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400bf260",
+       "confidence": "runtime_table",
+       "end": "0x1400c02d4",
+       "extent": "declared",
+       "sites": [
+        "0x1400bf2e0"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "-forceSceneSeatLicense: skipping the classic license and asking Sphere XG for a seat. This is a test setting."
+    }
+   ],
+   "total": 2
+  },
+  "newVersions.json": {
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x140277110",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x140019ef0",
+       "confidence": "runtime_table",
+       "end": "0x14001d074",
+       "extent": "declared",
+       "sites": [
+        "0x14001ce0d"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "https://farosoftwareupdate.websharecloud.com/scene/newVersions.json"
+    }
+   ],
+   "total": 1
+  },
+  "sendUsageData.json": {
+   "detail": "brief",
+   "inferred": [
+    "strings.functions",
+    "strings.data_references.record_fields"
+   ],
+   "next": "A string with data_references is reached through data, not code: each row is a pointer-sized word holding its address, and record_fields are the words around it (offsets in bytes). Pass a code_pointer field's function.address, or its value with assume_entry true when no function is listed, to decompile for the code the record names; pass a data_references[].address to xrefs for the code that reads the record.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x1402ae1d0",
+     "data_references": [
+      {
+       "address": "0x1402ae260",
+       "evidence": "relocation",
+       "record_fields": [
+        {
+         "kind": "integer",
+         "offset": -24,
+         "value": "0x61007400610044"
+        },
+        {
+         "kind": "integer",
+         "offset": -16,
+         "value": "0x6f0073006a002e"
+        },
+        {
+         "kind": "integer",
+         "offset": -8,
+         "value": "0x6e"
+        },
+        {
+         "kind": "data_pointer",
+         "offset": 8,
+         "section": ".rdata",
+         "value": "0x1402e4c10"
+        },
+        {
+         "function": {
+          "address": "0x1401ceb50"
+         },
+         "function_match": "entry",
+         "kind": "code_pointer",
+         "offset": 16,
+         "value": "0x1401ceb50"
+        },
+        {
+         "kind": "data_pointer",
+         "offset": 24,
+         "section": ".rdata",
+         "value": "0x1402e4be8"
+        },
+        {
+         "function": {
+          "address": "0x1401ceac0"
+         },
+         "function_match": "entry",
+         "kind": "code_pointer",
+         "offset": 32,
+         "value": "0x1401ceac0"
+        }
+       ],
+       "section": ".rdata"
+      }
+     ],
+     "data_references_state": "found",
+     "data_references_total": 1,
+     "encoding": "utf16le",
+     "functions": [],
+     "references_total": 0,
+     "text": "https://farosoftwareupdate.websharecloud.com/scene/sendUsageData.json"
+    }
+   ],
+   "total": 1
+  },
+  "sceneLicenseDialog": {
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x140285be0",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400b1eb0",
+       "confidence": "runtime_table",
+       "end": "0x1400b2039",
+       "extent": "declared"
+      },
+      {
+       "address": "0x1400b1d80",
+       "confidence": "inferred",
+       "end": "0x1400b1db0",
+       "extent": "next_start",
+       "via_fragment": "0x1400b1de0"
+      },
+      {
+       "address": "0x1400b1de0",
+       "confidence": "runtime_table",
+       "end": "0x1400b1ea6",
+       "extent": "declared",
+       "fragment_of": {
+        "address": "0x1400b1d80",
+        "basis": "single_branching_function"
+       }
+      }
+     ],
+     "functions_by_basis": {
+      "holding_references": 2,
+      "via_fragment": 1
+     },
+     "references_total": 2,
+     "text": "window.sceneLicenseDialog.update("
+    }
+   ],
+   "total": 1
+  },
+  "UpdateChecker": {
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "next_offset": 8,
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x1402addd8",
+     "functions": [
+      {
+       "address": "0x1401ccfd0",
+       "confidence": "symbol_table",
+       "end": "0x1401cd336",
+       "extent": "declared",
+       "name": "?httpRequest@UpdateChecker@iQ@@YA_NVString@LS_1_1@@AEBV34@AEAV34@@Z",
+       "sites": [
+        "0x1401cd25d"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "iQ::UpdateChecker::httpRequest"
+    },
+    {
+     "address": "0x1402ade00",
+     "functions": [
+      {
+       "address": "0x1401cc920",
+       "confidence": "symbol_table",
+       "end": "0x1401ccfc1",
+       "extent": "declared",
+       "name": "?getVersionNumberFromJson@UpdateChecker@iQ@@YA_NAEBVString@LS_1_1@@0AEAV34@AEAVVersionNum@2@2@Z"
+      },
+      {
+       "address": "0x1401ccfd0",
+       "confidence": "symbol_table",
+       "end": "0x1401cd336",
+       "extent": "declared",
+       "name": "?httpRequest@UpdateChecker@iQ@@YA_NVString@LS_1_1@@AEBV34@AEAV34@@Z"
+      }
+     ],
+     "references_total": 6,
+     "text": "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\UpdateChecker.cpp"
+    },
+    {
+     "address": "0x1402ade60",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1401ccfd0",
+       "confidence": "symbol_table",
+       "end": "0x1401cd336",
+       "extent": "declared",
+       "name": "?httpRequest@UpdateChecker@iQ@@YA_NVString@LS_1_1@@AEBV34@AEAV34@@Z",
+       "sites": [
+        "0x1401cd24a"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "UpdateChecker: Http request to server of json file failed."
+    },
+    {
+     "address": "0x1402aded8",
+     "functions": [
+      {
+       "address": "0x1401cc920",
+       "confidence": "symbol_table",
+       "end": "0x1401ccfc1",
+       "extent": "declared",
+       "name": "?getVersionNumberFromJson@UpdateChecker@iQ@@YA_NAEBVString@LS_1_1@@0AEAV34@AEAVVersionNum@2@2@Z"
+      }
+     ],
+     "references_total": 5,
+     "text": "iQ::UpdateChecker::getVersionNumberFromJson"
+    },
+    {
+     "address": "0x1402adf10",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1401cc920",
+       "confidence": "symbol_table",
+       "end": "0x1401ccfc1",
+       "extent": "declared",
+       "name": "?getVersionNumberFromJson@UpdateChecker@iQ@@YA_NAEBVString@LS_1_1@@0AEAV34@AEAVVersionNum@2@2@Z",
+       "sites": [
+        "0x1401cc97b"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "UpdateChecker: Could not load json string."
+    },
+    {
+     "address": "0x1402adf80",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1401cc920",
+       "confidence": "symbol_table",
+       "end": "0x1401ccfc1",
+       "extent": "declared",
+       "name": "?getVersionNumberFromJson@UpdateChecker@iQ@@YA_NAEBVString@LS_1_1@@0AEAV34@AEAVVersionNum@2@2@Z",
+       "sites": [
+        "0x1401ccf41"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "UpdateChecker: Could not find valid product URL in parsed json file."
+    },
+    {
+     "address": "0x1402ae020",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1401cc920",
+       "confidence": "symbol_table",
+       "end": "0x1401ccfc1",
+       "extent": "declared",
+       "name": "?getVersionNumberFromJson@UpdateChecker@iQ@@YA_NAEBVString@LS_1_1@@0AEAV34@AEAVVersionNum@2@2@Z",
+       "sites": [
+        "0x1401cced5"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "UpdateChecker: Could not find valid version in parsed json file."
+    },
+    {
+     "address": "0x1402ae0c0",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1401cc920",
+       "confidence": "symbol_table",
+       "end": "0x1401ccfc1",
+       "extent": "declared",
+       "name": "?getVersionNumberFromJson@UpdateChecker@iQ@@YA_NAEBVString@LS_1_1@@0AEAV34@AEAVVersionNum@2@2@Z",
+       "sites": [
+        "0x1401cce65"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "UpdateChecker: Could not find valid prettyversion in parsed json file."
+    }
+   ],
+   "total": 11
+  },
+  "HASP": {
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  },
+  "HASPFeature": {
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  }
+ }
+}

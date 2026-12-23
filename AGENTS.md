@@ -144,33 +144,33 @@ ZS=/c/Users/nitr0/zword/store          # absolute, shared across calls and MCP
 - [x] Workspace scaffold aligned with the fjdtrion conventions (README,
   AGENTS, install-report, notes, changelog, evidence map, audit/diff tools)
 
-### SCENE 2027.0.1.17980 (pending — installation was running at 2026-12-22 23:41 UTC)
+### SCENE 2027.0.1.17980 (installed 2026-12-22 ~23:46 UTC; core static analysis complete)
 
-- [ ] Confirm installation finished (`SCENE_2027.0.1.17980_Setu*` processes gone,
+- [x] Confirm installation finished (`SCENE_2027.0.1.17980_Setu*` processes gone,
   SCENE closed by user) and record installer hash/size via `-InstallerPath`
-- [ ] Run `after` snapshot (`scene-new\after`), verify metadata + file count
-- [ ] `tools/snapshot_diff.py` → `evidence/raw/snapshot-diff-2027.json`;
+- [x] Run `after` snapshot (`scene-new\after`), verify metadata + file count
+- [x] `tools/snapshot_diff.py` → `evidence/raw/snapshot-diff-2027.json`;
   write `docs-rea/install-diff-2027.md`; update `install-report.md` + index
 - [ ] Inventory + release exposure: REA `inspect_artifact` on
   `C:\Program Files\FARO\SCENE\2027.0.1.17980` (or install root) and
   `audit_release_exposure` → `evidence/`; write `docs-rea/release-exposure.md`
   (PDB paths, build-path leaks, shipped debug artefacts, credentials)
-- [ ] Hardening / signing / PE tables for `SCENE.exe` and key DLLs
+- [x] Hardening / signing / PE tables for `SCENE.exe` and key DLLs
   (`inspect_binary_hardening`, `inspect_pe_imports`, `inspect_native_exports`,
-  `inspect_pe_resources`, load config, overlay) → `docs-rea/scene-exe-hardening-2027.md`
-- [ ] Licensing chain 2027: installed vs loose HASP DLL hashes/exports, vendor XML
+  `inspect_pe_resources`, load config, overlay) → `docs-rea/scene-exe-analysis-2027.md`
+- [x] Licensing chain 2027: installed vs loose HASP DLL hashes/exports, vendor XML
   features (`FARO_SCENE_79264_*.xml`), `iQLib.dll` HASP ordinal imports,
   Sentinel LDK store/drivers/service state, licence UI strings
-- [ ] `SCENE.exe` + `iQLib.dll` deep-dive with Zword: licence handlers,
+- [x] `SCENE.exe` + `iQLib.dll` deep-dive with Zword: licence handlers,
   activation dialogs, command-line switches, CEF flags, embedded URLs
   → `docs-rea/scene-exe-deepdive-2027.md`
-- [ ] Version diff 2019 → 2027: file add/remove, SHA-256 changes, new/removed
+- [x] Version diff 2019 → 2027: file add/remove, SHA-256 changes, new/removed
   DLLs, `zword diff` on changed binaries → `docs-rea/version-diff-2019-2027.md`
 - [ ] Plugin / API inventory (`*Plugin.dll`, `FARO.*.dll`, `FARO.*` exports)
   → `docs-rea/plugin-api.md`
 - [ ] Data formats / config dirs (`Apps\`, `CCSData\`, `EnvironmentMaps\`,
   `Autodesk\`, registry/AppData config) → `docs-rea/data-formats.md`
-- [ ] Update channel / network strings (URLs/hosts/telemetry; static only)
+- [x] Update channel / network strings (URLs/hosts/telemetry; static only)
   → `docs-rea/update-channel.md`
 - [ ] Update index/notes/changelog, run `python tools/audit_docs.py` and
   `python tools/verify_doc_hashes.py <doc>`, commit and push

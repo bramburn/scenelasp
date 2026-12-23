@@ -1,6 +1,6 @@
 # scenelasp — environment & status notes
 
-Created: 2026-12-22. Last updated: 2026-12-23 00:05 UTC.
+Created: 2026-12-22. Last updated: 2026-12-23 00:25 UTC.
 
 ## Host / toolchain
 
@@ -119,11 +119,11 @@ Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadat
 3. [x] SCENE 2027.0.1.17980 installation finished (installer processes gone,
  SCENE closed) — user reported done at 23:48 UTC; host rebooted.
 4. [x] `after` snapshot taken with `-InstallerPath` (2026-12-22T23:56:41Z); installer hash/size recorded in `notes.md`.
-5. [~] `tools/snapshot_diff.py` run → `evidence/raw/snapshot-diff-2027.json`;
- `docs-rea/install-diff-2027.md` being drafted (subagent); `install-report.md` updated.
-6. [ ] 2027 deep-dive workstreams (release exposure, hardening, `SCENE.exe`/`iQLib.dll`
-   deep-dive with Zword, licensing chain, plugin/API, data formats, update
-   channel, 2019-vs-2027 version diff).
+5. [x] `tools/snapshot_diff.py` run → `evidence/raw/snapshot-diff-2027.json`;
+ `docs-rea/install-diff-2027.md` written and indexed; `install-report.md` updated.
+6. [x] 2027 core static analysis workstreams completed: install diff, `SCENE.exe`
+ profile, Zword deep-dive + update-channel, licensing chain, 2019→2027 version
+ diff (optional follow-ups: release exposure, plugin/API inventory, data formats).
 
 ## docs-rea workstream status (2026-12-22)
 
@@ -131,13 +131,14 @@ Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadat
 - [x] `docs-rea/hasp-dll-comparison.md` — downloaded vs installed 2019 HASP DLL
 - [x] `docs-rea/hasp-emulator-analysis.md` — downloaded emulator DLL static analysis + `iQLib.dll` 22 ordinals
 - [x] `docs-rea/scene-exe-analysis-2019.md` — `SCENE.exe` 2019 PE profile + licensing chain
-- [ ] `docs-rea/install-diff-2027.md`
+- [x] `docs-rea/install-diff-2027.md` — 2027 snapshot diff, services/drivers, HASP runtime update, residue
 - [ ] `docs-rea/release-exposure.md`
-- [ ] `docs-rea/scene-exe-hardening-2027.md`
-- [ ] `docs-rea/scene-exe-deepdive-2027.md`
-- [ ] `docs-rea/licence-chain-2027.md` (or update `hasp-*` docs)
+- [x] hardening/signing covered in `docs-rea/scene-exe-analysis-2027.md` (no separate `scene-exe-hardening-2027.md`)
+- [x] `docs-rea/scene-exe-analysis-2027.md` — `SCENE.exe` 2027 static profile (hardening/signing/resources/imports/exports/Zword)
+- [x] `docs-rea/scene-exe-deepdive-2027.md` — startup licence gate, DlgLicenseManager, HTML overlay licence dialog, CEF flags, UpdateChecker exports
+- [x] `docs-rea/licence-chain-2027.md` — 2027 chain, HASP runtime hashes, vendor XML, Sentinel store, Licensing Service (facts in `evidence/raw/licence-2027-facts.json`)
 - [ ] `docs-rea/plugin-api.md`
 - [ ] `docs-rea/data-formats.md`
-- [ ] `docs-rea/update-channel.md`
-- [ ] `docs-rea/version-diff-2019-2027.md`
+- [x] `docs-rea/update-channel.md` — update/telemetry/crash endpoints, licensing cloud URLs, Loggly, WebShare/Sphere (static only)
+- [x] `docs-rea/version-diff-2019-2027.md` — 2019→2027 footprint/import/export/licensing diff; `zword diff` documented as blocked (2019 binaries uninstalled)
 - [x] Workspace scaffold + `tools/{snapshot_diff,audit_docs,verify_doc_hashes}.py`

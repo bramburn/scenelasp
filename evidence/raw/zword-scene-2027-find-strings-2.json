@@ -1,0 +1,1026 @@
+{
+ "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+ "queries": {
+  "sendUsageData.json": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions",
+    "strings.data_references.record_fields"
+   ],
+   "next": "A string with data_references is reached through data, not code: each row is a pointer-sized word holding its address, and record_fields are the words around it (offsets in bytes). Pass a code_pointer field's function.address, or its value with assume_entry true when no function is listed, to decompile for the code the record names; pass a data_references[].address to xrefs for the code that reads the record.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x1402ae1d0",
+     "data_references": [
+      {
+       "address": "0x1402ae260",
+       "evidence": "relocation",
+       "record_fields": [
+        {
+         "kind": "integer",
+         "offset": -24,
+         "value": "0x61007400610044"
+        },
+        {
+         "kind": "integer",
+         "offset": -16,
+         "value": "0x6f0073006a002e"
+        },
+        {
+         "kind": "integer",
+         "offset": -8,
+         "value": "0x6e"
+        },
+        {
+         "kind": "data_pointer",
+         "offset": 8,
+         "section": ".rdata",
+         "value": "0x1402e4c10"
+        },
+        {
+         "function": {
+          "address": "0x1401ceb50"
+         },
+         "function_match": "entry",
+         "kind": "code_pointer",
+         "offset": 16,
+         "value": "0x1401ceb50"
+        },
+        {
+         "kind": "data_pointer",
+         "offset": 24,
+         "section": ".rdata",
+         "value": "0x1402e4be8"
+        },
+        {
+         "function": {
+          "address": "0x1401ceac0"
+         },
+         "function_match": "entry",
+         "kind": "code_pointer",
+         "offset": 32,
+         "value": "0x1401ceac0"
+        }
+       ],
+       "section": ".rdata"
+      }
+     ],
+     "data_references_state": "found",
+     "data_references_total": 1,
+     "encoding": "utf16le",
+     "functions": [],
+     "references_total": 0,
+     "text": "https://farosoftwareupdate.websharecloud.com/scene/sendUsageData.json"
+    }
+   ],
+   "total": 1
+  },
+  "sendUsageData": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions",
+    "strings.data_references.record_fields"
+   ],
+   "next": "A string with data_references is reached through data, not code: each row is a pointer-sized word holding its address, and record_fields are the words around it (offsets in bytes). Pass a code_pointer field's function.address, or its value with assume_entry true when no function is listed, to decompile for the code the record names; pass a data_references[].address to xrefs for the code that reads the record.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x1402ae1d0",
+     "data_references": [
+      {
+       "address": "0x1402ae260",
+       "evidence": "relocation",
+       "record_fields": [
+        {
+         "kind": "integer",
+         "offset": -24,
+         "value": "0x61007400610044"
+        },
+        {
+         "kind": "integer",
+         "offset": -16,
+         "value": "0x6f0073006a002e"
+        },
+        {
+         "kind": "integer",
+         "offset": -8,
+         "value": "0x6e"
+        },
+        {
+         "kind": "data_pointer",
+         "offset": 8,
+         "section": ".rdata",
+         "value": "0x1402e4c10"
+        },
+        {
+         "function": {
+          "address": "0x1401ceb50"
+         },
+         "function_match": "entry",
+         "kind": "code_pointer",
+         "offset": 16,
+         "value": "0x1401ceb50"
+        },
+        {
+         "kind": "data_pointer",
+         "offset": 24,
+         "section": ".rdata",
+         "value": "0x1402e4be8"
+        },
+        {
+         "function": {
+          "address": "0x1401ceac0"
+         },
+         "function_match": "entry",
+         "kind": "code_pointer",
+         "offset": 32,
+         "value": "0x1401ceac0"
+        }
+       ],
+       "section": ".rdata"
+      }
+     ],
+     "data_references_state": "found",
+     "data_references_total": 1,
+     "encoding": "utf16le",
+     "functions": [],
+     "references_total": 0,
+     "text": "https://farosoftwareupdate.websharecloud.com/scene/sendUsageData.json"
+    }
+   ],
+   "total": 1
+  },
+  "usageData": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  },
+  "LicenseManager": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "next_offset": 8,
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x14036459f",
+     "functions": [],
+     "references_total": 0,
+     "text": "d?the@iQLicenseManager@iQ@@SA?AV?$shared_ptr@ViQLicenseManager@iQ@@@std@@XZ"
+    },
+    {
+     "address": "0x1403645ed",
+     "functions": [],
+     "references_total": 0,
+     "text": "d?the@iQLicenseManager@iQ@@SA?AV?$shared_ptr@ViQLicenseManager@iQ@@@std@@AEBVString@LS_1_1@@AEBVVersionNum@2@@Z"
+    },
+    {
+     "address": "0x14036465f",
+     "functions": [],
+     "references_total": 0,
+     "text": ")?checkLicense@iQLicenseManager@iQ@@QEAA_NAEBVString@LS_1_1@@AEBVVersionNum@2@EAEAH@Z"
+    },
+    {
+     "address": "0x1403646b7",
+     "functions": [],
+     "references_total": 0,
+     "text": "V?needsTrustedInfo@iQLicenseManager@iQ@@QEAA_NXZ"
+    },
+    {
+     "address": "0x1403646e9",
+     "functions": [],
+     "references_total": 0,
+     "text": "'?canStoreTrustedInfo@iQLicenseManager@iQ@@QEAA_NXZ"
+    },
+    {
+     "address": "0x14036471f",
+     "functions": [],
+     "references_total": 0,
+     "text": "[?report@iQLicenseManager@iQ@@QEAAXH@Z"
+    },
+    {
+     "address": "0x140365e1a",
+     "functions": [],
+     "references_total": 0,
+     "text": "?Class@DlgLicenseManager@iQ@@SAPEBViQClass@LS_1_1@@XZ"
+    },
+    {
+     "address": "0x140365e52",
+     "functions": [],
+     "references_total": 0,
+     "text": "??0DlgLicenseManager@iQ@@QEAA@PEAVCWnd@@AEBU?$pair@PEB_WI@std@@AEBVModule@LS_1_1@@@Z"
+    }
+   ],
+   "total": 21
+  },
+  "ProductActivation": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x1403f5e00",
+     "evidence": "inside_run",
+     "extent": "byte_bound",
+     "functions": [],
+     "references_total": 0,
+     "text": "ProductActivation:Create\"/>\r\n\r\n\r\n  <command id=\"ID_AUTO_CONTRAST\" object=\"ViewQuick:AutoContrast#1\"/>\r\n  <command id=\"ID_AUTO_CONTRAST2\" object=\"ViewQuick:AutoContrast#2\"/>\r\n  <command id=\"ID_AUTO_CONTRAST3\" object=\"ViewQuick:AutoContrast#3\"/>\r\n\r\n  <comman",
+     "text_truncated": true
+    },
+    {
+     "address": "0x140414b1b",
+     "evidence": "inside_run",
+     "extent": "byte_bound",
+     "functions": [],
+     "references_total": 0,
+     "text": "ProductActivation:Create\"/>\r\n    <!-- Export of scan points -->\r\n    <grant object=\"Model:Export\"/>\r\n    <grant object=\"Model:Export2\"/>\r\n    <grant object=\"PtSetObject:ExportScan\"/>\r\n    <grant object=\"PtSetObject:ExportScanPointCloud\"/>\r\n    <grant objec",
+     "text_truncated": true
+    }
+   ],
+   "total": 2
+  },
+  "DlgProductActivation": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  },
+  "LicensingToolManager": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "next_offset": 8,
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x140345579",
+     "functions": [],
+     "references_total": 0,
+     "text": "?applySeatCheckToDialog@iQ@@YAXAEAUStartupLicenseDialogState@1@AEBUSceneSeatLicenseCheck@LicensingToolManager@1@AEBVString@LS_1_1@@@Z"
+    },
+    {
+     "address": "0x14034931c",
+     "functions": [],
+     "references_total": 0,
+     "text": "?sessionNeedsRenewal@iQ@@YA_NAEBUSceneSeatLicenseCheck@LicensingToolManager@1@@Z"
+    },
+    {
+     "address": "0x140365136",
+     "functions": [],
+     "references_total": 0,
+     "text": "??0LicensingToolManager@iQ@@QEAA@XZ"
+    },
+    {
+     "address": "0x14036515c",
+     "functions": [],
+     "references_total": 0,
+     "text": "??1LicensingToolManager@iQ@@QEAA@XZ"
+    },
+    {
+     "address": "0x140365181",
+     "functions": [],
+     "references_total": 0,
+     "text": "K?init@LicensingToolManager@iQ@@QEAA_NAEBVString@LS_1_1@@0_N@Z"
+    },
+    {
+     "address": "0x1403651c1",
+     "functions": [],
+     "references_total": 0,
+     "text": "U?loginMainProduct@LicensingToolManager@iQ@@QEAA?AV?$shared_ptr@VProduct@LicensingTool@@@std@@AEBVString@LS_1_1@@0@Z"
+    },
+    {
+     "address": "0x140365237",
+     "functions": [],
+     "references_total": 0,
+     "text": "f?useExternalLicenses@LicensingToolManager@iQ@@QEAA_NXZ"
+    },
+    {
+     "address": "0x140365271",
+     "functions": [],
+     "references_total": 0,
+     "text": "d?supportsSceneSeatLicense@LicensingToolManager@iQ@@SA_NAEBVString@LS_1_1@@@Z"
+    }
+   ],
+   "total": 17
+  },
+  "SceneSeatLicenseCheck": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x140345579",
+     "functions": [],
+     "references_total": 0,
+     "text": "?applySeatCheckToDialog@iQ@@YAXAEAUStartupLicenseDialogState@1@AEBUSceneSeatLicenseCheck@LicensingToolManager@1@AEBVString@LS_1_1@@@Z"
+    },
+    {
+     "address": "0x14034931c",
+     "functions": [],
+     "references_total": 0,
+     "text": "?sessionNeedsRenewal@iQ@@YA_NAEBUSceneSeatLicenseCheck@LicensingToolManager@1@@Z"
+    },
+    {
+     "address": "0x140370b41",
+     "functions": [],
+     "references_total": 0,
+     "text": ")?checkSceneSeatLicense@LicensingToolManager@iQ@@QEAA?AUSceneSeatLicenseCheck@12@XZ"
+    }
+   ],
+   "total": 3
+  },
+  "singleInstance": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  },
+  "commandLine": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  },
+  "GetCommandLine": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x1403827ee",
+     "functions": [],
+     "references_total": 0,
+     "text": "GetCommandLineW"
+    }
+   ],
+   "total": 1
+  },
+  "disable-gpu": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x14028ceb0",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400eff60",
+       "confidence": "runtime_table",
+       "end": "0x1400f1207",
+       "extent": "declared",
+       "sites": [
+        "0x1400effdb"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "--disable-gpu-shader-disk-cache"
+    },
+    {
+     "address": "0x14028cef0",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400eff60",
+       "confidence": "runtime_table",
+       "end": "0x1400f1207",
+       "extent": "declared",
+       "sites": [
+        "0x1400f005c"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "--disable-gpu-process-prelaunch"
+    },
+    {
+     "address": "0x14028cfc8",
+     "functions": [
+      {
+       "address": "0x1400eff60",
+       "confidence": "runtime_table",
+       "end": "0x1400f1207",
+       "extent": "declared",
+       "sites": [
+        "0x1400f03bf"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "--disable-gpu-vsync"
+    },
+    {
+     "address": "0x14028cfe0",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400eff60",
+       "confidence": "runtime_table",
+       "end": "0x1400f1207",
+       "extent": "declared",
+       "sites": [
+        "0x1400f0440"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "--disable-gpu"
+    },
+    {
+     "address": "0x14028d000",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400eff60",
+       "confidence": "runtime_table",
+       "end": "0x1400f1207",
+       "extent": "declared",
+       "sites": [
+        "0x1400f04c1"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "--disable-gpu-compositing"
+    },
+    {
+     "address": "0x14028d1f0",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400f1280",
+       "confidence": "runtime_table",
+       "end": "0x1400f1d6a",
+       "extent": "declared",
+       "sites": [
+        "0x1400f17d4"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "--use-angle=d3d11 --disable-vulkan --disable-gpu-vsync"
+    }
+   ],
+   "total": 6
+  },
+  "remote-debugging": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  },
+  "log-file": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x14028d1b0",
+     "functions": [
+      {
+       "address": "0x1400eff60",
+       "confidence": "runtime_table",
+       "end": "0x1400f1207",
+       "extent": "declared",
+       "sites": [
+        "0x1400f1125"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "log-file"
+    }
+   ],
+   "total": 1
+  },
+  "proxy": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x14028cf30",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400eff60",
+       "confidence": "runtime_table",
+       "end": "0x1400f1207",
+       "extent": "declared",
+       "sites": [
+        "0x1400f00dd"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "--no-proxy-server"
+    },
+    {
+     "address": "0x14028cf70",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400eff60",
+       "confidence": "runtime_table",
+       "end": "0x1400f1207",
+       "extent": "declared",
+       "sites": [
+        "0x1400f01a5"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "--proxy-bypass-list"
+    }
+   ],
+   "total": 2
+  },
+  "CEF": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [
+    {
+     "address": "0x14028d2e0",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400f1280",
+       "confidence": "runtime_table",
+       "end": "0x1400f1d6a",
+       "extent": "declared",
+       "sites": [
+        "0x1400f1bdf"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "Could not create CEF instance directory"
+    },
+    {
+     "address": "0x14028d330",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400f1280",
+       "confidence": "runtime_table",
+       "end": "0x1400f1d6a",
+       "extent": "declared",
+       "sites": [
+        "0x1400f18d7"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "CEFCache"
+    },
+    {
+     "address": "0x14028d350",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400f1280",
+       "confidence": "runtime_table",
+       "end": "0x1400f1d6a",
+       "extent": "declared",
+       "sites": [
+        "0x1400f1b48"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "Could not create CEF cache directory"
+    },
+    {
+     "address": "0x14028e630",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400f3850",
+       "confidence": "runtime_table",
+       "end": "0x1400f4565",
+       "extent": "declared",
+       "sites": [
+        "0x1400f3c2b"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "CEF HTML Overlay"
+    },
+    {
+     "address": "0x14028e728",
+     "encoding": "utf16le",
+     "functions": [
+      {
+       "address": "0x1400f3850",
+       "confidence": "runtime_table",
+       "end": "0x1400f4565",
+       "extent": "declared",
+       "sites": [
+        "0x1400f3d44"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "CEF HTML Overlay Popup"
+    },
+    {
+     "address": "0x14028eae8",
+     "functions": [
+      {
+       "address": "0x1400fcf90",
+       "confidence": "runtime_table",
+       "end": "0x1400fd475",
+       "extent": "declared"
+      }
+     ],
+     "references_total": 4,
+     "text": "Failed to request a new CEF browser window"
+    },
+    {
+     "address": "0x1402b0b30",
+     "functions": [
+      {
+       "address": "0x1401e32e0",
+       "confidence": "runtime_table",
+       "end": "0x1401e3413",
+       "extent": "declared",
+       "sites": [
+        "0x1401e3356"
+       ]
+      }
+     ],
+     "references_total": 1,
+     "text": "Check failed: !strcmp(api_hash, CEF_API_HASH_PLATFORM). "
+    },
+    {
+     "address": "0x140492a72",
+     "functions": [],
+     "references_total": 0,
+     "text": "DC>FEAHHEHHEIIGGHIGHICEFCFLEITEITGLXeq"
+    }
+   ],
+   "total": 8
+  },
+  "CefSettings": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  },
+  "license.json": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  },
+  "Faro.Licensing": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  },
+  "hasp": {
+   "binary_id": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+   "detail": "brief",
+   "inferred": [
+    "strings.functions"
+   ],
+   "note": "No string matches. The string index holds ASCII, UTF-8, and UTF-16LE runs of 4 or more characters; text anywhere inside a longer run, and text at the address a reference computes, is matched too. Try ignore_case or a shorter query.",
+   "partial": [
+    "reference_index"
+   ],
+   "partial_reasons": {
+    "reference_index": {
+     "reasons": [
+      {
+       "reason": "function_index_partial"
+      }
+     ],
+     "state": "incomplete"
+    }
+   },
+   "status": "partial",
+   "strings": [],
+   "total": 0
+  }
+ }
+}

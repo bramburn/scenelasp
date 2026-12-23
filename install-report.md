@@ -7,7 +7,7 @@ checklist: [`notes.md`](notes.md). Deep-dives: [`docs-rea/`](docs-rea/README.md)
 | Version | Installer | Install location | Status |
 |---|---|---|---|
 | `2019.0.0.1457` (app `7.3.0.1457`) | `E1846_SCENE_2019.0.0.1457_wManual_x64_Setup.exe` — 1,426,622,072 B, SHA-256 `7AD84BF23A94AB37CFBC37819BE53014BA642EF39D2C65FE15CCD67F75330081` | `C:\Program Files\FARO\SCENE\` (flat) | analysed 2026-12-22; uninstalled 2026-12-22 |
-| `2027.0.1.17980` | `SCENE_2027.0.1.17980-Offline_Installer.iso` — 13,727,154,176 B, SHA-256 `11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2` | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (versioned subfolder) | installed 2026-12-22 ~23:46 UTC; post-install snapshot 2026-12-22T23:56:41Z; analysis in progress |
+| `2027.0.1.17980` | `SCENE_2027.0.1.17980-Offline_Installer.iso` — 13,727,154,176 B, SHA-256 `11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2` | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (versioned subfolder) | installed 2026-12-22 ~23:46 UTC; post-install snapshot 2026-12-22T23:56:41Z; static analysis complete |
 
 ---
 
@@ -123,10 +123,10 @@ Not assessed in the 2019 pass (no URL/endpoint mining of `iQLib.dll`,
 
 ---
 
-## 2027.0.1.17980 — install facts (analysis in progress)
+## 2027.0.1.17980 — install facts and analysis
 
 Recorded 2026-12-22 23:41–23:56 UTC. Detailed diff:
-[`docs-rea/install-diff-2027.md`](docs-rea/install-diff-2027.md) (being written).
+[`docs-rea/install-diff-2027.md`](docs-rea/install-diff-2027.md).
 
 | Fact | Value |
 |---|---|
@@ -143,7 +143,11 @@ Recorded 2026-12-22 23:41–23:56 UTC. Detailed diff:
 | HASP runtime update | `Aladdin Shared\HASP` now has `hasplms.exe` 14,331,112 B, `hasplmv.exe` 4,185,832 B, `haspvlib_79264.dll` 806,632 B SHA-256 `5e6db66348c31c179c522ee695a8fb556e2e4fc3eb3a5a801f72c3e50a186d87`, `haspvlib_2147484.dll` 727,272 B, help tree, 2019 vendor XML retained |
 | Residue handled | 2019 uninstall residue (`Aladdin Shared\HASP`, `ProgramData\SafeNet Sentinel`, `ProgramData\FARO\SCENE`, `LocalAppData\FARO\SCENE`, `aksdrvsetup.log`) updated/kept; see diff doc |
 
-Planned workstreams (see [`AGENTS.md`](AGENTS.md)): install diff + install report,
-release exposure, hardening/signing, `SCENE.exe`/`iQLib.dll` deep-dive (Zword),
-licensing chain + HASP DLL comparison, plugin/API inventory, data formats,
-update/network strings, 2019-vs-2027 version diff.
+Analysis docs: [`docs-rea/install-diff-2027.md`](docs-rea/install-diff-2027.md),
+[`docs-rea/scene-exe-analysis-2027.md`](docs-rea/scene-exe-analysis-2027.md),
+[`docs-rea/scene-exe-deepdive-2027.md`](docs-rea/scene-exe-deepdive-2027.md),
+[`docs-rea/licence-chain-2027.md`](docs-rea/licence-chain-2027.md),
+[`docs-rea/update-channel.md`](docs-rea/update-channel.md),
+[`docs-rea/version-diff-2019-2027.md`](docs-rea/version-diff-2019-2027.md).
+Remaining optional workstreams in [`AGENTS.md`](AGENTS.md): release exposure,
+plugin/API inventory, data formats.

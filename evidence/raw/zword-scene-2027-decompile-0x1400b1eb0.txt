@@ -1,0 +1,61 @@
+struct s_1400b1eb0_1 {
+    struct s_1400b1eb0_1 *field_0;
+    uint8_t pad_8[8];
+    uint64_t field_10;
+    uint64_t field_18;
+    uint8_t field_20;
+};
+// assumes: microsoft_x64 at 12 calls with inferred arguments; a callee given a frame address touches only the object there; 1 store of stack arguments shown only as the arguments of their calls; saves of rbx, rdi not shown
+uint64_t sub_1400b1eb0(uint64_t *rcx, struct s_1400b1eb0_1 *rdx) {
+    uint64_t v4;
+    UINT_PTR v2;
+    struct s_1400b1eb0_1 *v7;
+    UINT_PTR v1 = *(uint8_t*)(rcx + 0x34 /* 0x1a0 bytes */);
+    if (rdx->field_20 == 0) {
+        if (*(uint8_t*)(rcx + 0x34 /* 0x1a0 bytes */) != 0) {
+            if (rcx[0x33] > 7) {
+                v2 = rcx[0x30];
+                uint64_t v3 = rcx[0x33] * 2;
+                v4 = v3 + 2;
+                if (v4 >= 0x1000) {
+                    v4 = v3 + 0x29;
+                    UINT_PTR v5 = *(uint64_t*)(v2 - 8);
+                    if (v2 - v5 - 8 > 0x1f) {
+                        _invoke_watson(0, 0, 0, 0, 0);
+                        __no_fallthrough(); /* inferred after call */
+                    }
+                    v2 = v5;
+                }
+                mi_free_size(v2, v4) /* arguments inferred */;
+            }
+            rcx[0x32] = 0;
+            rcx[0x33] = 7;
+            *(uint16_t*)(rcx + 0x30 /* 0x180 bytes */) = 0;
+            *(uint8_t*)(rcx + 0x34 /* 0x1a0 bytes */) = 0;
+            v1 = 0;
+        }
+    } else if (*(uint8_t*)(rcx + 0x34 /* 0x1a0 bytes */) == 0) {
+        v1 = sub_140013bd0(rcx + 0x30 /* 0x180 bytes */) /* arguments inferred */;
+        *(uint8_t*)(rcx + 0x34 /* 0x1a0 bytes */) = 1;
+    } else if ((uint64_t)(rcx + 0x30 /* 0x180 bytes */) != (uint64_t)rdx) {
+        uint64_t v6 = rdx->field_10;
+        v7 = (rdx->field_18 <= 7) ? rdx : rdx->field_0;
+        v1 = sub_140022450(rcx + 0x30 /* 0x180 bytes */, v7, v6) /* arguments inferred */;
+    }
+    *(uint8_t*)(rcx + 0x35 /* 0x1a8 bytes */) = 1;
+    if (rcx[0x2f] == 0 || *(uint8_t*)(rcx + 0x34 /* 0x1a0 bytes */) == 0 || rcx[0x32] == 0) {
+        if (rcx[8] != 0) v1 = SetTimer(rcx[8], 1, 0x64, 0);
+        return v1;
+    }
+    LS_1_1::String::String(rsp - 0x38, L"window.sceneLicenseDialog.update(" /* 0x140285be0 */) /* arguments inferred */;
+    uint64_t v8 = LS_1_1::String::operator_plus_assign(rsp - 0x38, rcx + 0x30 /* 0x180 bytes */) /* arguments inferred */;
+    LS_1_1::String::operator_plus_assign(v8, L");" /* 0x140285c24 */) /* arguments inferred */;
+    if ((uint8_t)iQ::HtmlOverlay::executeJavaScript(rcx[0x2f], rsp - 0x38) /* arguments inferred */ == 0) {
+        v1 = sub_1400b19a0(rsp - 0x38) /* arguments inferred */;
+        if (rcx[8] != 0) v1 = SetTimer(rcx[8], 1, 0x64, 0);
+        return v1;
+    }
+    *(uint8_t*)(rcx + 0x35 /* 0x1a8 bytes */) = 0;
+    if (rcx[8] != 0) KillTimer(rcx[8], 1);
+    return sub_1400b19a0(rsp - 0x38) /* arguments inferred */;
+}
