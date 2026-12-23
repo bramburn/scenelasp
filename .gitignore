@@ -29,6 +29,8 @@ sys/
 
 # --- Analyzed binaries and installers (never commit vendor/crack payloads) ---
 *.exe
+# local extraction/test copies (e.g. extracted/license-patch-2027 copy + backup)
+extracted/
 *.dll
 *.msi
 *.cab

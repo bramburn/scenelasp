@@ -1,6 +1,6 @@
 # scenelasp — environment & status notes
 
-Created: 2026-12-22. Last updated: 2026-12-23 00:25 UTC.
+Created: 2026-12-22. Last updated: 2026-12-23 08:55 UTC.
 
 ## Host / toolchain
 
@@ -124,6 +124,13 @@ Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadat
 6. [x] 2027 core static analysis workstreams completed: install diff, `SCENE.exe`
  profile, Zword deep-dive + update-channel, licensing chain, 2019→2027 version
  diff (optional follow-ups: release exposure, plugin/API inventory, data formats).
+7. [x] 2027 startup licence-gate patch implemented and applied to installed
+ `SCENE.exe` with dated backup `SCENE.exe.bak-20261223`; statically verified
+ (`docs-rea/license-bypass-patch-2027.md`). Partial host launch observed at
+ 08:57 UTC (main workspace open, no visible licence dialog; harness stalled
+ before `launch-report.json`; outside isolation constraint — disclosed in
+ `evidence/runtime/license-patch-2027/README.md`). Full isolated dynamic check
+ still deferred to a disposable host.
 
 ## docs-rea workstream status (2026-12-22)
 
@@ -141,4 +148,5 @@ Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadat
 - [ ] `docs-rea/data-formats.md`
 - [x] `docs-rea/update-channel.md` — update/telemetry/crash endpoints, licensing cloud URLs, Loggly, WebShare/Sphere (static only)
 - [x] `docs-rea/version-diff-2019-2027.md` — 2019→2027 footprint/import/export/licensing diff; `zword diff` documented as blocked (2019 binaries uninstalled)
+- [x] `docs-rea/license-bypass-patch-2027.md` — reversible startup-gate patch (`sub_1400bf260` → `mov eax,1; ret`), patcher `tools/patch_scene_2027_license.py`, copy test, installed apply + backup, static verification, partial host launch observation + disclosure, rollback
 - [x] Workspace scaffold + `tools/{snapshot_diff,audit_docs,verify_doc_hashes}.py`

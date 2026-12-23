@@ -49,6 +49,11 @@
    "doc": "version-diff-2019-2027.md",
    "status": "done",
    "exists": true
+  },
+  {
+   "doc": "license-bypass-patch-2027.md",
+   "status": "applied",
+   "exists": true
   }
  ],
  "docs": {
@@ -101,6 +106,16 @@
    "has_confidence_legend": true,
    "has_unknowns_section": true,
    "sha256_citations": 20
+  },
+  "license-bypass-patch-2027.md": {
+   "bytes": 20873,
+   "title": "# Licence-bypass patch \u2014 FARO SCENE 2027.0.1.17980 (offline local use)",
+   "registered_in_index": true,
+   "has_date": true,
+   "has_method": true,
+   "has_confidence_legend": true,
+   "has_unknowns_section": true,
+   "sha256_citations": 3
   },
   "scene-exe-analysis-2019.md": {
    "bytes": 12170,
@@ -163,7 +178,7 @@
   "b5465b128fcafabe66beb41d31cf0b1ea064c80104a3d1f06220392a939b51a4",
   "c0fed84cdff3621b36c0c69c5dcf07b1c0abd74c36d4720aaaff15349e92dc99"
  ],
- "sha256_citations_total": 30,
- "sha256_resolved_to_file": 23,
- "hashed_files": 7424
+ "sha256_citations_total": 31,
+ "sha256_resolved_to_file": 24,
+ "hashed_files": 7438
 }

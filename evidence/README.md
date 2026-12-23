@@ -9,7 +9,7 @@ stay **outside** the repo (see root `README.md` and `docs-rea/README.md`).
 | Path | Content |
 |---|---|
 | `raw/` | raw tool outputs (JSON, trimmed text) named by workstream, e.g. `hardening-<target>.json`, `imports-<target>.json`, `exports-<target>.json`, `exposure-<target>.json`, `snapshot-diff-<label>.json` |
-| `runtime/` | dynamic/runtime evidence if the user authorizes any dynamic work (not used so far) |
+| `runtime/` | dynamic/runtime evidence if the user authorizes any dynamic work; `runtime/license-patch-2027/` holds the partial host launch observation for the SCENE 2027 licence patch (screenshots, startup log/project stats copies, disclosure and missing `launch-report.json` note) |
 | `*.json` (top level) | REA evidence bundles / summaries that docs reference by name; `audit-docs-consistency.json` is the workspace audit output |
 
 ## Rules
