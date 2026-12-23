@@ -108,7 +108,7 @@
    "sha256_citations": 20
   },
   "license-bypass-patch-2027.md": {
-   "bytes": 20873,
+   "bytes": 23516,
    "title": "# Licence-bypass patch \u2014 FARO SCENE 2027.0.1.17980 (offline local use)",
    "registered_in_index": true,
    "has_date": true,
@@ -180,5 +180,5 @@
  ],
  "sha256_citations_total": 31,
  "sha256_resolved_to_file": 24,
- "hashed_files": 7438
+ "hashed_files": 7446
 }

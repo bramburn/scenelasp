@@ -1,0 +1,46 @@
+{
+  "schema": "scenelasp.verify-scene-launch.v1",
+  "exe_path": 
+"C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\SCENE.exe"
+,
+  "exe_sha256": 
+"6e0764fe4903570cc1ef84b79c5bd5331c8b04f6c5da86a9bbe2660d3eab1ece"
+,
+  "started_utc": 
+"2026-12-23T09:08:12.3591634Z"
+,
+  "observed_utc": 
+"2026-12-23T09:08:22.7194884Z"
+,
+  "wait_seconds": 
+10
+,
+  "launched_pid": 
+2548
+,
+  "exited_during_wait": 
+false
+,
+  "main_window_handle": 
+1771168
+,
+  "main_window_title": 
+"Workspace - SCENE 2027.0.1"
+,
+  "processes_observed": [
+{"id":13364,"name":"FARO.SCENE.LicensingTool","path":"C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\LicensingTool\\FARO.SCENE.LicensingTool.exe","main_window_handle":0,"main_window_title":"","responding":true,"start_time":"2026-12-23T09:08:13.2599576Z"},{"id":408,"name":"libcef_process","path":"C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\libcef_process.exe","main_window_handle":0,"main_window_title":"","responding":true,"start_time":"2026-12-23T09:08:14.4615654Z"},{"id":8436,"name":"libcef_process","path":"C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\libcef_process.exe","main_window_handle":0,"main_window_title":"","responding":true,"start_time":"2026-12-23T09:08:13.7938265Z"},{"id":9288,"name":"libcef_process","path":"C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\libcef_process.exe","main_window_handle":0,"main_window_title":"","responding":true,"start_time":"2026-12-23T09:08:13.8258633Z"},{"id":10096,"name":"libcef_process","path":"C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\libcef_process.exe","main_window_handle":0,"main_window_title":"","responding":true,"start_time":"2026-12-23T09:08:13.9114277Z"},{"id":11132,"name":"libcef_process","path":"C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\libcef_process.exe","main_window_handle":0,"main_window_title":"","responding":true,"start_time":"2026-12-23T09:08:13.8005459Z"},{"id":12156,"name":"libcef_process","path":"C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\libcef_process.exe","main_window_handle":0,"main_window_title":"","responding":true,"start_time":"2026-12-23T09:08:18.4779547Z"},{"id":2548,"name":"SCENE","path":"C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\SCENE.exe","main_window_handle":1771168,"main_window_title":"Workspace - SCENE 2027.0.1","responding":true,"start_time":"2026-12-23T09:08:12.4346250Z"}
+],
+  "screenshots": [
+{"kind":"desktop","path":"C:\\dev\\scenelasp\\evidence\\runtime\\license-patch-2027\\screenshot-desktop.png","bytes":293172},{"kind":"main_window","path":"C:\\dev\\scenelasp\\evidence\\runtime\\license-patch-2027\\screenshot-main-window.png","bytes":119869,"rect":{"left":120,"top":68,"right":1800,"bottom":893}}
+],
+  "recent_log_files": [
+{"path":"C:\\Users\\nitr0\\AppData\\Local\\Temp\\SCENELogs\\SCENE_261223_090813_2548.log","length":42,"last_write_time":"2026-12-23T09:08:13.2357329Z","tail":["iQscene Statistics","\"iQLib\" 15.0.1.17980"]}
+],
+  "cleanup": {"forced_stop_pids": [
+13364,408,8436,9288,10096,11132,12156,2548
+], "remaining_matching_processes": [
+{"id":14728,"name":"libcef_process"}
+]},
+  "note": 
+"UIA omitted because the CEF accessibility provider can hang headless capture; process/window titles and screenshots are captured."
+}

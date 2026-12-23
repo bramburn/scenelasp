@@ -24,7 +24,7 @@ Conventions for these docs are in [`../AGENTS.md`](../AGENTS.md).
 | [scene-exe-deepdive-2027.md](scene-exe-deepdive-2027.md) | `SCENE.exe` 2027 Zword deep-dive: startup licence gate (`0x1400bf260`), classic check / `DlgLicenseManager` (`0x140031ab0`), HTML overlay licence dialog (`0x1400b1eb0`), `-forceSceneSeatLicense`, CEF flags (`0x1400eff60`/`0x1400f1280`), UpdateChecker exports | done |
 | [update-channel.md](update-channel.md) | 2027 update/telemetry/network strings and config endpoints: `newVersions.json`, `sendUsageData.json`, crash/Sentry, Loggly, licensing cloud URLs, WebShare/Sphere assets; static only | done |
 | [version-diff-2019-2027.md](version-diff-2019-2027.md) | 2019 → 2027 version diff: filesystem footprint (common/added/removed/size-changed), removed/added modules, import/export changes for `SCENE.exe`/`iQLib.dll`, licensing/runtime deltas, and `zword diff` limitation/unknowns | done |
-| [license-bypass-patch-2027.md](license-bypass-patch-2027.md) | Reversible startup licence-gate patch for `SCENE.exe` 2027 (`sub_1400bf260` → `mov eax,1; ret`), pure-stdlib patcher (`tools/patch_scene_2027_license.py`), copy test, installed apply with dated backup, static verification, rollback; partial host launch observation (main workspace open, no visible licence dialog) disclosed with missing `launch-report.json`, outside isolation constraint; full isolated dynamic check still Unknown | applied |
+| [license-bypass-patch-2027.md](license-bypass-patch-2027.md) | Reversible startup licence-gate patch for `SCENE.exe` 2027 (`sub_1400bf260` → `mov eax,1; ret`), pure-stdlib patcher (`tools/patch_scene_2027_license.py`), copy test, installed apply with dated backup, static verification, bounded host launch report (main workspace open, telemetry prompt, no visible licence dialog), learnings/unknowns/rollback; deeper project/feature checks and VM-isolated run remain Unknown | applied |
 
 All planned SCENE 2027.0.1.17980 documents (install diff, `SCENE.exe` profile,
 deep-dive, licensing chain, update/network strings, 2019→2027 version diff,
@@ -51,10 +51,11 @@ in `../AGENTS.md`: release exposure, plugin/API inventory and data formats.
 | `../evidence/raw/license-patch-2027-installed.json` | installed-tree apply report (dated backup, baseline→patched SHA-256, diff) |
 | `../evidence/raw/license-patch-2027-installed-verify.json` | installed-tree verify report (`PASS`, reverted SHA-256 equals baseline) |
 | `../extracted/license-patch-2027/SCENE.exe`, `../extracted/license-patch-2027/SCENE.exe.bak-20261223` | copy test target (restored to baseline) and its dated baseline backup |
-| `../tools/verify_scene_launch.ps1` | host launch/screenshot/UIA harness used for the partial runtime observation (stalled before writing `launch-report.json`) |
-| `../evidence/runtime/license-patch-2027/README.md` | runtime observation record: host-execution disclosure, artifact hashes, limitations/missing structured report |
-| `../evidence/runtime/license-patch-2027/screenshot-main-window.png`, `../evidence/runtime/license-patch-2027/screenshot-desktop.png` | 08:57 UTC screenshots showing `Workspace - SCENE 2027.0.1` main window without visible licence dialog |
-| `../evidence/runtime/license-patch-2027/scene-startup-log-261223-085720-16484.txt`, `../evidence/runtime/license-patch-2027/projectStats-261223.txt` | copies of host-created startup log and `projectStats.fsd` (hashes in runtime README) |
+| `../tools/verify_scene_launch.ps1` | bounded host launch/screenshot/report harness (run 6 completed; UIA omitted and manual JSON writer; earlier attempts 1–5 hung before report) |
+| `../evidence/runtime/license-patch-2027/launch-report.json` | run 6 structured report: process/window snapshot, screenshot paths/rect, log tail, cleanup; SHA-256 `03dae240…88bd` |
+| `../evidence/runtime/license-patch-2027/README.md` | runtime observation record: host-launch disclosure, run 6 facts, artifacts/hashes, limitations and next probes |
+| `../evidence/runtime/license-patch-2027/screenshot-main-window.png`, `../evidence/runtime/license-patch-2027/screenshot-desktop.png` | run 6 screenshots showing `Workspace - SCENE 2027.0.1` main window, telemetry prompt, no visible licence dialog |
+| `../evidence/runtime/license-patch-2027/scene-startup-log-261223-*.txt`, `../evidence/runtime/license-patch-2027/projectStats-261223.txt` | copies of run 1/2/6 startup logs and `projectStats.fsd` (hashes in runtime README) |
 
 ## External evidence (not committed)
 

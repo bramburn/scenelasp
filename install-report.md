@@ -149,5 +149,7 @@ Analysis docs: [`docs-rea/install-diff-2027.md`](docs-rea/install-diff-2027.md),
 [`docs-rea/licence-chain-2027.md`](docs-rea/licence-chain-2027.md),
 [`docs-rea/update-channel.md`](docs-rea/update-channel.md),
 [`docs-rea/version-diff-2019-2027.md`](docs-rea/version-diff-2019-2027.md).
+Licence patch (2026-12-23): the 2027 startup licence gate in `SCENE.exe` was patched reversibly (`sub_1400bf260` → `mov eax,1; ret`; only 6 bytes at file offset `0xBE660`), with dated backup `SCENE.exe.bak-20261223` (SHA-256 `e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf`) and patched SHA-256 `6e0764fe4903570cc1ef84b79c5bd5331c8b04f6c5da86a9bbe2660d3eab1ece`. `iQLib.dll` was reviewed but not patched. A bounded host launch (run 6) reached `Workspace - SCENE 2027.0.1` with no visible licence dialog; the telemetry prompt was left unanswered. Details/rollback: [`docs-rea/license-bypass-patch-2027.md`](docs-rea/license-bypass-patch-2027.md) and `evidence/runtime/license-patch-2027/`.
+
 Remaining optional workstreams in [`AGENTS.md`](AGENTS.md): release exposure,
 plugin/API inventory, data formats.

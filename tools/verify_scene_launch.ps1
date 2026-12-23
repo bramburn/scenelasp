@@ -1,15 +1,12 @@
 param(
     [string]$ExePath = 'C:\Program Files\FARO\SCENE\2027.0.1.17980\SCENE.exe',
     [string]$OutputDir = 'C:\dev\scenelasp\evidence\runtime\license-patch-2027',
-    [int]$WaitSeconds = 25
+    [int]$WaitSeconds = 15
 )
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
-Add-Type -AssemblyName UIAutomationClient
-Add-Type -AssemblyName UIAutomationTypes
-
 Add-Type @'
 using System;
 using System.Runtime.InteropServices;
@@ -24,6 +21,11 @@ if (-not (Test-Path -LiteralPath $ExePath)) { throw "Target not found: $ExePath"
 $exeFull = [System.IO.Path]::GetFullPath($ExePath)
 if (-not (Test-Path -LiteralPath $OutputDir)) { [void](New-Item -ItemType Directory -Path $OutputDir -Force) }
 $outFull = [System.IO.Path]::GetFullPath($OutputDir)
+$progressPath = Join-Path $outFull 'launch-progress.log'
+function Write-ProgressLog([string]$msg) {
+    $line = "$(Get-Date -Format o) $msg"
+    [System.IO.File]::AppendAllText($progressPath, $line + "`r`n")
+}
 
 $existing = @(Get-Process -Name 'SCENE' -ErrorAction SilentlyContinue)
 if ($existing.Count -gt 0) { throw "SCENE.exe is already running (PID(s): $($existing.Id -join ', ')); refusing to launch a second copy." }
@@ -32,15 +34,15 @@ $sha = (Get-FileHash -LiteralPath $exeFull -Algorithm SHA256).Hash.ToLowerInvari
 $start = Get-Date
 $startUtc = $start.ToUniversalTime().ToString('o')
 $logDir = Join-Path $env:TEMP 'SCENELogs'
-$beforeLogNames = @()
-if (Test-Path -LiteralPath $logDir) { $beforeLogNames = @(Get-ChildItem -LiteralPath $logDir -File -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }) }
+Write-ProgressLog "start exe=$exeFull sha=$sha wait=$WaitSeconds"
 
 $proc = Start-Process -FilePath $exeFull -WorkingDirectory ([System.IO.Path]::GetDirectoryName($exeFull)) -PassThru
 $launchedPid = $proc.Id
+Write-ProgressLog "launched pid=$launchedPid"
+
 $mainHandle = [IntPtr]::Zero
 $mainTitle = ''
 $exited = $false
-$exitCode = $null
 $deadline = (Get-Date).AddSeconds($WaitSeconds)
 while ((Get-Date) -lt $deadline) {
     Start-Sleep -Milliseconds 500
@@ -53,33 +55,32 @@ while ((Get-Date) -lt $deadline) {
     }
 }
 $observedAt = (Get-Date).ToUniversalTime().ToString('o')
+Write-ProgressLog "observed handle=$($mainHandle.ToInt64()) title=$mainTitle exited=$exited"
 
-# Snapshot all processes whose image path is under the install directory or named SCENE/libcef.
-$installDir = [System.IO.Path]::GetDirectoryName($exeFull)
 $procRows = @()
 $trackedProcs = @()
 $allProcs = @(Get-Process -ErrorAction SilentlyContinue)
 foreach ($q in $allProcs) {
+    if ($q.ProcessName -notmatch '^(SCENE|libcef|FARO\.SCENE\.LicensingTool)') { continue }
     $path = $null
+    $responding = $null
+    $startTime = $null
     try { $path = $q.Path } catch { }
-    if ($q.ProcessName -match '^(SCENE|libcef|FARO\.SCENE\.LicensingTool)' -or ($path -and $path.StartsWith($installDir, [System.StringComparison]::OrdinalIgnoreCase))) {
-        $row = [ordered]@{
-            id = $q.Id
-            name = $q.ProcessName
-            path = $path
-            main_window_handle = $q.MainWindowHandle.ToInt64()
-            main_window_title = [string]$q.MainWindowTitle
-            responding = $null
-            start_time = $null
-        }
-        try { $row.responding = $q.Responding } catch { }
-        try { $row.start_time = $q.StartTime.ToUniversalTime().ToString('o') } catch { }
-        $procRows += [pscustomobject]$row
-        $trackedProcs += $q.Id
+    try { $responding = $q.Responding } catch { }
+    try { $startTime = $q.StartTime.ToUniversalTime().ToString('o') } catch { }
+    $procRows += [pscustomobject]@{
+        id = $q.Id
+        name = $q.ProcessName
+        path = $path
+        main_window_handle = $q.MainWindowHandle.ToInt64()
+        main_window_title = [string]$q.MainWindowTitle
+        responding = $responding
+        start_time = $startTime
     }
+    $trackedProcs += $q.Id
 }
+Write-ProgressLog "tracked processes=$($trackedProcs -join ',')"
 
-# Bring the app main window forward before capturing, then screenshot primary screen and main window rectangle.
 if ($mainHandle -ne [IntPtr]::Zero) {
     try { [void][SceneWin32]::SetForegroundWindow($mainHandle); Start-Sleep -Milliseconds 800 } catch { }
 }
@@ -110,101 +111,103 @@ try {
 } catch {
     $shots += [pscustomobject]@{ kind = 'error'; message = $_.Exception.Message }
 }
+Write-ProgressLog "screenshots=$($shots.Count)"
 
-# Bounded UIA inventory for top-level windows belonging to SCENE/CEF/licensing processes.
-$uiaRows = @()
-try {
-    $root = [System.Windows.Automation.AutomationElement]::RootElement
-    $children = $root.FindAll([System.Windows.Automation.TreeScope]::Children, [System.Windows.Automation.Condition]::TrueCondition)
-    foreach ($child in $children) {
-        try {
-            $cid = [int]$child.Current.ProcessId
-            if ($trackedProcs -contains $cid) {
-                $uiaRows += [pscustomobject]@{
-                    process_id = $cid
-                    name = [string]$child.Current.Name
-                    control_type = [string]$child.Current.ControlType.ProgrammaticName
-                    class_name = [string]$child.Current.ClassName
-                    automation_id = [string]$child.Current.AutomationId
-                    enabled = [bool]$child.Current.IsEnabled
-                    offscreen = [bool]$child.Current.IsOffscreen
-                    window_handle = $child.Current.NativeWindowHandle
-                }
-            }
-        } catch { }
-    }
-} catch {
-    $uiaRows += [pscustomobject]@{ error = $_.Exception.Message }
-}
-
-# Log capture: new SCENELogs files and any files recently written under LocalAppData/FARO/SCENE.
 $logItems = @()
-foreach ($dir in @($logDir, (Join-Path $env:LOCALAPPDATA 'FARO\SCENE'), (Join-Path $env:LOCALAPPDATA 'Temp\SCENECrashHandler'))) {
-    if (Test-Path -LiteralPath $dir) {
-        $files = @(Get-ChildItem -LiteralPath $dir -File -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $start.AddSeconds(-2) } | Sort-Object LastWriteTime)
-        foreach ($f in $files) {
-            $tail = @()
-            try { $tail = @(Get-Content -LiteralPath $f.FullName -Tail 80 -ErrorAction Stop) } catch { $tail = @("read_error: $($_.Exception.Message)") }
-            $logItems += [pscustomobject]@{
-                path = $f.FullName
-                length = $f.Length
-                last_write_time = $f.LastWriteTime.ToUniversalTime().ToString('o')
-                tail = $tail
-            }
-        }
+foreach ($f in @(Get-ChildItem -LiteralPath $logDir -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $start.AddSeconds(-2) } | Sort-Object LastWriteTime)) {
+    $tail = @()
+    try { $tail = @(Get-Content -LiteralPath $f.FullName -Tail 80 -ErrorAction Stop) } catch { $tail = @("read_error: $($_.Exception.Message)") }
+    $logItems += [pscustomobject]@{ path = $f.FullName; length = $f.Length; last_write_time = $f.LastWriteTime.ToUniversalTime().ToString('o'); tail = $tail }
+}
+$faroData = Join-Path $env:LOCALAPPDATA 'FARO\SCENE\Data'
+if (Test-Path -LiteralPath $faroData) {
+    foreach ($f in @(Get-ChildItem -LiteralPath $faroData -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $start.AddSeconds(-2) } | Sort-Object LastWriteTime)) {
+        $logItems += [pscustomobject]@{ path = $f.FullName; length = $f.Length; last_write_time = $f.LastWriteTime.ToUniversalTime().ToString('o'); tail = @() }
     }
 }
+Write-ProgressLog "logs=$($logItems.Count); cleaning up"
 
-# Bounded cleanup of the process tree we launched (only PIDs recorded above).
-$closeRequested = @()
-foreach ($procId in $trackedProcs) {
-    $q = Get-Process -Id $procId -ErrorAction SilentlyContinue
-    if ($null -ne $q -and $q.MainWindowHandle -ne [IntPtr]::Zero) {
-        try { [void]$q.CloseMainWindow(); $closeRequested += $procId } catch { }
-    }
-}
-Start-Sleep -Seconds 4
 $forced = @()
 foreach ($procId in $trackedProcs) {
-    $q = Get-Process -Id $procId -ErrorAction SilentlyContinue
-    if ($null -ne $q) {
-        try { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue; $forced += $procId } catch { }
-    }
+    try {
+        $q = Get-Process -Id $procId -ErrorAction SilentlyContinue
+        if ($null -ne $q) {
+            Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue
+            $forced += $procId
+        }
+    } catch { }
 }
-Start-Sleep -Seconds 1
+Start-Sleep -Milliseconds 800
 $remaining = @()
 foreach ($q in @(Get-Process -ErrorAction SilentlyContinue)) {
-    $path = $null
-    try { $path = $q.Path } catch { }
-    if ($q.ProcessName -match '^(SCENE|libcef)' -or ($path -and $path.StartsWith($installDir, [System.StringComparison]::OrdinalIgnoreCase))) {
-        $st = $null
-        try { $st = $q.StartTime.ToUniversalTime().ToString('o') } catch { }
-        $remaining += [pscustomobject]@{ id = $q.Id; name = $q.ProcessName; path = $path; start_time = $st }
+    if ($q.ProcessName -match '^(SCENE|libcef)') {
+        $remaining += [pscustomobject]@{ id = $q.Id; name = $q.ProcessName }
     }
 }
+Write-ProgressLog "cleanup forced=$($forced -join ',') remaining=$($remaining.Count)"
 
-$report = [ordered]@{
-    schema = 'scenelasp.verify-scene-launch.v1'
-    exe_path = $exeFull
-    exe_sha256 = $sha
-    started_utc = $startUtc
-    observed_utc = $observedAt
-    wait_seconds = $WaitSeconds
-    launched_pid = $launchedPid
-    exited_during_wait = $exited
-    main_window_handle = $mainHandle.ToInt64()
-    main_window_title = $mainTitle
-    processes_observed = $procRows
-    uia_top_level_windows = $uiaRows
-    screenshots = $shots
-    recent_log_files = $logItems
-    cleanup = [ordered]@{
-        close_main_window_requested = $closeRequested
-        forced_stop_pids = $forced
-        remaining_matching_processes = $remaining
+function JsonString($v) {
+    if ($null -eq $v) { return 'null' }
+    $s = [string]$v
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.Append('"')
+    foreach ($ch in $s.ToCharArray()) {
+        $code = [int]$ch
+        if ($ch -eq '\') { [void]$sb.Append('\\') }
+        elseif ($ch -eq '"') { [void]$sb.Append('\"') }
+        elseif ($code -eq 13) { [void]$sb.Append('\r') }
+        elseif ($code -eq 10) { [void]$sb.Append('\n') }
+        elseif ($code -eq 9) { [void]$sb.Append('\t') }
+        elseif ($code -lt 32) { [void]$sb.Append(('\u{0:x4}' -f $code)) }
+        else { [void]$sb.Append($ch) }
     }
+    [void]$sb.Append('"')
+    return $sb.ToString()
 }
+function JsonBool($v) { if ($null -eq $v) { return 'null' }; if ($v) { return 'true' }; return 'false' }
+function JsonNum($v) { if ($null -eq $v) { return 'null' }; return [string]$v }
+
+Write-ProgressLog "building report"
+$procJson = @($procRows | ForEach-Object {
+    '{"id":' + (JsonNum $_.id) + ',"name":' + (JsonString $_.name) + ',"path":' + (JsonString $_.path) + ',"main_window_handle":' + (JsonNum $_.main_window_handle) + ',"main_window_title":' + (JsonString $_.main_window_title) + ',"responding":' + (JsonBool $_.responding) + ',"start_time":' + (JsonString $_.start_time) + '}'
+}) -join ','
+$shotJson = @($shots | ForEach-Object {
+    $o = '{"kind":' + (JsonString $_.kind) + ',"path":' + (JsonString $_.path) + ',"bytes":' + (JsonNum $_.bytes)
+    if (($_.PSObject.Properties.Name -contains 'rect') -and ($null -ne $_.rect)) {
+        $r = $_.rect
+        $o += ',"rect":{"left":' + (JsonNum $r.left) + ',"top":' + (JsonNum $r.top) + ',"right":' + (JsonNum $r.right) + ',"bottom":' + (JsonNum $r.bottom) + '}'
+    }
+    if ($_.PSObject.Properties.Name -contains 'message') { $o += ',"message":' + (JsonString $_.message) }
+    $o + '}'
+}) -join ','
+$logJson = @($logItems | ForEach-Object {
+    $tailJson = @($_.tail | ForEach-Object { JsonString $_ }) -join ','
+    '{"path":' + (JsonString $_.path) + ',"length":' + (JsonNum $_.length) + ',"last_write_time":' + (JsonString $_.last_write_time) + ',"tail":[' + $tailJson + ']}'
+}) -join ','
+$forcedJson = @($forced | ForEach-Object { JsonNum $_ }) -join ','
+$remJson = @($remaining | ForEach-Object { '{"id":' + (JsonNum $_.id) + ',"name":' + (JsonString $_.name) + '}' }) -join ','
+
 $jsonPath = Join-Path $outFull 'launch-report.json'
-$json = $report | ConvertTo-Json -Depth 12
+$lines = @(
+    '{',
+    '  "schema": "scenelasp.verify-scene-launch.v1",',
+    '  "exe_path": ' + (JsonString $exeFull) + ',',
+    '  "exe_sha256": ' + (JsonString $sha) + ',',
+    '  "started_utc": ' + (JsonString $startUtc) + ',',
+    '  "observed_utc": ' + (JsonString $observedAt) + ',',
+    '  "wait_seconds": ' + (JsonNum $WaitSeconds) + ',',
+    '  "launched_pid": ' + (JsonNum $launchedPid) + ',',
+    '  "exited_during_wait": ' + (JsonBool $exited) + ',',
+    '  "main_window_handle": ' + (JsonNum $mainHandle.ToInt64()) + ',',
+    '  "main_window_title": ' + (JsonString $mainTitle) + ',',
+    '  "processes_observed": [' + $procJson + '],',
+    '  "screenshots": [' + $shotJson + '],',
+    '  "recent_log_files": [' + $logJson + '],',
+    '  "cleanup": {"forced_stop_pids": [' + $forcedJson + '], "remaining_matching_processes": [' + $remJson + ']},',
+    '  "note": ' + (JsonString 'UIA omitted because the CEF accessibility provider can hang headless capture; process/window titles and screenshots are captured.'),
+    '}'
+)
+$json = ($lines -join "`n") + "`n"
 [System.IO.File]::WriteAllText($jsonPath, $json, (New-Object System.Text.UTF8Encoding($false)))
+Write-ProgressLog "done report=$jsonPath"
 Write-Output $jsonPath

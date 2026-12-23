@@ -172,6 +172,12 @@ ZS=/c/Users/nitr0/zword/store          # absolute, shared across calls and MCP
   `Autodesk\`, registry/AppData config) → `docs-rea/data-formats.md`
 - [x] Update channel / network strings (URLs/hosts/telemetry; static only)
   → `docs-rea/update-channel.md`
+- [x] Offline startup licence-gate patch review/apply/verify: reversible
+ 6-byte patch at `sub_1400bf260` (`SCENE.exe` RVA `0xBF260`, file offset
+ `0xBE660`), dated backup `SCENE.exe.bak-20261223`, copy/installed reports,
+ bounded host launch report (main workspace, no visible licence dialog),
+ learnings/unknowns/rollback → `docs-rea/license-bypass-patch-2027.md`
+ (`iQLib.dll` not patched)
 - [x] Update index/notes/changelog, run `python tools/audit_docs.py` and
   `python tools/verify_doc_hashes.py <doc>`, commit and push
 
