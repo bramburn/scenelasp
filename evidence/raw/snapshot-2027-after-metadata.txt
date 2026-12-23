@@ -1,0 +1,13 @@
+﻿label=after
+started_utc=2026-12-22T23:56:41.4595774Z
+computer=KAPS_I7
+user=nitr0
+user_sid=S-1-5-21-3637509101-1446750775-3863006301-1001
+is_admin=True
+ps_version=5.1.26100.10248
+os=Microsoft Windows 11 Pro | 10.0.26300 | build 26300 | 64-bit | installed 08/04/2026 13:26:19
+tz=GMT Standard Time (00:00:00)
+free_bytes_C=359309668352
+installer_path=C:/Users/nitr0/Downloads/SCENE_2027.0.1.17980-Offline_Installer.iso
+installer_sha256=11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2
+installer_size=13727154176

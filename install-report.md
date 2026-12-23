@@ -7,7 +7,7 @@ checklist: [`notes.md`](notes.md). Deep-dives: [`docs-rea/`](docs-rea/README.md)
 | Version | Installer | Install location | Status |
 |---|---|---|---|
 | `2019.0.0.1457` (app `7.3.0.1457`) | `E1846_SCENE_2019.0.0.1457_wManual_x64_Setup.exe` — 1,426,622,072 B, SHA-256 `7AD84BF23A94AB37CFBC37819BE53014BA642EF39D2C65FE15CCD67F75330081` | `C:\Program Files\FARO\SCENE\` (flat) | analysed 2026-12-22; uninstalled 2026-12-22 |
-| `2027.0.1.17980` | `SCENE_2027.0.1.17980-Offline_Installer.iso` — 13,727,154,176 B (SHA-256 TBD) | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` | installation in progress at 2026-12-22 23:41 UTC; pre-install snapshot taken |
+| `2027.0.1.17980` | `SCENE_2027.0.1.17980-Offline_Installer.iso` — 13,727,154,176 B, SHA-256 `11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2` | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (versioned subfolder) | installed 2026-12-22 ~23:46 UTC; post-install snapshot 2026-12-22T23:56:41Z; analysis in progress |
 
 ---
 
@@ -117,24 +117,31 @@ Not assessed in the 2019 pass (no URL/endpoint mining of `iQLib.dll`,
 | `C:\Users\nitr0\install-snapshots\scene2019-2019.0.0.1457\{before,after}\` | full machine snapshots (fs/sys/reg/vendor probe/metadata) |
 | `C:\Users\nitr0\install-snapshots\after-snapshot.log` | 2019 `after` snapshot log |
 | `C:\Users\nitr0\install-snapshots\before-new-snapshot.log` | 2027 pre-install baseline snapshot log |
-| `C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\` | installer + downloaded emulator DLL (still present) |
-| `evidence/raw/snapshot-diff-2019.json` | `tools/snapshot_diff.py` output for the 2019 snapshot pair |
+| `C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\` | installer (emulator DLL was present earlier in session; absent from folder at 23:48 UTC) |
+| `evidence/raw/snapshot-diff-2019.json`, `evidence/raw/snapshot-diff-2027.json` | `tools/snapshot_diff.py` output for the 2019 and 2027 snapshot pairs |
 | `docs-rea/hasp-emulator-analysis.md` | REA evidence IDs for the static DLL analysis (some prefixes only; registry was reset on session close) |
 
 ---
 
-## 2027.0.1.17980 — install in progress / pending analysis
+## 2027.0.1.17980 — install facts (analysis in progress)
 
-Recorded 2026-12-22 23:41 UTC:
+Recorded 2026-12-22 23:41–23:56 UTC. Detailed diff:
+[`docs-rea/install-diff-2027.md`](docs-rea/install-diff-2027.md) (being written).
 
-| Fact | Value (so far) |
+| Fact | Value |
 |---|---|
-| Installer download | `C:\Users\nitr0\Downloads\SCENE_2027.0.1.17980-Offline_Installer.iso` — 13,727,154,176 B (mtime 2026-12-22 22:55 UTC); SHA-256 to be recorded |
-| Installer setup process | `SCENE_2027.0.1.17980_Setu*` (2 processes) running at 23:37–23:41 UTC |
-| Install target | versioned folder `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (159+ entries while installing, incl. `iQLib.dll`, `Scene_Interfaces.dll`, `SceneScanPlugin.dll`, `FARO.*.dll`, `Apps\`, `CCSData\`, `EnvironmentMaps\`, `AssetPlugin\`, `Autodesk\`) |
-| New ProgramData | `C:\ProgramData\FARO\Freestyle\customize\` created 23:37 UTC |
-| Pre-install baseline snapshot | `C:\Users\nitr0\install-snapshots\scene-new\before\` — 46 files, 52.5 s, started 2026-12-22T22:43:55Z, free C: 390,957,862,912 B |
-| Post-install snapshot | **pending** — wait until installer processes exit and SCENE is closed, then run `snapshot.ps1 -Label after -Root … -InstallerPath <iso>` |
+| Installer | `C:\Users\nitr0\Downloads\SCENE_2027.0.1.17980-Offline_Installer.iso` — 13,727,154,176 B, SHA-256 `11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2` |
+| Install target | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` — 4,973 files, 254 dirs, 8,075,917,032 B (versioned subfolder; 2019 was flat) |
+| Pre-install baseline | `C:\Users\nitr0\install-snapshots\scene-new\before\` — 46 files, 52.5 s, started 2026-12-22T22:43:55Z, free C: 390,957,862,912 B |
+| Post-install snapshot | `\scene-new\after\` — started 2026-12-22T23:56:41Z, 76.8 s, 46 files, free C: 359,309,668,352 B; log `after-new-snapshot.log` |
+| Free-space delta | −31,648,194,560 B (−29.47 GiB); includes the 13.73 GB ISO downloaded between snapshots (mtime 22:55 UTC) |
+| Installed programs delta | +33 / −4 (`installed_apps.tsv`): SCENE 2027.0.1.17980 x64, SCENE Redistributable Package 2.1.9.17980, Licensing Manager 2.1.201, Licensing Service 2.1.201, Eclipse Mosquitto 2.1.2, .NET 6/8/10 runtimes + ASP.NET Core 10, VC++ 2010/2022 refresh |
+| New trees | `Program Files\Common Files\FARO` AI models 7,873,413,869 B; `Program Files\dotnet`; `Program Files\Mosquitto`; `ProgramData\FARO Technologies\InTouch` (Licensing Manager/Service, 620 files, 268,547,270 B); `ProgramData\FARO\Freestyle\customize` |
+| Services | `hasplms` (Automatic, Running), `licensing.service` / `Faro.Licensing.Server.exe` (Automatic, Running), `mosquitto` (Automatic, Running) |
+| Drivers staged | DriverStore `akshasp.inf_amd64_50224232b653263d`, `akshhl.inf_amd64_c0310c7e49015fb9`, `aksusb.inf_amd64_d770553fca0ccaee`; HASP driver installer registry Version 10.32.198361.1 |
+| Firewall / cert | Inbound rule `Sentinel License Manager` TCP+UDP local ports 80,1947 (Domain, Private); new cert `CN=FARO Technologies, Inc.` SHA-1 `CD3CFA6A23F0B7A8418C453750B2844342BCC353`, expires 2027-05-24 |
+| HASP runtime update | `Aladdin Shared\HASP` now has `hasplms.exe` 14,331,112 B, `hasplmv.exe` 4,185,832 B, `haspvlib_79264.dll` 806,632 B SHA-256 `5e6db66348c31c179c522ee695a8fb556e2e4fc3eb3a5a801f72c3e50a186d87`, `haspvlib_2147484.dll` 727,272 B, help tree, 2019 vendor XML retained |
+| Residue handled | 2019 uninstall residue (`Aladdin Shared\HASP`, `ProgramData\SafeNet Sentinel`, `ProgramData\FARO\SCENE`, `LocalAppData\FARO\SCENE`, `aksdrvsetup.log`) updated/kept; see diff doc |
 
 Planned workstreams (see [`AGENTS.md`](AGENTS.md)): install diff + install report,
 release exposure, hardening/signing, `SCENE.exe`/`iQLib.dll` deep-dive (Zword),

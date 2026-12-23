@@ -1,6 +1,6 @@
 # scenelasp — environment & status notes
 
-Created: 2026-12-22. Last updated: 2026-12-22 23:45 UTC.
+Created: 2026-12-22. Last updated: 2026-12-23 00:05 UTC.
 
 ## Host / toolchain
 
@@ -20,11 +20,14 @@ Created: 2026-12-22. Last updated: 2026-12-22 23:45 UTC.
 | Version | Installer | SHA-256 / size | Installed at |
 |---|---|---|---|
 | 2019.0.0.1457 | `C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\E1846_SCENE_2019.0.0.1457_wManual_x64_Setup.exe` | `7AD84BF23A94AB37CFBC37819BE53014BA642EF39D2C65FE15CCD67F75330081` / 1,426,622,072 B | `C:\Program Files\FARO\SCENE\` (flat; uninstalled 2026-12-22) |
-| 2027.0.1.17980 | `C:\Users\nitr0\Downloads\SCENE_2027.0.1.17980-Offline_Installer.iso` | TBD — to be recorded by the `after` snapshot (`-InstallerPath`); 13,727,154,176 B, mtime 2026-12-22 22:55 UTC | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (versioned subfolder; installation running at 23:37–23:41 UTC) |
+| 2027.0.1.17980 | `C:\Users\nitr0\Downloads\SCENE_2027.0.1.17980-Offline_Installer.iso` | `11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2` / 13,727,154,176 B | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (versioned subfolder; installed 2026-12-22 ~23:46 UTC; post-install snapshot 23:56 UTC) |
 
-Downloaded 2019 HASP emulator (still on disk):
-`C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\hasp_windows_x64_79264.dll`
-— 2,435,584 B, SHA-256 `C0FED84CDFF3621B36C0C69C5DCF07B1C0ABD74C36D4720AAAFFF15349E92DC99`.
+Downloaded 2019 HASP emulator (`hasp_windows_x64_79264.dll`, 2,435,584 B, SHA-256
+`C0FED84CDFF3621B36C0C69C5DCF07B1C0ABD74C36D4720AAAFFF15349E92DC99`): present in
+`C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\` earlier in the
+session; **absent from that folder at 23:48 UTC** (folder now only contains the
+1,426,622,072 B installer; the 1,415,595,311 B `.7z` archive remains beside it).
+Hash preserved from the earlier analysis in `docs-rea/hasp-dll-comparison.md`.
 
 ## Pre-restart observations (2026-12-22 23:48 UTC)
 
@@ -45,8 +48,33 @@ Downloaded 2019 HASP emulator (still on disk):
   emulator DLL was present earlier in the session; hash recorded in
   `docs-rea/hasp-dll-comparison.md`.) Investigate after reboot whether the
   installer deleted/moved it or it was removed by the user/AV.
-- `after` snapshot NOT yet taken — do it after reboot, once back at the desktop
-  and with SCENE closed, passing the ISO as `-InstallerPath`.
+- `after` snapshot was taken after the post-install reboot at 2026-12-22T23:56:41Z (see below).
+
+## Post-install snapshot (2026-12-22 23:56 UTC)
+
+- Host rebooted after install (services show fresh PIDs); user confirmed
+  `SCENE.exe` was not launched before the snapshot.
+- `after` snapshot: `C:\Users\nitr0\install-snapshots\scene-new\after\` —
+  started 2026-12-22T23:56:41Z, **76.8 s, 46 files**, free C: 359,309,668,352 B.
+  Metadata: `installer_path=C:/Users/nitr0/Downloads/SCENE_2027.0.1.17980-Offline_Installer.iso`,
+  `installer_sha256=11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2`,
+  `installer_size=13727154176`. Log: `C:\Users\nitr0\install-snapshots\after-new-snapshot.log`.
+- Free C: delta vs `before`: 390,957,862,912 → 359,309,668,352 B =
+  **−31,648,194,560 B (−29.47 GiB)**. Caution: the 13.73 GB installer ISO was
+  downloaded between the two snapshots (mtime 22:55 UTC), so this delta includes
+  the ISO download; the installed footprint (`Program Files\FARO` 8.08 GB +
+  `Common Files\FARO` 7.87 GB + dotnet 0.54 GB + InTouch 0.27 GB + …) is ≈15–16 GiB.
+- Diff output: `evidence/raw/snapshot-diff-2027.json` (exit 0, 26.2 s). Headline
+  changes: versioned install dir `2027.0.1.17980\` (4,973 files, 254 dirs);
+  `Program Files\Common Files\FARO` AI models (Sam3/Gemma/RealESRGAN, 7.87 GB);
+  `Program Files\dotnet` + `Mosquitto`; `ProgramData\FARO Technologies\InTouch`
+  Licensing Manager/Service 2.1.201; new services `hasplms` (Sentinel LDK),
+  `licensing.service` (Faro.Licensing.Server.exe) and `mosquitto`; HASP driver
+  packages staged in DriverStore (akshasp/akshhl/aksusb); Sentinel firewall rule
+  (TCP/UDP 80,1947); FARO certificate `CD3CFA6A…` (valid to 2027-05-24); HASP
+  runtime files updated under `Aladdin Shared\HASP`.
+- Raw metadata copies: `evidence/raw/snapshot-2027-after-metadata.txt`,
+  `evidence/raw/snapshot-2027-after-vendor-paths.txt`.
 
 ## Snapshot state
 
@@ -55,7 +83,7 @@ Downloaded 2019 HASP emulator (still on disk):
 | 2019 before | `C:\Users\nitr0\install-snapshots\scene2019-2019.0.0.1457\before\` | 2026-12-22T21:58:36Z | 47 files, 41.7 s; installer sha256/size recorded in `metadata.txt` |
 | 2019 after | `C:\Users\nitr0\install-snapshots\scene2019-2019.0.0.1457\after\` | 2026-12-22T22:28:35Z | 46 files, 56.1 s; 11 min after install (WindowsApps/background noise filtered in doc) |
 | 2027 before | `C:\Users\nitr0\install-snapshots\scene-new\before\` | started 2026-12-22T22:43:55Z | 46 files, 52.5 s; free C: 390,957,862,912 B; `installer_path` empty (no `-InstallerPath` passed); OS build 26300 |
-| 2027 after | `C:\Users\nitr0\install-snapshots\scene-new\after\` | **NOT TAKEN** | wait for installer processes to exit and SCENE to be closed, then run with `-InstallerPath` |
+| 2027 after | `C:\Users\nitr0\install-snapshots\scene-new\after\` | started 2026-12-22T23:56:41Z | 46 files, 76.8 s; free C: 359,309,668,352 B; installer path/SHA-256/size recorded (ISO 13,727,154,176 B, `11EC503C…2354FFC2`) |
 
 Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadata.txt`,
 `evidence/raw/baseline-scene-new-before-vendor-paths.txt` (originals remain in
@@ -88,11 +116,11 @@ Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadat
 1. [x] 2019 installation analysed (snapshots, install diff, HASP DLL comparison,
    emulator analysis, `SCENE.exe` static profile + licensing chain).
 2. [x] Pre-2027 baseline snapshot `scene-new\before` taken.
-3. [ ] SCENE 2027.0.1.17980 installation finished (installer processes gone,
-   SCENE closed) — user reported done at 23:48 UTC; **restarting the PC**.
-4. [ ] `after` snapshot taken with `-InstallerPath` (post-reboot); installer hash/size recorded in `notes.md`.
-5. [ ] `tools/snapshot_diff.py` run → `evidence/raw/snapshot-diff-2027.json`;
-   `docs-rea/install-diff-2027.md` written; `install-report.md` updated.
+3. [x] SCENE 2027.0.1.17980 installation finished (installer processes gone,
+ SCENE closed) — user reported done at 23:48 UTC; host rebooted.
+4. [x] `after` snapshot taken with `-InstallerPath` (2026-12-22T23:56:41Z); installer hash/size recorded in `notes.md`.
+5. [~] `tools/snapshot_diff.py` run → `evidence/raw/snapshot-diff-2027.json`;
+ `docs-rea/install-diff-2027.md` being drafted (subagent); `install-report.md` updated.
 6. [ ] 2027 deep-dive workstreams (release exposure, hardening, `SCENE.exe`/`iQLib.dll`
    deep-dive with Zword, licensing chain, plugin/API, data formats, update
    channel, 2019-vs-2027 version diff).

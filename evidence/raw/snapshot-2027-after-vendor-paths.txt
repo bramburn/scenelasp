@@ -1,0 +1,23 @@
+ABSENT	C:\Windows\System32\drivers\aksdf.sys
+ABSENT	C:\Windows\System32\drivers\hardlock.sys
+ABSENT	C:\Windows\System32\drivers\haspflt.sys
+ABSENT	C:\Windows\System32\drivers\aksfridge.sys
+ABSENT	C:\Windows\System32\drivers\aksdfp.sys
+ABSENT	C:\Windows\System32\drivers\marshall.sys
+ABSENT	C:\Windows\System32\hasp_windows_x64_79264.dll
+ABSENT	C:\Windows\System32\hasp_windows_x64_79264.dll
+ABSENT	C:\Windows\SysWOW64\hasp_windows_x86_79264.dll
+ABSENT	C:\Windows\System32\hasplms.exe
+ABSENT	C:\Windows\System32\aksusb.dll
+ABSENT	C:\Program Files\Common Files\Aladdin Shared
+PRESENT	C:\Program Files (x86)\Common Files\Aladdin Shared	1	2026-12-22T22:16:15.3583174Z
+ABSENT	C:\Program Files\Common Files\SafeNet Sentinel
+PRESENT	C:\Program Files (x86)\Common Files\SafeNet Sentinel	1	2026-12-22T23:47:29.9425444Z
+ABSENT	C:\Program Files\Common Files\Thales
+ABSENT	C:\Program Files (x86)\Common Files\Thales
+PRESENT	C:\Program Files\FARO	1	2026-12-22T23:36:02.6390258Z
+ABSENT	C:\Program Files (x86)\FARO
+PRESENT	C:\ProgramData\FARO	1	2026-12-22T23:37:01.5600323Z
+ABSENT	C:\ProgramData\Aladdin
+PRESENT	C:\ProgramData\SafeNet Sentinel	1	2026-12-22T22:16:54.1372401Z
+ABSENT	C:\Windows\System32\drivers\aksclass.sys

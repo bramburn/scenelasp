@@ -52,6 +52,7 @@ sys/
 *.rzdb
 
 # --- Misc local artefacts ---
+.pi/
 node_modules/
 __pycache__/
 *.pyc
