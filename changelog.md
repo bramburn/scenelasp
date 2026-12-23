@@ -2,6 +2,20 @@
 
 All times UTC unless noted. Newest entries on top.
 
+## 2026-12-23 00:30 — Repo hygiene: audit clean, SCENE 2027 core analysis committed
+
+- `python tools/audit_docs.py`: 10 index rows / 10 docs, 0 unregistered docs,
+ 0 docs missing date/method/confidence/Unknowns, 0 missing evidence-map paths
+ (`evidence/audit-docs-consistency.json` refreshed). `verify_doc_hashes.py` run
+ for all six 2027 docs; remaining unresolved digests are external artefacts only
+ (installer ISO, uninstalled 2019 binaries, deleted emulator DLL, sweep id).
+- Added `C:/ProgramData/FARO Technologies` to the hash search roots in
+ `tools/audit_docs.py` and `tools/verify_doc_hashes.py` so InTouch Licensing
+ Service/Manager hashes resolve.
+- Committed the full SCENE 2027.0.1.17980 core analysis (install diff, `SCENE.exe`
+ profile/deep-dive, licensing chain, update channel/network strings, 2019→2027
+ version diff, `evidence/raw/*`, `evidence/rea-2027/*`) and pushed to `origin/main`.
+
 ## 2026-12-23 00:25 — SCENE.exe deep-dive, update channel, doc corrections
 
 - Added `docs-rea/scene-exe-deepdive-2027.md`: Zword decompilation of the
