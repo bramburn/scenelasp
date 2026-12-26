@@ -145,15 +145,31 @@ Restoring yields `cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c1729
 (verified in the copy round trip). The 2027.0.1.17980 tree and its backup
 `SCENE.exe.bak-20261223` were not touched.
 
-## 5. Unknowns / next probes
+## 5. Runtime observation (2026-12-26 18:57 UTC)
 
-- **Runtime behaviour of the patched 2027.0.2.18133 image is untested.** No
-  host launch has been performed on this build; the equivalent of the 2027.0.1
-  bounded launch (`evidence/runtime/license-patch-2027/`) is still to do —
-  check that the workspace opens with no licence dialog and no AVX2 popup.
+- **User report: SCENE 2027.0.2 loads without any issues** with both patches
+  applied (no licence dialog, no AVX2 popup observed by the user).
+- Corroborating artifact: the SCENE startup log
+  `SCENE_261226_185732_22032.log` (42 B, SHA-256
+  `b7156747b8fd9ed9cea029c47ca7bee6523355f3e360dca5b63dc78014208a31`), copied
+  with two earlier 2027.0.1 logs to `evidence/runtime/patch-2027-0-2-launch/`,
+  reads `iQscene Statistics` / `"iQLib" 15.0.2.18133` — the 2027.0.2.18133
+  build did start (the 18:56:51 and 18:57:10 logs name `15.0.1.17980`, i.e.
+  launches of the older tree in the same window). No `SCENE.exe` process was
+  running at 18:58 UTC (closed normally).
+- Limits: this is a user-reported startup check plus log evidence; no
+  screenshot/window dump was captured for 2027.0.2.18133, and no workspace,
+  licence-seat or feature exercise was performed. The screenshot-backed record
+  remains `evidence/runtime/license-patch-2027/` (2027.0.1).
+
+## 6. Unknowns / next probes
+
 - Whether `iQLib.dll` 2027.0.2.18133 changed `isAvx2Supported` in a way that
   matters on a non-AVX2 host (the SCENE.exe side call shape is unchanged); the
-  predicate was not re-decompiled for this build.
+  predicate was not re-decompiled for this build. The AVX2 patch is applied on
+  this host (KAPS_I7 has AVX2), so the gate path was not exercised negatively.
+- Workspace/project creation, licence-seat acquisition and plugin/feature
+  licensing under the patched 2027.0.2.18133 build were not tested.
 - Other 2027.0.1 analysis anchors (HTML overlay licence dialog, CEF flags,
   `-forceSceneSeatLicense`) were not re-derived for 2027.0.2.18133.
 - The `InTouch` service (`hasp_rt.exe`, `Faro.Licensing.InTouchClient.dll`)

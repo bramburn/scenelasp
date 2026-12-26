@@ -7,7 +7,7 @@ FARO SCENE static-analysis workspace. Three installs are covered (see
 |---|---|---|
 | `2019.0.0.1457` (app `7.3.0.1457`) | `C:\Program Files\FARO\SCENE\` (flat) | analysed 2026-12-22, then uninstalled |
 | `2027.0.1.17980` | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` | installed 2026-12-22 ~23:46 UTC; post-install snapshot 23:56:41 UTC; static analysis complete |
-| `2027.0.2.18133` | `C:\Program Files\FARO\SCENE\2027.0.2.18133\` (2027.0.1 tree kept) | installed 2026-12-26 ~17:53 UTC by the online installer; before/after snapshot 17:31:19Z / 17:54:14Z (`scene-2027.0.2.18133`); install diff done; patchers updated + copy-tested + applied 18:26 UTC (runtime launch untested) |
+| `2027.0.2.18133` | `C:\Program Files\FARO\SCENE\2027.0.2.18133\` (2027.0.1 tree kept) | installed 2026-12-26 ~17:53 UTC by the online installer; before/after snapshot 17:31:19Z / 17:54:14Z (`scene-2027.0.2.18133`); install diff done; patchers updated + copy-tested + applied 18:26 UTC; user confirmed SCENE 2027.0.2 loads without issues 18:57 UTC |
 
 Conventions for these docs are in [`../AGENTS.md`](../AGENTS.md).
 
@@ -47,6 +47,7 @@ in `../AGENTS.md`: release exposure, plugin/API inventory and data formats.
 | `../evidence/raw/patch-recheck-2027-0-2.json` | consolidated patcher re-check facts: gate addresses/offsets, IAT thunk decode, candidate in-memory hashes |
 | `../evidence/raw/license-patch-2027-0-2-*.json` | licence-gate patcher copy-test / round-trip / installed apply + verify reports for 2027.0.2.18133 (`test-copy`, `test-copy-verify`, `test-copy-restore`, `installed`, `installed-verify`) |
 | `../evidence/raw/avx2-patch-2027-0-2-*.json` | AVX2-gate patcher copy-test / round-trip / installed apply + verify reports for 2027.0.2.18133 (`test-copy`, `test-copy-verify`, `test-copy-restore`, `installed`, `installed-verify`) |
+| `../evidence/runtime/patch-2027-0-2-launch/` | 2027.0.2.18133 startup logs (`SCENE_261226_185732_22032.log` names `iQLib 15.0.2.18133`) + README recording the user-reported clean launch with both patches applied |
 | `../extracted/patch-2027-0-2-test/` | copy-test directory (restored to vendor baseline after the round trip) with its two backups |
 | `../extracted/web-installer-2027.0.2.18133/SCENE_Installer_Release.exe` | retained copy of the 2.2 MB web-installer stub (SHA-256 `D9732A18…C8B0768`) |
 | `../evidence/raw/network-strings-2027.json` | Static URL/host/network-string scan of the 2027 install tree (1,037 hits, 255 URLs, 157 hosts; no network access) |

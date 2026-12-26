@@ -158,14 +158,14 @@
    "sha256_citations": 3
   },
   "patch-apply-2027-0-2.md": {
-   "bytes": 8240,
+   "bytes": 9190,
    "title": "# Patch apply \u2014 FARO SCENE 2027.0.2.18133 (licence gate + AVX2 gate)",
    "registered_in_index": true,
    "has_date": true,
    "has_method": true,
    "has_confidence_legend": true,
    "has_unknowns_section": true,
-   "sha256_citations": 4
+   "sha256_citations": 5
   },
   "patch-recheck-2027-0-2.md": {
    "bytes": 7583,
@@ -242,7 +242,7 @@
   "b5465b128fcafabe66beb41d31cf0b1ea064c80104a3d1f06220392a939b51a4",
   "c0fed84cdff3621b36c0c69c5dcf07b1c0abd74c36d4720aaaff15349e92dc99"
  ],
- "sha256_citations_total": 49,
- "sha256_resolved_to_file": 38,
- "hashed_files": 16366
+ "sha256_citations_total": 50,
+ "sha256_resolved_to_file": 39,
+ "hashed_files": 16372
 }

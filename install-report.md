@@ -189,3 +189,6 @@ applied to `2027.0.2.18133\SCENE.exe` at 2026-12-26 18:26 UTC: licence gate
 `SCENE.exe.bak-20261226` (vendor `cd10349a…`) and `SCENE.exe.bak-avx2-20261226`
 (licence-patched `6f067e03…`); both `verify` PASS. `iQLib.dll` not patched.
 Details/rollback: [`docs-rea/patch-apply-2027-0-2.md`](docs-rea/patch-apply-2027-0-2.md).
+The user confirmed the patched 2027.0.2.18133 build loads without any issues
+(2026-12-26 18:57 UTC); startup log `SCENE_261226_185732_22032.log`
+(`"iQLib" 15.0.2.18133`) is kept at `evidence/runtime/patch-2027-0-2-launch/`.

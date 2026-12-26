@@ -2,6 +2,20 @@
 
 All times UTC unless noted. Newest entries on top.
 
+## 2026-12-26 19:00 — Patched SCENE 2027.0.2.18133 confirmed loading cleanly
+
+- User report: SCENE 2027.0.2 loads without any issues with both patches
+  applied (licence gate + AVX2 gate).
+- Evidence: startup log `SCENE_261226_185732_22032.log` (42 B, SHA-256
+  `b7156747…`) reads `iQscene Statistics` / `"iQLib" 15.0.2.18133`; copied with
+  the 18:56:51 / 18:57:10 `15.0.1.17980` logs to
+  `evidence/runtime/patch-2027-0-2-launch/` with a README. No `SCENE.exe`
+  running at 18:58 UTC.
+- Updated `docs-rea/patch-apply-2027-0-2.md` (new §5 runtime observation,
+  renumbered unknowns), `docs-rea/README.md` (status + evidence map),
+  `notes.md`, `install-report.md`. Limits: user-reported startup, no
+  screenshot; workspace/licence-seat/feature tests still untested.
+
 ## 2026-12-26 18:30 — Patchers updated for 2027.0.2.18133, copy-tested, applied to installed tree
 
 - `tools/patch_scene_2027_license.py`: `BUILDS` table for 2027.0.2.18133

@@ -163,8 +163,10 @@ Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadat
  `2027.0.2.18133\SCENE.exe` at 18:26 UTC with backups `SCENE.exe.bak-20261226`
  and `SCENE.exe.bak-avx2-20261226`. Final SHA-256
  `e5c62fc74f7332b15b624349593221630acadce33b5176d74dfd824350301d66` (licence
- `0xBE670` 6 bytes, AVX2 `0x19C3C` 1 byte). Runtime launch of this build still
- untested — see `docs-rea/patch-apply-2027-0-2.md`.
+ `0xBE670` 6 bytes, AVX2 `0x19C3C` 1 byte). User confirmed SCENE 2027.0.2
+ loads without any issues (18:57 UTC); startup log `iQLib 15.0.2.18133` copied
+ to `evidence/runtime/patch-2027-0-2-launch/` — see
+ `docs-rea/patch-apply-2027-0-2.md`.
 
 ## docs-rea workstream status (2026-12-22)
 
