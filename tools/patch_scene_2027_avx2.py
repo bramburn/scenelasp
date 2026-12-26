@@ -43,9 +43,14 @@ BUILD MATCHING
 --------------
 The site is located through the PE section table (never a blind offset) and
 confirmed by a 14-byte context signature, by decoding both rip-relative call
-targets to the expected iQLib IAT slots, and by the branch-target prologue.
-That makes the patcher work on both the vendor image and the licence-patched
-image without pinning a single hash. Before/after SHA-256 are always recorded.
+targets to the expected iQLib IAT slots, by resolving those slots to the
+import-by-name symbols (?startCollecting@HardwareCheck@iQ@@YAXXZ and
+?isAvx2Supported@HardwareCheck@iQ@@YA_NXZ), and by the branch-target prologue.
+Two build profiles are carried (2027.0.2.18133 and 2027.0.1.17980); they differ
+only in the two RIP-relative IAT displacements, the branch instruction and its
+target are identical. That makes the patcher work on the vendor image and the
+licence-patched image of either build without pinning a single hash.
+Before/after SHA-256 are always recorded.
 
 Commands:
     check   --file PATH [--report OUT]
@@ -53,7 +58,7 @@ Commands:
     verify  --file PATH [--report OUT]
     restore --file PATH [--backup PATH] [--report OUT]
 
-PATH defaults to the installed 2027 SCENE.exe; a positional path also works.
+PATH defaults to the installed 2027.0.2.18133 SCENE.exe; a positional path also works.
 Output is always JSON. Exit 0 = ok, 1 = verification/state failure,
 2 = refused (unknown build, running process, bad input).
 """
@@ -72,7 +77,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DEFAULT_TARGET = r"C:/Program Files/FARO/SCENE/2027.0.1.17980/SCENE.exe"
+DEFAULT_TARGET = r"C:/Program Files/FARO/SCENE/2027.0.2.18133/SCENE.exe"
 PROCESS_NAME = "SCENE.exe"
 
 IMAGE_BASE = 0x140000000
@@ -82,20 +87,48 @@ EXPECTED_SECTION = ".text"
 
 TARGET_RVA = 0x1A83C
 EXPECTED_OFFSET = 0x19C3C
-CONTEXT_BACK = 14                      # call1(6)+call2(6)+test al,al(2)
-CONTEXT_LEN = CONTEXT_BACK + 2         # 16 bytes including the 2 branch bytes
-CONTEXT_ORIGINAL = bytes.fromhex("ff15ec552500ff15ee55250084c07565")
-CONTEXT_PATCHED = bytes.fromhex("ff15ec552500ff15ee55250084c0eb65")
-OP_ORIGINAL = 0x75                     # jnz rel8
-OP_PATCHED = 0xEB                      # jmp rel8
+CONTEXT_BACK = 14  # call1(6)+call2(6)+test al,al(2)
+CONTEXT_LEN = CONTEXT_BACK + 2  # 16 bytes including the 2 branch bytes
+OP_ORIGINAL = 0x75  # jnz rel8
+OP_PATCHED = 0xEB  # jmp rel8
 BRANCH_DISP = 0x65
-BRANCH_TARGET_RVA = TARGET_RVA + 2 + BRANCH_DISP        # 0x1A8A3
-BRANCH_TARGET_PROLOGUE = bytes.fromhex("488b0d")        # mov rcx,[rip+...]
+BRANCH_TARGET_RVA = TARGET_RVA + 2 + BRANCH_DISP  # 0x1A8A3
+BRANCH_TARGET_PROLOGUE = bytes.fromhex("488b0d")  # mov rcx,[rip+...]
 
-IAT_START_COLLECTING = 0x26FE20
-IAT_IS_AVX2_SUPPORTED = 0x26FE28
+EXPECTED_SYMBOLS = {
+    "startCollecting": "?startCollecting@HardwareCheck@iQ@@YAXXZ",
+    "isAvx2Supported": "?isAvx2Supported@HardwareCheck@iQ@@YA_NXZ",
+}
+
+# Per-build gate context + IAT slot map. Both builds share the branch
+# instruction (75 65 at RVA 0x1A83C) and its target; only the two RIP-relative
+# IAT displacements moved between 2027.0.1.17980 and 2027.0.2.18133.
+PROFILES = [
+    {
+        "label": "2027.0.2.18133",
+        "context_original": bytes.fromhex("ff15f4552500ff15f655250084c07565"),
+        "context_patched": bytes.fromhex("ff15f4552500ff15f655250084c0eb65"),
+        "iat_start_collecting": 0x26FE28,
+        "iat_is_avx2_supported": 0x26FE30,
+    },
+    {
+        "label": "2027.0.1.17980",
+        "context_original": bytes.fromhex("ff15ec552500ff15ee55250084c07565"),
+        "context_patched": bytes.fromhex("ff15ec552500ff15ee55250084c0eb65"),
+        "iat_start_collecting": 0x26FE20,
+        "iat_is_avx2_supported": 0x26FE28,
+    },
+]
 
 KNOWN_SHA256 = {
+    "cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c172977":
+        "vendor original 2027.0.2.18133",
+    "6f067e03cd4f9b7c84b58ba6b0620f7bcdc146966b4ba3153d69d9a764e5ddcd":
+        "2027.0.2.18133 with the licence-gate patch applied",
+    "e5c62fc74f7332b15b624349593221630acadce33b5176d74dfd824350301d66":
+        "2027.0.2.18133 with licence-gate + AVX2 patches applied",
+    "683d4ca48e5924b8d19c48079706b2294206616597c478a53489bd521aa360b8":
+        "2027.0.2.18133 with the AVX2 patch only",
     "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf":
         "vendor original 2027.0.1.17980",
     "6e0764fe4903570cc1ef84b79c5bd5331c8b04f6c5da86a9bbe2660d3eab1ece":
@@ -194,6 +227,25 @@ def running_processes(name: str = PROCESS_NAME) -> list[dict]:
     return out
 
 
+def read_import_name(data: bytes, slot_rva: int):
+    """Resolve an unbound PE32+ IAT slot RVA to its import-by-name symbol."""
+    pe = parse_pe(data)
+    try:
+        off, _ = rva_to_offset(pe, slot_rva)
+    except ValueError:
+        return None
+    ptr = struct.unpack_from("<Q", data, off)[0]
+    if ptr == 0:
+        return None
+    try:
+        noff, _ = rva_to_offset(pe, ptr & 0x7FFFFFFF)
+    except ValueError:
+        return None
+    raw = data[noff + 2: noff + 2 + 200]
+    return raw.split(b"\0", 1)[0].decode("ascii", "replace")
+
+
+
 def inspect_image(data: bytes) -> dict:
     """Classify the image and the patch site. Raises on unknown builds."""
     info: dict = {"size": len(data), "sha256": sha256_bytes(data)}
@@ -220,33 +272,50 @@ def inspect_image(data: bytes) -> dict:
 
     ctx = data[off - CONTEXT_BACK: off + 2]
     info["context_hex"] = ctx.hex(" ")
-    if ctx == CONTEXT_ORIGINAL:
-        state = "original"
-    elif ctx == CONTEXT_PATCHED:
-        state = "patched"
-    else:
-        raise ValueError("AVX2 gate context does not match this build:\n"
-                         "  found    %s\n  expected %s (or ...eb65)"
-                         % (ctx.hex(" "), CONTEXT_ORIGINAL.hex(" ")))
+    profile = None
+    state = None
+    for cand in PROFILES:
+        if ctx == cand["context_original"]:
+            profile, state = cand, "original"
+            break
+        if ctx == cand["context_patched"]:
+            profile, state = cand, "patched"
+            break
+    if profile is None:
+        raise ValueError("AVX2 gate context does not match any known build:\n"
+                         "  found %s\n  expected one of %s"
+                         % (ctx.hex(" "),
+                            ", ".join(p["context_original"].hex(" ")
+                                      for p in PROFILES)))
+    info["profile"] = profile["label"]
     info["state"] = state
     info["site_bytes"] = data[off:off + 2].hex(" ")
 
-    # decode the two rip-relative indirect calls and confirm the IAT slots
+    # decode the two rip-relative indirect calls, confirm the IAT slots and
+    # resolve the import-by-name thunk to the expected iQLib symbol
     calls = []
-    for delta, expect, label in ((-14, IAT_START_COLLECTING, "startCollecting"),
-                                 (-8, IAT_IS_AVX2_SUPPORTED, "isAvx2Supported")):
+    for delta, expect, label in (
+            (-14, profile["iat_start_collecting"], "startCollecting"),
+            (-8, profile["iat_is_avx2_supported"], "isAvx2Supported")):
         p = off + delta
         if data[p:p + 2] != b"\xff\x15":
             raise ValueError("expected FF15 call at %#x" % p)
         disp = struct.unpack_from("<i", data, p + 2)[0]
         next_rva = TARGET_RVA + delta + 6
         slot = next_rva + disp
+        symbol_name = read_import_name(data, slot)
         calls.append(dict(site=hex(IMAGE_BASE + p), iat_slot=hex(slot),
                           expected=hex(expect), symbol=label,
-                          matches=slot == expect))
+                          import_name=symbol_name,
+                          matches=(slot == expect
+                                   and symbol_name == EXPECTED_SYMBOLS[label])))
         if slot != expect:
             raise ValueError("%s call resolves to IAT %#x, expected %#x"
                              % (label, slot, expect))
+        if symbol_name != EXPECTED_SYMBOLS[label]:
+            raise ValueError("%s IAT slot %#x names %r, expected %r"
+                             % (label, slot, symbol_name,
+                                EXPECTED_SYMBOLS[label]))
     info["calls"] = calls
 
     toff, _ = rva_to_offset(pe, BRANCH_TARGET_RVA)
@@ -402,7 +471,9 @@ def cmd_verify(args) -> int:
         "site_is_jmp": data[off] == OP_PATCHED,
         "displacement_unchanged": data[off + 1] == BRANCH_DISP,
         "context_matches_patched":
-            data[off - CONTEXT_BACK:off + 2] == CONTEXT_PATCHED,
+            data[off - CONTEXT_BACK:off + 2]
+            == next(p for p in PROFILES
+                    if p["label"] == info["profile"])["context_patched"],
         "state_patched": info["state"] == "patched",
     }
     try:

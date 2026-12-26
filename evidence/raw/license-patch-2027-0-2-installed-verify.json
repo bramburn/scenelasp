@@ -1,0 +1,135 @@
+{
+  "action": "verify",
+  "build": "2027.0.2.18133",
+  "file": "C:\\Program Files\\FARO\\SCENE\\2027.0.2.18133\\SCENE.exe",
+  "timestamp": "2026-12-26T18:26:49",
+  "state": "patched",
+  "sha256": "6f067e03cd4f9b7c84b58ba6b0620f7bcdc146966b4ba3153d69d9a764e5ddcd",
+  "size": 6115200,
+  "baseline_sha256": "cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c172977",
+  "baseline_size": 6115200,
+  "target_va": "0x1400bf270",
+  "target_rva": "0xbf270",
+  "section": ".text",
+  "file_offset": "0xbe670",
+  "file_offset_dec": 779888,
+  "site_bytes": "b801000000c3",
+  "original_bytes": "48895c240844",
+  "patched_bytes": "b801000000c3",
+  "reverted_sha256": "cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c172977",
+  "reverted_matches_baseline": true,
+  "current_matches_baseline": false,
+  "pe": {
+    "pe_offset": 296,
+    "machine": "0x8664",
+    "magic": "0x20b",
+    "image_base": "0x140000000",
+    "number_of_sections": 7,
+    "stored_checksum": "0x5e4790",
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": "0x1000",
+        "virtual_size": 2527115,
+        "raw_pointer": "0x400",
+        "raw_size": 2527232
+      },
+      {
+        "name": ".rdata",
+        "virtual_address": "0x26a000",
+        "virtual_size": 1165086,
+        "raw_pointer": "0x269400",
+        "raw_size": 1165312
+      },
+      {
+        "name": ".data",
+        "virtual_address": "0x387000",
+        "virtual_size": 243584,
+        "raw_pointer": "0x385c00",
+        "raw_size": 141312
+      },
+      {
+        "name": ".pdata",
+        "virtual_address": "0x3c3000",
+        "virtual_size": 96000,
+        "raw_pointer": "0x3a8400",
+        "raw_size": 96256
+      },
+      {
+        "name": "_RDATA",
+        "virtual_address": "0x3db000",
+        "virtual_size": 78352,
+        "raw_pointer": "0x3bfc00",
+        "raw_size": 78848
+      },
+      {
+        "name": ".rsrc",
+        "virtual_address": "0x3ef000",
+        "virtual_size": 2035632,
+        "raw_pointer": "0x3d3000",
+        "raw_size": 2035712
+      },
+      {
+        "name": ".reloc",
+        "virtual_address": "0x5e0000",
+        "virtual_size": 57320,
+        "raw_pointer": "0x5c4000",
+        "raw_size": 57344
+      }
+    ]
+  },
+  "reasons": [],
+  "process_running": false,
+  "running_processes": [],
+  "authenticode_signature_updated": false,
+  "pe_checksum_updated": false,
+  "notes": [
+    "Patch modifies only the first 6 bytes of sub_1400bf270 (startup licence gate) to 'mov eax,1; ret'.",
+    "Build profile: 2027.0.2.18133 (baseline SHA-256 cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c172977).",
+    "Authenticode signature and stored PE CheckSum are NOT updated; the patched image no longer matches the vendor signature.",
+    "Backup (.bak-YYYYMMDD) holds the exact original image; restore uses it."
+  ],
+  "diff": [
+    {
+      "file_offset": "0xbe670",
+      "file_offset_dec": 779888,
+      "original_byte": "48",
+      "patched_byte": "b8"
+    },
+    {
+      "file_offset": "0xbe671",
+      "file_offset_dec": 779889,
+      "original_byte": "89",
+      "patched_byte": "01"
+    },
+    {
+      "file_offset": "0xbe672",
+      "file_offset_dec": 779890,
+      "original_byte": "5c",
+      "patched_byte": "00"
+    },
+    {
+      "file_offset": "0xbe673",
+      "file_offset_dec": 779891,
+      "original_byte": "24",
+      "patched_byte": "00"
+    },
+    {
+      "file_offset": "0xbe674",
+      "file_offset_dec": 779892,
+      "original_byte": "08",
+      "patched_byte": "00"
+    },
+    {
+      "file_offset": "0xbe675",
+      "file_offset_dec": 779893,
+      "original_byte": "44",
+      "patched_byte": "c3"
+    }
+  ],
+  "verified_patched": true,
+  "result": "PASS",
+  "ok": true,
+  "unchanged_rest_matches_baseline": true,
+  "patched_sha256": "6f067e03cd4f9b7c84b58ba6b0620f7bcdc146966b4ba3153d69d9a764e5ddcd"
+}

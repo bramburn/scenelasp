@@ -69,6 +69,11 @@
    "doc": "patch-recheck-2027-0-2.md",
    "status": "checked",
    "exists": true
+  },
+  {
+   "doc": "patch-apply-2027-0-2.md",
+   "status": "applied",
+   "exists": true
   }
  ],
  "docs": {
@@ -152,8 +157,18 @@
    "has_unknowns_section": true,
    "sha256_citations": 3
   },
+  "patch-apply-2027-0-2.md": {
+   "bytes": 8240,
+   "title": "# Patch apply \u2014 FARO SCENE 2027.0.2.18133 (licence gate + AVX2 gate)",
+   "registered_in_index": true,
+   "has_date": true,
+   "has_method": true,
+   "has_confidence_legend": true,
+   "has_unknowns_section": true,
+   "sha256_citations": 4
+  },
   "patch-recheck-2027-0-2.md": {
-   "bytes": 7395,
+   "bytes": 7583,
    "title": "# Patcher re-check \u2014 FARO SCENE 2027.0.2.18133 (licence gate + AVX2 gate)",
    "registered_in_index": true,
    "has_date": true,
@@ -218,7 +233,6 @@
   "11ec503c26c0d834dfaf8c8f150bac3da0d16cd2b3467e984948106c2354ffc2",
   "55a11f8161bad49de4796e6b5099b61e2a98080acc609c98b0140e6b4189f927",
   "683d4ca48e5924b8d19c48079706b2294206616597c478a53489bd521aa360b8",
-  "6f067e03cd4f9b7c84b58ba6b0620f7bcdc146966b4ba3153d69d9a764e5ddcd",
   "7146102ba558d9cda9eacafa34b08ad8e8d3c2a52cf186fa50fa102362eadb10",
   "7ad84bf23a94ab37cfbc37819be53014ba642ef39d2c65fe15ccd67f75330081",
   "87d23c56fb1de828a8b0a3aa6657ae8e90f4b32c25c8b8ff1fa22170f2c3bd7d",
@@ -226,10 +240,9 @@
   "a08a51e475adeebebffb59d8ca30c4210ade035a29e3a7eee1650827b26ad849",
   "a75036020c25ef785643bed5e3ff840f38f2e00a4056129e3ebf00250763eb7c",
   "b5465b128fcafabe66beb41d31cf0b1ea064c80104a3d1f06220392a939b51a4",
-  "c0fed84cdff3621b36c0c69c5dcf07b1c0abd74c36d4720aaaff15349e92dc99",
-  "e5c62fc74f7332b15b624349593221630acadce33b5176d74dfd824350301d66"
+  "c0fed84cdff3621b36c0c69c5dcf07b1c0abd74c36d4720aaaff15349e92dc99"
  ],
  "sha256_citations_total": 49,
- "sha256_resolved_to_file": 36,
- "hashed_files": 16351
+ "sha256_resolved_to_file": 38,
+ "hashed_files": 16366
 }

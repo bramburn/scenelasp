@@ -157,6 +157,14 @@ Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadat
  `0x1A83C` (`75 65`) but IAT slots moved +8 to `0x26FE28`/`0x26FE30`.
  Nothing applied. **Next:** update both patchers' constants/new-baseline
  hashes, copy-test, then decide on apply.
+11. [x] Both patchers updated for 2027.0.2.18133 (`BUILDS` / `PROFILES` tables,
+ IAT import-name check, `find_backup` ignores `bak-avx2-*`), copy round trip
+ passed (`extracted/patch-2027-0-2-test/`), then applied to the installed
+ `2027.0.2.18133\SCENE.exe` at 18:26 UTC with backups `SCENE.exe.bak-20261226`
+ and `SCENE.exe.bak-avx2-20261226`. Final SHA-256
+ `e5c62fc74f7332b15b624349593221630acadce33b5176d74dfd824350301d66` (licence
+ `0xBE670` 6 bytes, AVX2 `0x19C3C` 1 byte). Runtime launch of this build still
+ untested — see `docs-rea/patch-apply-2027-0-2.md`.
 
 ## docs-rea workstream status (2026-12-22)
 
@@ -179,3 +187,4 @@ Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadat
 - [x] Workspace scaffold + `tools/{snapshot_diff,audit_docs,verify_doc_hashes}.py`
 - [x] `docs-rea/install-diff-2027-0-2.md` — 2027.0.2.18133 online-install before/after diff (2026-12-26)
 - [x] `docs-rea/patch-recheck-2027-0-2.md` — licence + AVX2 patcher `check` results on 2027.0.2.18133 (both refuse; rework pending)
+- [x] `docs-rea/patch-apply-2027-0-2.md` — patcher rework for both builds, copy round trip, installed apply + backups on 2027.0.2.18133

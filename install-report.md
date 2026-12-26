@@ -180,4 +180,12 @@ Patcher checks on this build: [`docs-rea/patch-recheck-2027-0-2.md`](docs-rea/pa
 `0x1400bf270` / file offset `0xBE670`, same 6-byte prologue) and
 `patch_scene_2027_avx2.py` returns `refused_unknown_build` (gate at RVA
 `0x1A83C` `75 65` unchanged, IAT slots moved +8 to `0x26FE28`/`0x26FE30`).
-Nothing was applied to the new tree.
+Nothing was applied to the new tree at that point; both patchers were then
+updated for this build, copy round-trip tested (apply → verify → restore) and
+applied to `2027.0.2.18133\SCENE.exe` at 2026-12-26 18:26 UTC: licence gate
+6 bytes at `0xBE670` (`48 89 5c 24 08 44` → `b8 01 00 00 00 c3`) and AVX2 gate
+1 byte at `0x19C3C` (`75` → `eb`), final SHA-256
+`e5c62fc74f7332b15b624349593221630acadce33b5176d74dfd824350301d66`, backups
+`SCENE.exe.bak-20261226` (vendor `cd10349a…`) and `SCENE.exe.bak-avx2-20261226`
+(licence-patched `6f067e03…`); both `verify` PASS. `iQLib.dll` not patched.
+Details/rollback: [`docs-rea/patch-apply-2027-0-2.md`](docs-rea/patch-apply-2027-0-2.md).

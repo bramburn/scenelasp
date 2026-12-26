@@ -29,7 +29,10 @@
 | `tools/patch_scene_2027_license.py` | `state = "unknown"` | **refuses**: pinned baseline SHA-256 `e8ce4543…` and the pinned 6-byte prologue at file offset `0xbe660` (`5000a302000f` found) do not match. The gate itself **still exists**, shifted +0x10. |
 | `tools/patch_scene_2027_avx2.py` | `result = "refused_unknown_build"` | **refuses**: 16-byte context differs only in the two RIP-relative IAT displacements (`ff15 f4 55 25 00` / `ff15 f6 55 25 00` instead of `ec 55` / `ee 55`). Gate, branch bytes `75 65`, and branch-target prologue `48 8b 0d` are **identical**. |
 
-Neither patch has been applied to the new build.
+Neither patch was applied at the time of this re-check. **Follow-up
+(2026-12-26 18:26 UTC):** both patchers were updated for the 2027.0.2.18133
+build, copy-tested and applied — see
+[`patch-apply-2027-0-2.md`](patch-apply-2027-0-2.md).
 
 ## 2. Licence gate (`iQ::startupLicenseGate`)
 

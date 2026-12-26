@@ -2,6 +2,34 @@
 
 All times UTC unless noted. Newest entries on top.
 
+## 2026-12-26 18:30 — Patchers updated for 2027.0.2.18133, copy-tested, applied to installed tree
+
+- `tools/patch_scene_2027_license.py`: `BUILDS` table for 2027.0.2.18133
+ (`sub_1400bf270`, offset `0xBE670`) and 2027.0.1.17980 (`sub_1400bf260`,
+ offset `0xBE660`), `select_build()` by SHA-256 / reverted-SHA-256,
+ `activate_build()`, reports carry `build`, and `find_backup()` now ignores
+ `SCENE.exe.bak-avx2-*` backups (bug surfaced in the round-trip test).
+- `tools/patch_scene_2027_avx2.py`: `PROFILES` table (2027.0.2.18133 context
+ `ff15f4552500ff15f655250084c07565`, IAT slots `0x26FE28`/`0x26FE30`;
+ 2027.0.1.17980 context `ff15ec55…`, slots `0x26FE20`/`0x26FE28`),
+ `read_import_name()` verifying `?startCollecting@HardwareCheck@iQ@@YAXXZ` /
+ `?isAvx2Supported@HardwareCheck@iQ@@YA_NXZ`, `KNOWN_SHA256` extended,
+ `DEFAULT_TARGET` → 2027.0.2.18133.
+- Copy round trip on `extracted/patch-2027-0-2-test/SCENE.exe`: licence apply
+ `cd10349a…` → `6f067e03…` (verify PASS) → AVX2 apply → `e5c62fc7…`
+ (verify PASS) → AVX2 restore → `6f067e03…` → licence restore → `cd10349a…`.
+- Installed apply 18:26 UTC to `2027.0.2.18133\SCENE.exe` (no SCENE process
+ running): licence 6 bytes at `0xBE670` (`48 89 5c 24 08 44` →
+ `b8 01 00 00 00 c3`), AVX2 1 byte at `0x19C3C` (`75` → `eb`); final SHA-256
+ `e5c62fc74f7332b15b624349593221630acadce33b5176d74dfd824350301d66`; backups
+ `SCENE.exe.bak-20261226` (`cd10349a…`) and `SCENE.exe.bak-avx2-20261226`
+ (`6f067e03…`); both `verify` PASS. `iQLib.dll` not patched; 2027.0.1 tree
+ untouched. Runtime launch of 2027.0.2.18133 not yet tested.
+- New doc `docs-rea/patch-apply-2027-0-2.md`; evidence
+ `evidence/raw/{license,avx2}-patch-2027-0-2-*.json`; updated
+ `docs-rea/patch-recheck-2027-0-2.md`, `docs-rea/README.md`, `notes.md`,
+ `install-report.md`.
+
 ## 2026-12-26 18:05 — SCENE 2027.0.2.18133 online install snapshotted; patchers re-checked (both refuse)
 
 - User ran `C:\Users\nitr0\Downloads\SCENE_Installer_Release.exe`

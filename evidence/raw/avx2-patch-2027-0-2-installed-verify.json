@@ -1,0 +1,60 @@
+{
+ "action": "verify",
+ "authenticode_signature_updated": false,
+ "backup": "C:\\Program Files\\FARO\\SCENE\\2027.0.2.18133\\SCENE.exe.bak-avx2-20261226",
+ "backup_sha256": "6f067e03cd4f9b7c84b58ba6b0620f7bcdc146966b4ba3153d69d9a764e5ddcd",
+ "branch_target_bytes": "48 8b 0d",
+ "branch_target_va": "0x14001a8a3",
+ "calls": [
+  {
+   "expected": "0x26fe28",
+   "iat_slot": "0x26fe28",
+   "import_name": "?startCollecting@HardwareCheck@iQ@@YAXXZ",
+   "matches": true,
+   "site": "0x140019c2e",
+   "symbol": "startCollecting"
+  },
+  {
+   "expected": "0x26fe30",
+   "iat_slot": "0x26fe30",
+   "import_name": "?isAvx2Supported@HardwareCheck@iQ@@YA_NXZ",
+   "matches": true,
+   "site": "0x140019c34",
+   "symbol": "isAvx2Supported"
+  }
+ ],
+ "changed_byte_offsets_vs_backup": [
+  "0x19c3c"
+ ],
+ "checks": {
+  "context_matches_patched": true,
+  "displacement_unchanged": true,
+  "exactly_one_byte_vs_backup": true,
+  "reverted_equals_backup": true,
+  "site_is_jmp": true,
+  "state_patched": true
+ },
+ "context_hex": "ff 15 f4 55 25 00 ff 15 f6 55 25 00 84 c0 eb 65",
+ "file_offset": "0x19c3c",
+ "file_offset_dec": 105532,
+ "image_base": "0x140000000",
+ "iqlib_patched": false,
+ "known_build": "2027.0.2.18133 with licence-gate + AVX2 patches applied",
+ "ok": true,
+ "patch": "AVX2 startup gate: jnz->jmp (1 byte)",
+ "pe_checksum_updated": false,
+ "profile": "2027.0.2.18133",
+ "result": "PASS",
+ "reverted_known_build": "2027.0.2.18133 with the licence-gate patch applied",
+ "reverted_sha256": "6f067e03cd4f9b7c84b58ba6b0620f7bcdc146966b4ba3153d69d9a764e5ddcd",
+ "rva": "0x1a83c",
+ "section": ".text",
+ "sections": 7,
+ "sha256": "e5c62fc74f7332b15b624349593221630acadce33b5176d74dfd824350301d66",
+ "site_bytes": "eb 65",
+ "size": 6115200,
+ "state": "patched",
+ "target": "C:\\Program Files\\FARO\\SCENE\\2027.0.2.18133\\SCENE.exe",
+ "utc": "2026-12-26T18:26:50Z",
+ "va": "0x14001a83c"
+}

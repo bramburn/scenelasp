@@ -7,7 +7,7 @@ FARO SCENE static-analysis workspace. Three installs are covered (see
 |---|---|---|
 | `2019.0.0.1457` (app `7.3.0.1457`) | `C:\Program Files\FARO\SCENE\` (flat) | analysed 2026-12-22, then uninstalled |
 | `2027.0.1.17980` | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` | installed 2026-12-22 ~23:46 UTC; post-install snapshot 23:56:41 UTC; static analysis complete |
-| `2027.0.2.18133` | `C:\Program Files\FARO\SCENE\2027.0.2.18133\` (2027.0.1 tree kept) | installed 2026-12-26 ~17:53 UTC by the online installer; before/after snapshot 17:31:19Z / 17:54:14Z (`scene-2027.0.2.18133`); install diff done, patchers checked (refuse), patch rework pending |
+| `2027.0.2.18133` | `C:\Program Files\FARO\SCENE\2027.0.2.18133\` (2027.0.1 tree kept) | installed 2026-12-26 ~17:53 UTC by the online installer; before/after snapshot 17:31:19Z / 17:54:14Z (`scene-2027.0.2.18133`); install diff done; patchers updated + copy-tested + applied 18:26 UTC (runtime launch untested) |
 
 Conventions for these docs are in [`../AGENTS.md`](../AGENTS.md).
 
@@ -29,6 +29,7 @@ Conventions for these docs are in [`../AGENTS.md`](../AGENTS.md).
 | [avx2-gate-bypass-2027.md](avx2-gate-bypass-2027.md) | AVX2 startup popup on Windows Server 2019: gate traced to `SCENE.exe` `0x14001A83C` (`jnz`) over `iQLib!isAvx2Supported` = `IsProcessorFeaturePresent(40)`; NEWSRV01 probe shows PF 17 True but the whole 36..42 block zero with no Hyper-V/VBS; read-only+isolated probe `tools/probe_avx2_windows.py` (positive and ud2 negative self-test) and 1-byte patcher `tools/patch_scene_2027_avx2.py` (copy-tested on vendor and licence-patched images); **not applied** — NEWSRV01 `--exec-test` passed (AVX2 executed, `XCR0=0xFF`, `hypervisor=False`), cleared for that host | cleared |
 | [install-diff-2027-0-2.md](install-diff-2027-0-2.md) | Before/after machine snapshot diff for the online install of SCENE 2027.0.2.18133: 2.2 MB web-installer stub identity, downloaded payload name, new `InTouch` service + 2.5.69 app set, SCENE Redistributable 2.1.9.18133, .NET 8.0.5, CUDA/TensorRT 7z payload, `EnableUpdateChecking` flip, registry/shortcut re-point to the new versioned dir | done |
 | [patch-recheck-2027-0-2.md](patch-recheck-2027-0-2.md) | `patch_scene_2027_license.py` and `patch_scene_2027_avx2.py` `check` runs against 2027.0.2.18133: both refuse (new baseline hash; licence gate moved `0x1400bf260`→`0x1400bf270` / offset `0xbe670` with same prologue; AVX2 gate unchanged at RVA `0x1A83C` but IAT slots shifted +8 to `0x26FE28`/`0x26FE30`), required constants and in-memory candidate hashes; nothing applied | checked |
+| [patch-apply-2027-0-2.md](patch-apply-2027-0-2.md) | Multi-build patcher rework (`BUILDS` / `PROFILES` + IAT import-name resolution), copy round trip, and installed apply on 2027.0.2.18133: licence gate `0xBE670` six bytes `48895c240844`→`b801000000c3`, AVX2 `0x19C3C` `75`→`EB`, hashes `cd10349a…`→`6f067e03…`→`e5c62fc7…`, backups `SCENE.exe.bak-20261226` / `SCENE.exe.bak-avx2-20261226`, rollback, runtime launch still unknown | applied |
 
 All planned SCENE 2027.0.1.17980 documents (install diff, `SCENE.exe` profile,
 deep-dive, licensing chain, update/network strings, 2019→2027 version diff,
@@ -44,6 +45,9 @@ in `../AGENTS.md`: release exposure, plugin/API inventory and data formats.
 | `../evidence/raw/snapshot-diff-2027-0-2.json`, `../evidence/raw/snapshot-diff-2027-0-2.txt` | `tools/snapshot_diff.py` output (JSON + text summary) for the 2027.0.2.18133 online-install `before`/`after` snapshots (`scene-2027.0.2.18133`) |
 | `../evidence/raw/license-check-2027-0-2.json`, `../evidence/raw/avx2-check-2027-0-2.json` | raw `check` reports of the licence-gate and AVX2-gate patchers against `2027.0.2.18133\SCENE.exe` (both refuse the build) |
 | `../evidence/raw/patch-recheck-2027-0-2.json` | consolidated patcher re-check facts: gate addresses/offsets, IAT thunk decode, candidate in-memory hashes |
+| `../evidence/raw/license-patch-2027-0-2-*.json` | licence-gate patcher copy-test / round-trip / installed apply + verify reports for 2027.0.2.18133 (`test-copy`, `test-copy-verify`, `test-copy-restore`, `installed`, `installed-verify`) |
+| `../evidence/raw/avx2-patch-2027-0-2-*.json` | AVX2-gate patcher copy-test / round-trip / installed apply + verify reports for 2027.0.2.18133 (`test-copy`, `test-copy-verify`, `test-copy-restore`, `installed`, `installed-verify`) |
+| `../extracted/patch-2027-0-2-test/` | copy-test directory (restored to vendor baseline after the round trip) with its two backups |
 | `../extracted/web-installer-2027.0.2.18133/SCENE_Installer_Release.exe` | retained copy of the 2.2 MB web-installer stub (SHA-256 `D9732A18…C8B0768`) |
 | `../evidence/raw/network-strings-2027.json` | Static URL/host/network-string scan of the 2027 install tree (1,037 hits, 255 URLs, 157 hosts; no network access) |
 | `../evidence/raw/zword-scene-2027-*.json`, `../evidence/raw/zword-scene-2027-decompile-*.txt` | Zword `inspect`, string hits, sweep and licence/update/CEF handler decompilation evidence for `SCENE.exe` |

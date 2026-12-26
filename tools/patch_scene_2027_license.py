@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
 """patch_scene_2027_license.py - reversible offline licence-gate patcher for
-FARO SCENE 2027.0.1.17980 SCENE.exe (startup licence gate sub_1400bf260).
+FARO SCENE 2027 SCENE.exe (startup licence gate; 2027.0.2.18133 + 2027.0.1.17980).
 
 Pure Python standard library. No third-party dependencies, no network access.
 
-Target (baseline build):
-  C:/Program Files/FARO/SCENE/2027.0.1.17980/SCENE.exe
-  size 6,115,200 B
-  SHA-256 e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf
-  PE32+ x64, image base 0x140000000, 7 sections, target in .text
+Supported builds (size 6,115,200 B each, PE32+ x64, image base 0x140000000,
+7 sections, target in .text, prologue 48 89 5c 24 08 44 at the gate):
 
-Patch site:
-  function sub_1400bf260 (iQ::startupLicenseGate)
-  VA 0x1400bf260, RVA 0xBF260, file offset 0x0BE660 (779872)
-  original first 6 bytes: 48 89 5c 24 08 44
-  patched  6 bytes:      B8 01 00 00 00 C3   (mov eax, 1 ; ret)
+ 2027.0.2.18133  SHA-256 cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c172977
+                 function sub_1400bf270 (iQ::startupLicenseGate)
+                 VA 0x1400bf270, RVA 0xBF270, file offset 0x0BE670 (779888)
+ 2027.0.1.17980  SHA-256 e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf
+                 function sub_1400bf260 (iQ::startupLicenseGate)
+                 VA 0x1400bf260, RVA 0xBF260, file offset 0x0BE660 (779872)
 
-The PE section table is parsed to resolve the RVA -> file offset; the .text
-section name, expected original prologue bytes and the known baseline SHA-256
-are verified before any write. Unknown builds are refused. Re-apply is
-idempotent: the patched site must be exactly the 6 patched bytes and reverting
-those 6 bytes must reproduce the exact baseline SHA-256.
+Patch bytes (both builds):
+ original first 6 bytes: 48 89 5c 24 08 44
+ patched 6 bytes: B8 01 00 00 00 C3 (mov eax, 1 ; ret)
+
+The build is identified from the whole-file SHA-256; the gate coordinates come
+from a per-build table (never a blind offset). The PE section table is parsed
+to resolve the RVA -> file offset; the .text section name, expected original
+prologue bytes and the build's known baseline SHA-256 are verified before any
+write. Unknown builds are refused. Re-apply is idempotent: the patched site
+must be exactly the 6 patched bytes and reverting those 6 bytes must reproduce
+the exact baseline SHA-256 of that build.
 
 The patch invalidates SCENE.exe's Authenticode signature and stored PE
 checksum; the patcher does not (and cannot) re-sign or update them. A dated
@@ -28,12 +32,13 @@ backup <file>.bak-<YYYYMMDD> is created with shutil.copy2 and verified by
 SHA-256 before the target is modified in place.
 
 Commands:
-  check   --file PATH [--json] [--report OUT]
-  apply   --file PATH [--json] [--report OUT] [--suffix bak-YYYYMMDD]
-  verify  --file PATH [--json] [--report OUT]
-  restore --file PATH [--backup PATH] [--json] [--report OUT]
+ check --file PATH [--json] [--report OUT]
+ apply --file PATH [--json] [--report OUT] [--suffix bak-YYYYMMDD]
+ verify --file PATH [--json] [--report OUT]
+ restore --file PATH [--backup PATH] [--json] [--report OUT]
 
-PATH defaults to the installed SCENE.exe. A positional path is also accepted.
+PATH defaults to the installed 2027.0.2.18133 SCENE.exe. A positional path is
+also accepted.
 """
 
 from __future__ import annotations
@@ -50,29 +55,90 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASELINE_SHA256 = "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf"
+BUILDS = [
+    {
+        "label": "2027.0.2.18133",
+        "baseline_sha256":
+            "cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c172977",
+        "target_va": 0x1400BF270,
+        "expected_file_offset": 0xBE670,
+        "function": "sub_1400bf270",
+         "default_file": r"C:\Program Files\FARO\SCENE\2027.0.2.18133\SCENE.exe",
+    },
+    {
+        "label": "2027.0.1.17980",
+        "baseline_sha256":
+            "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+        "target_va": 0x1400BF260,
+        "expected_file_offset": 0xBE660,
+        "function": "sub_1400bf260",
+         "default_file": r"C:\Program Files\FARO\SCENE\2027.0.1.17980\SCENE.exe",
+    },
+]
+DEFAULT_BUILD = BUILDS[0]
+
 BASELINE_SIZE = 6_115_200
 IMAGE_BASE = 0x140000000
 EXPECTED_SECTIONS = 7
 EXPECTED_SECTION_NAME = ".text"
 
-TARGET_VA = 0x1400BF260
-TARGET_RVA = TARGET_VA - IMAGE_BASE  # 0xBF260
-EXPECTED_FILE_OFFSET = 0xBE660  # derived; checked against PE walk
-
 ORIGINAL_BYTES = bytes.fromhex("48895c240844")
 PATCHED_BYTES = bytes.fromhex("b801000000c3")
 
-DEFAULT_FILE = Path(r"C:\Program Files\FARO\SCENE\2027.0.1.17980\SCENE.exe")
 PROCESS_NAME = "SCENE.exe"
 
-NOTES = [
-    "Patch modifies only the first 6 bytes of sub_1400bf260 "
-    "(startup licence gate) to 'mov eax,1; ret'.",
-    "Authenticode signature and stored PE CheckSum are NOT updated; the "
-    "patched image no longer matches the vendor signature.",
-    "Backup (.bak-YYYYMMDD) holds the exact original image; restore uses it.",
-]
+# Filled by activate_build(); module globals keep the report helpers and
+# inspect_image() build-agnostic.
+ACTIVE_BUILD = DEFAULT_BUILD
+BASELINE_SHA256 = DEFAULT_BUILD["baseline_sha256"]
+TARGET_VA = DEFAULT_BUILD["target_va"]
+TARGET_RVA = TARGET_VA - IMAGE_BASE
+EXPECTED_FILE_OFFSET = DEFAULT_BUILD["expected_file_offset"]
+DEFAULT_FILE = Path(DEFAULT_BUILD["default_file"])
+NOTES = []
+
+
+def activate_build(build: dict) -> None:
+    """Select the build profile the module constants describe."""
+    global ACTIVE_BUILD, BASELINE_SHA256, TARGET_VA, TARGET_RVA
+    global EXPECTED_FILE_OFFSET, DEFAULT_FILE, NOTES
+    ACTIVE_BUILD = build
+    BASELINE_SHA256 = build["baseline_sha256"]
+    TARGET_VA = build["target_va"]
+    TARGET_RVA = TARGET_VA - IMAGE_BASE
+    EXPECTED_FILE_OFFSET = build["expected_file_offset"]
+    DEFAULT_FILE = Path(build["default_file"])
+    NOTES = [
+        "Patch modifies only the first 6 bytes of %s "
+        "(startup licence gate) to 'mov eax,1; ret'." % build["function"],
+        "Build profile: %s (baseline SHA-256 %s)."
+        % (build["label"], build["baseline_sha256"]),
+        "Authenticode signature and stored PE CheckSum are NOT updated; the "
+        "patched image no longer matches the vendor signature.",
+        "Backup (.bak-YYYYMMDD) holds the exact original image; restore uses it.",
+    ]
+
+
+def select_build(data: bytes) -> dict:
+    """Return the build profile matching this image (original or patched).
+
+    Falls back to DEFAULT_BUILD when nothing matches so the caller can still
+    emit a diagnostic report; the resulting state is then 'unknown'."""
+    sha = sha256_bytes(data)
+    for b in BUILDS:
+        if sha == b["baseline_sha256"]:
+            return b
+    for b in BUILDS:
+        off = b["expected_file_offset"]
+        if data[off:off + len(PATCHED_BYTES)] == PATCHED_BYTES:
+            reverted = bytearray(data)
+            reverted[off:off + len(ORIGINAL_BYTES)] = ORIGINAL_BYTES
+            if sha256_bytes(bytes(reverted)) == b["baseline_sha256"]:
+                return b
+    return DEFAULT_BUILD
+
+
+activate_build(DEFAULT_BUILD)
 
 
 # --------------------------------------------------------------------------- helpers
@@ -350,6 +416,7 @@ def base_report(action: str, path: Path, info: dict) -> dict:
     procs = running_processes()
     return {
         "action": action,
+        "build": ACTIVE_BUILD["label"],
         "file": str(path),
         "timestamp": _dt.datetime.now().isoformat(timespec="seconds"),
         "state": info["state"],
@@ -404,6 +471,7 @@ def cmd_check(args) -> int:
         rep = {"action": "check", "file": str(path), "error": "file not found"}
         return emit(rep, args, 2)
     data = read_file(path)
+    activate_build(select_build(data))
     info = inspect_image(data)
     rep = base_report("check", path, info)
     rep["result"] = info["state"]
@@ -417,6 +485,7 @@ def cmd_apply(args) -> int:
         rep = {"action": "apply", "file": str(path), "error": "file not found"}
         return emit(rep, args, 2)
     data = read_file(path)
+    activate_build(select_build(data))
     info = inspect_image(data)
     rep = base_report("apply", path, info)
     rep["before_sha256"] = info["sha256"]
@@ -525,6 +594,7 @@ def cmd_verify(args) -> int:
         rep = {"action": "verify", "file": str(path), "error": "file not found"}
         return emit(rep, args, 2)
     data = read_file(path)
+    activate_build(select_build(data))
     info = inspect_image(data)
     rep = base_report("verify", path, info)
     rep["diff"] = make_diff(EXPECTED_FILE_OFFSET)
@@ -548,8 +618,11 @@ def find_backup(path: Path, raw_backup: str | None) -> Path:
         if not b.is_file():
             raise FileNotFoundError(f"backup not found: {b}")
         return b
+    # only this patcher's dated backups: ignore the AVX2 patcher's
+    # "<name>.bak-avx2-YYYYMMDD" backups, which hold a different image
     candidates = sorted(
-        path.parent.glob(path.name + ".bak-*"),
+        (p for p in path.parent.glob(path.name + ".bak-*")
+         if not p.name.startswith(path.name + ".bak-avx2-")),
         key=lambda p: p.stat().st_mtime,
         reverse=True,
     )
@@ -572,8 +645,9 @@ def cmd_restore(args) -> int:
         return emit(rep, args, 2)
 
     bdata = read_file(backup)
-    binfo = inspect_image(bdata)
     cur_data = read_file(path)
+    activate_build(select_build(cur_data))
+    binfo = inspect_image(bdata)
     cinfo = inspect_image(cur_data)
     rep = base_report("restore", path, cinfo)
     rep["backup"] = str(backup)
@@ -637,8 +711,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="patch_scene_2027_license.py",
         description=(
-            "Reversible offline licence-gate patcher for FARO SCENE 2027.0.1.17980 "
-            "SCENE.exe (sub_1400bf260 -> mov eax,1; ret). Output is JSON."
+            "Reversible offline licence-gate patcher for FARO SCENE 2027 "
+            "SCENE.exe (2027.0.2.18133 sub_1400bf270 / 2027.0.1.17980 "
+            "sub_1400bf260 -> mov eax,1; ret). Output is JSON."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
