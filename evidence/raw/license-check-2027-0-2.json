@@ -1,0 +1,93 @@
+{
+  "action": "check",
+  "file": "C:\\Program Files\\FARO\\SCENE\\2027.0.2.18133\\SCENE.exe",
+  "timestamp": "2026-12-26T17:57:30",
+  "state": "unknown",
+  "sha256": "cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c172977",
+  "size": 6115200,
+  "baseline_sha256": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+  "baseline_size": 6115200,
+  "target_va": "0x1400bf260",
+  "target_rva": "0xbf260",
+  "section": ".text",
+  "file_offset": "0xbe660",
+  "file_offset_dec": 779872,
+  "site_bytes": "5000a302000f",
+  "original_bytes": "48895c240844",
+  "patched_bytes": "b801000000c3",
+  "reverted_sha256": null,
+  "reverted_matches_baseline": null,
+  "current_matches_baseline": false,
+  "pe": {
+    "pe_offset": 296,
+    "machine": "0x8664",
+    "magic": "0x20b",
+    "image_base": "0x140000000",
+    "number_of_sections": 7,
+    "stored_checksum": "0x5e4790",
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": "0x1000",
+        "virtual_size": 2527115,
+        "raw_pointer": "0x400",
+        "raw_size": 2527232
+      },
+      {
+        "name": ".rdata",
+        "virtual_address": "0x26a000",
+        "virtual_size": 1165086,
+        "raw_pointer": "0x269400",
+        "raw_size": 1165312
+      },
+      {
+        "name": ".data",
+        "virtual_address": "0x387000",
+        "virtual_size": 243584,
+        "raw_pointer": "0x385c00",
+        "raw_size": 141312
+      },
+      {
+        "name": ".pdata",
+        "virtual_address": "0x3c3000",
+        "virtual_size": 96000,
+        "raw_pointer": "0x3a8400",
+        "raw_size": 96256
+      },
+      {
+        "name": "_RDATA",
+        "virtual_address": "0x3db000",
+        "virtual_size": 78352,
+        "raw_pointer": "0x3bfc00",
+        "raw_size": 78848
+      },
+      {
+        "name": ".rsrc",
+        "virtual_address": "0x3ef000",
+        "virtual_size": 2035632,
+        "raw_pointer": "0x3d3000",
+        "raw_size": 2035712
+      },
+      {
+        "name": ".reloc",
+        "virtual_address": "0x5e0000",
+        "virtual_size": 57320,
+        "raw_pointer": "0x5c4000",
+        "raw_size": 57344
+      }
+    ]
+  },
+  "reasons": [
+    "site bytes 5000a302000f match neither original 48895c240844 nor patched b801000000c3"
+  ],
+  "process_running": false,
+  "running_processes": [],
+  "authenticode_signature_updated": false,
+  "pe_checksum_updated": false,
+  "notes": [
+    "Patch modifies only the first 6 bytes of sub_1400bf260 (startup licence gate) to 'mov eax,1; ret'.",
+    "Authenticode signature and stored PE CheckSum are NOT updated; the patched image no longer matches the vendor signature.",
+    "Backup (.bak-YYYYMMDD) holds the exact original image; restore uses it."
+  ],
+  "result": "unknown"
+}

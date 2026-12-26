@@ -1,6 +1,6 @@
 # scenelasp — environment & status notes
 
-Created: 2026-12-22. Last updated: 2026-12-23 08:55 UTC.
+Created: 2026-12-22. Last updated: 2026-12-26 18:05 UTC.
 
 ## Host / toolchain
 
@@ -20,7 +20,8 @@ Created: 2026-12-22. Last updated: 2026-12-23 08:55 UTC.
 | Version | Installer | SHA-256 / size | Installed at |
 |---|---|---|---|
 | 2019.0.0.1457 | `C:\Users\nitr0\Downloads\HASP AND SCENE 2019.0.0.1457_kaps\E1846_SCENE_2019.0.0.1457_wManual_x64_Setup.exe` | `7AD84BF23A94AB37CFBC37819BE53014BA642EF39D2C65FE15CCD67F75330081` / 1,426,622,072 B | `C:\Program Files\FARO\SCENE\` (flat; uninstalled 2026-12-22) |
-| 2027.0.1.17980 | `C:\Users\nitr0\Downloads\SCENE_2027.0.1.17980-Offline_Installer.iso` | `11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2` / 13,727,154,176 B | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (versioned subfolder; installed 2026-12-22 ~23:46 UTC; post-install snapshot 23:56 UTC) |
+| 2027.0.1.17980 | `C:\Users\nitr0\Downloads\SCENE_2027.0.1.17980-Offline_Installer.iso` | `11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2` / 13,727,154,176 B | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (versioned subfolder; installed 2026-12-22 ~23:46 UTC; post-install snapshot 23:56 UTC; kept after the 2027.0.2 upgrade, licence patch still applied) |
+| 2027.0.2.18133 | `C:\Users\nitr0\Downloads\SCENE_Installer_Release.exe` (online stub, 2,200,160 B, Inno 7.0.0.3; copy in `extracted/web-installer-2027.0.2.18133/`) | `D9732A189C90489164EF071807D115D01EC4AD2B7B924FE607839C462C8B0768` / 2,200,160 B (payload `SCENE_2027.0.2.18133_Setup_Online.tmp`, Inno 7.1.0, deleted by the installer) | `C:\Program Files\FARO\SCENE\2027.0.2.18133\` (7,872 files, 11,895,490,935 B; installed 2026-12-26 ~17:53 UTC; snapshot root `scene-2027.0.2.18133`) |
 
 Downloaded 2019 HASP emulator (`hasp_windows_x64_79264.dll`, 2,435,584 B, SHA-256
 `C0FED84CDFF3621B36C0C69C5DCF07B1C0ABD74C36D4720AAAFFF15349E92DC99`): present in
@@ -133,6 +134,29 @@ Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadat
  `evidence/runtime/license-patch-2027/launch-report.json`. Earlier runs 1–5
  were harness-debugging attempts (screenshots/logs retained). Deeper
  project/feature checks and a VM-isolated run remain open.
+8. [ ] AVX2 startup popup on Windows Server 2019 (`NEWSRV01`): gate located
+ (`SCENE.exe` RVA `0x1A83C`, `jnz` over
+ `iQLib!isAvx2Supported` = `IsProcessorFeaturePresent(40)`), probe and 1-byte
+ patcher built and copy-tested
+ (`docs-rea/avx2-gate-bypass-2027.md`). NEWSRV01 shows PF_XSAVE(17)=True but
+ the whole 36..42 block zero, with no Hyper-V role and no VBS/HVCI — leading
+ hypothesis is an OS-build limitation of 17763, not a machine fault.
+ NEWSRV01 `--exec-test` **passed** (real AVX2 instruction executed,
+ `XCR0=0xFF`, `hypervisor=False`), which rules out hypervisor filtering and
+ clears the patch for that host. **Still not applied anywhere**; next step is
+ `check`/`apply`/`verify` on NEWSRV01's own installed `SCENE.exe`.
+9. [x] SCENE **2027.0.2.18133** online install snapshotted
+ 2026-12-26 (`scene-2027.0.2.18133/{before,after}`), diff written
+ `docs-rea/install-diff-2027-0-2.md` (web-installer stub identity, new
+ `InTouch` service + 2.5.69 apps, SCENE Redistributable 2.1.9.18133,
+ .NET 8.0.5, CUDA/TensorRT 7z payload, `EnableUpdateChecking` → true).
+10. [x] Patcher checks against 2027.0.2.18133
+ (`docs-rea/patch-recheck-2027-0-2.md`): both refuse. Licence gate moved
+ `0x1400bf260` → `0x1400bf270` (file offset `0xbe670`, same 6-byte
+ prologue, single caller `0x140017cd0`); AVX2 gate unchanged at RVA
+ `0x1A83C` (`75 65`) but IAT slots moved +8 to `0x26FE28`/`0x26FE30`.
+ Nothing applied. **Next:** update both patchers' constants/new-baseline
+ hashes, copy-test, then decide on apply.
 
 ## docs-rea workstream status (2026-12-22)
 
@@ -151,4 +175,7 @@ Baseline copies tracked in repo: `evidence/raw/baseline-scene-new-before-metadat
 - [x] `docs-rea/update-channel.md` — update/telemetry/crash endpoints, licensing cloud URLs, Loggly, WebShare/Sphere (static only)
 - [x] `docs-rea/version-diff-2019-2027.md` — 2019→2027 footprint/import/export/licensing diff; `zword diff` documented as blocked (2019 binaries uninstalled)
 - [x] `docs-rea/license-bypass-patch-2027.md` — reversible startup-gate patch (`sub_1400bf260` → `mov eax,1; ret`), patcher `tools/patch_scene_2027_license.py`, copy test, installed apply + backup, static verification, bounded host launch report (`launch-report.json`), learnings, unknowns, rollback
+- [x] `docs-rea/avx2-gate-bypass-2027.md` — AVX2 gate analysis (Server 2019), `tools/probe_avx2_windows.py` + `tools/patch_scene_2027_avx2.py`, copy tests, NEWSRV01 `--exec-test` passed; **patch cleared but not applied**
 - [x] Workspace scaffold + `tools/{snapshot_diff,audit_docs,verify_doc_hashes}.py`
+- [x] `docs-rea/install-diff-2027-0-2.md` — 2027.0.2.18133 online-install before/after diff (2026-12-26)
+- [x] `docs-rea/patch-recheck-2027-0-2.md` — licence + AVX2 patcher `check` results on 2027.0.2.18133 (both refuse; rework pending)

@@ -7,7 +7,8 @@ checklist: [`notes.md`](notes.md). Deep-dives: [`docs-rea/`](docs-rea/README.md)
 | Version | Installer | Install location | Status |
 |---|---|---|---|
 | `2019.0.0.1457` (app `7.3.0.1457`) | `E1846_SCENE_2019.0.0.1457_wManual_x64_Setup.exe` — 1,426,622,072 B, SHA-256 `7AD84BF23A94AB37CFBC37819BE53014BA642EF39D2C65FE15CCD67F75330081` | `C:\Program Files\FARO\SCENE\` (flat) | analysed 2026-12-22; uninstalled 2026-12-22 |
-| `2027.0.1.17980` | `SCENE_2027.0.1.17980-Offline_Installer.iso` — 13,727,154,176 B, SHA-256 `11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2` | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (versioned subfolder) | installed 2026-12-22 ~23:46 UTC; post-install snapshot 2026-12-22T23:56:41Z; static analysis complete |
+| `2027.0.1.17980` | `SCENE_2027.0.1.17980-Offline_Installer.iso` — 13,727,154,176 B, SHA-256 `11EC503C26C0D834DFAF8C8F150BAC3DA0D16CD2B3467E984948106C2354FFC2` | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` (versioned subfolder) | installed 2026-12-22 ~23:46 UTC; post-install snapshot 2026-12-22T23:56:41Z; static analysis complete; tree kept after the 2027.0.2 upgrade |
+| `2027.0.2.18133` | `SCENE_Installer_Release.exe` (online stub, Inno 7.0.0.3) — 2,200,160 B, SHA-256 `D9732A189C90489164EF071807D115D01EC4AD2B7B924FE607839C462C8B0768`; payload `SCENE_2027.0.2.18133_Setup_Online.tmp` (Inno 7.1.0) downloaded and deleted by the stub | `C:\Program Files\FARO\SCENE\2027.0.2.18133\` (versioned subfolder) | installed 2026-12-26 ~17:53 UTC; before/after snapshot 17:31:19Z / 17:54:14Z (`scene-2027.0.2.18133`); install diff done; patchers checked (both refuse — rework pending) |
 
 ---
 
@@ -153,3 +154,30 @@ Licence patch (2026-12-23): the 2027 startup licence gate in `SCENE.exe` was pat
 
 Remaining optional workstreams in [`AGENTS.md`](AGENTS.md): release exposure,
 plugin/API inventory, data formats.
+
+## 2027.0.2.18133 — online upgrade (2026-12-26)
+
+The next SCENE release was installed by the user with the online stub
+`C:\Users\nitr0\Downloads\SCENE_Installer_Release.exe` (2,200,160 B, SHA-256
+`D9732A189C90489164EF071807D115D01EC4AD2B7B924FE607839C462C8B0768`, Inno Setup
+7.0.0.3, VersionInfo `2027.0.2.18133`). The stub downloaded
+`SCENE_2027.0.2.18133_Setup_Online.tmp` (Inno 7.1.0, deleted after install) and
+installed into `C:\Program Files\FARO\SCENE\2027.0.2.18133\` (7,872 files,
+11,895,490,935 B); the 2027.0.1 tree is kept. New: `InTouch` service (automatic,
+LocalSystem, running) + InTouch 2.5.69 app set, SCENE Redistributable Package
+2.1.9.18133 MSI, .NET 8.0.5 desktop runtime, `Cuda_12_8.7z` (910,893,944 B) and
+`TensorRT_10_16_1.7z` (1,186,324,235 B) under
+`C:\Program Files\Common Files\FARO\SCENE\AI\ai-v1\dlls\`, and
+`HKLM\SOFTWARE\FARO\MachineWideSettings\EnableUpdateChecking` `false` → `true`.
+`SCENE.exe` 6,115,200 B SHA-256
+`cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c172977`;
+`iQLib.dll` 27,056,000 B SHA-256
+`addfd06d548002f6222c448473067fd8bf32ef77add6dd22beafd7199201e115`.
+
+Details: [`docs-rea/install-diff-2027-0-2.md`](docs-rea/install-diff-2027-0-2.md).
+Patcher checks on this build: [`docs-rea/patch-recheck-2027-0-2.md`](docs-rea/patch-recheck-2027-0-2.md)
+— `patch_scene_2027_license.py` returns `state=unknown` (gate at
+`0x1400bf270` / file offset `0xBE670`, same 6-byte prologue) and
+`patch_scene_2027_avx2.py` returns `refused_unknown_build` (gate at RVA
+`0x1A83C` `75 65` unchanged, IAT slots moved +8 to `0x26FE28`/`0x26FE30`).
+Nothing was applied to the new tree.

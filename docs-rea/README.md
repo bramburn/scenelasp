@@ -1,12 +1,13 @@
 # docs-rea — REA / Zword findings index
 
-FARO SCENE static-analysis workspace. Two installs are covered (see
+FARO SCENE static-analysis workspace. Three installs are covered (see
 [`../install-report.md`](../install-report.md)):
 
 | Version | Installed layout | Status |
 |---|---|---|
 | `2019.0.0.1457` (app `7.3.0.1457`) | `C:\Program Files\FARO\SCENE\` (flat) | analysed 2026-12-22, then uninstalled |
 | `2027.0.1.17980` | `C:\Program Files\FARO\SCENE\2027.0.1.17980\` | installed 2026-12-22 ~23:46 UTC; post-install snapshot 23:56:41 UTC; static analysis complete |
+| `2027.0.2.18133` | `C:\Program Files\FARO\SCENE\2027.0.2.18133\` (2027.0.1 tree kept) | installed 2026-12-26 ~17:53 UTC by the online installer; before/after snapshot 17:31:19Z / 17:54:14Z (`scene-2027.0.2.18133`); install diff done, patchers checked (refuse), patch rework pending |
 
 Conventions for these docs are in [`../AGENTS.md`](../AGENTS.md).
 
@@ -25,6 +26,9 @@ Conventions for these docs are in [`../AGENTS.md`](../AGENTS.md).
 | [update-channel.md](update-channel.md) | 2027 update/telemetry/network strings and config endpoints: `newVersions.json`, `sendUsageData.json`, crash/Sentry, Loggly, licensing cloud URLs, WebShare/Sphere assets; static only | done |
 | [version-diff-2019-2027.md](version-diff-2019-2027.md) | 2019 → 2027 version diff: filesystem footprint (common/added/removed/size-changed), removed/added modules, import/export changes for `SCENE.exe`/`iQLib.dll`, licensing/runtime deltas, and `zword diff` limitation/unknowns | done |
 | [license-bypass-patch-2027.md](license-bypass-patch-2027.md) | Reversible startup licence-gate patch for `SCENE.exe` 2027 (`sub_1400bf260` → `mov eax,1; ret`), pure-stdlib patcher (`tools/patch_scene_2027_license.py`), copy test, installed apply with dated backup, static verification, bounded host launch report (main workspace open, telemetry prompt, no visible licence dialog), learnings/unknowns/rollback; deeper project/feature checks and VM-isolated run remain Unknown | applied |
+| [avx2-gate-bypass-2027.md](avx2-gate-bypass-2027.md) | AVX2 startup popup on Windows Server 2019: gate traced to `SCENE.exe` `0x14001A83C` (`jnz`) over `iQLib!isAvx2Supported` = `IsProcessorFeaturePresent(40)`; NEWSRV01 probe shows PF 17 True but the whole 36..42 block zero with no Hyper-V/VBS; read-only+isolated probe `tools/probe_avx2_windows.py` (positive and ud2 negative self-test) and 1-byte patcher `tools/patch_scene_2027_avx2.py` (copy-tested on vendor and licence-patched images); **not applied** — NEWSRV01 `--exec-test` passed (AVX2 executed, `XCR0=0xFF`, `hypervisor=False`), cleared for that host | cleared |
+| [install-diff-2027-0-2.md](install-diff-2027-0-2.md) | Before/after machine snapshot diff for the online install of SCENE 2027.0.2.18133: 2.2 MB web-installer stub identity, downloaded payload name, new `InTouch` service + 2.5.69 app set, SCENE Redistributable 2.1.9.18133, .NET 8.0.5, CUDA/TensorRT 7z payload, `EnableUpdateChecking` flip, registry/shortcut re-point to the new versioned dir | done |
+| [patch-recheck-2027-0-2.md](patch-recheck-2027-0-2.md) | `patch_scene_2027_license.py` and `patch_scene_2027_avx2.py` `check` runs against 2027.0.2.18133: both refuse (new baseline hash; licence gate moved `0x1400bf260`→`0x1400bf270` / offset `0xbe670` with same prologue; AVX2 gate unchanged at RVA `0x1A83C` but IAT slots shifted +8 to `0x26FE28`/`0x26FE30`), required constants and in-memory candidate hashes; nothing applied | checked |
 
 All planned SCENE 2027.0.1.17980 documents (install diff, `SCENE.exe` profile,
 deep-dive, licensing chain, update/network strings, 2019→2027 version diff,
@@ -37,6 +41,10 @@ in `../AGENTS.md`: release exposure, plugin/API inventory and data formats.
 |---|---|
 | `../evidence/raw/snapshot-diff-2019.json` | `tools/snapshot_diff.py` output for the 2019 `before`/`after` snapshots (filesystem, sys dumps, registry, vendor-path probe) |
 | `../evidence/raw/snapshot-diff-2027.json` | `tools/snapshot_diff.py` output for the 2027 `before`/`after` snapshots (`scene-new`) |
+| `../evidence/raw/snapshot-diff-2027-0-2.json`, `../evidence/raw/snapshot-diff-2027-0-2.txt` | `tools/snapshot_diff.py` output (JSON + text summary) for the 2027.0.2.18133 online-install `before`/`after` snapshots (`scene-2027.0.2.18133`) |
+| `../evidence/raw/license-check-2027-0-2.json`, `../evidence/raw/avx2-check-2027-0-2.json` | raw `check` reports of the licence-gate and AVX2-gate patchers against `2027.0.2.18133\SCENE.exe` (both refuse the build) |
+| `../evidence/raw/patch-recheck-2027-0-2.json` | consolidated patcher re-check facts: gate addresses/offsets, IAT thunk decode, candidate in-memory hashes |
+| `../extracted/web-installer-2027.0.2.18133/SCENE_Installer_Release.exe` | retained copy of the 2.2 MB web-installer stub (SHA-256 `D9732A18…C8B0768`) |
 | `../evidence/raw/network-strings-2027.json` | Static URL/host/network-string scan of the 2027 install tree (1,037 hits, 255 URLs, 157 hosts; no network access) |
 | `../evidence/raw/zword-scene-2027-*.json`, `../evidence/raw/zword-scene-2027-decompile-*.txt` | Zword `inspect`, string hits, sweep and licence/update/CEF handler decompilation evidence for `SCENE.exe` |
 | `../evidence/raw/baseline-scene-new-before-metadata.txt`, `../evidence/raw/baseline-scene-new-before-vendor-paths.txt` | copies of `metadata.txt` and `vendor_paths_probe.txt` from the pre-2027 baseline snapshot |
@@ -47,6 +55,15 @@ in `../AGENTS.md`: release exposure, plugin/API inventory and data formats.
 | `../tools/snapshot_diff.py` | offline before/after snapshot differ (fs TSV sets, sys dumps, UTF-16LE `.reg` key/value diff, vendor probe) |
 | `../tools/audit_docs.py`, `../tools/verify_doc_hashes.py` | workspace / SHA-256 citation audits |
 | `../tools/patch_scene_2027_license.py` | pure-stdlib reversible `SCENE.exe` 2027 startup licence-gate patcher (`check`/`apply`/`verify`/`restore`) |
+| `../tools/patch_scene_2027_avx2.py` | pure-stdlib reversible 1-byte AVX2-gate patcher (`jnz`→`jmp` at RVA `0x1A83C`), signature-based build matching, `check`/`apply`/`verify`/`restore` |
+| `../tools/probe_avx2_windows.py` | read-only Windows AVX2/OS-feature probe (all 64 PF indices, `KUSER_SHARED_DATA` bytes, virtualization registry hints) with opt-in isolated `--exec-test` (CPUID/XGETBV/real AVX2 instruction in a child process) |
+| `../evidence/raw/zword-scene-2027-avx-findstring.json`, `../evidence/raw/zword-scene-2027-avx-xrefs.json`, `../evidence/raw/zword-scene-2027-avx-instructions-gate.json` | AVX2 dialog string → single xref, single import-slot call site, and the gate instruction bytes |
+| `../evidence/raw/zword-iqlib-2027-isAvx2Supported.txt` | `iQLib!isAvx2Supported` decompilation: `IsProcessorFeaturePresent(40)` only |
+| `../evidence/raw/avx2-probe-kaps-i7-selftest.json` | probe self-test on the analysis host: PF/KUSD agreement, CPUID/XGETBV, AVX2 stub executed |
+| `../evidence/raw/avx2-patch-2027-test-copy.json`, `../evidence/raw/avx2-patch-2027-test-copy-verify.json`, `../evidence/raw/avx2-patch-2027-test-vendor.json` | AVX2 patcher copy-test apply/verify reports (1-byte diff) on the licence-patched and vendor images |
+| `../evidence/runtime/avx2-gate-2027/newsrv01-avx2-popup.png` | user-supplied screenshot of the SCENE AVX2 error dialog on NEWSRV01 |
+| `../evidence/runtime/avx2-gate-2027/newsrv01-probe-readonly.txt`, `../evidence/runtime/avx2-gate-2027/newsrv01-probe-readonly-v2.txt` | user-pasted NEWSRV01 probe output (run 1, and run 2 with virtualization hints) |
+| `../evidence/runtime/avx2-gate-2027/newsrv01-probe-exectest.txt` | user-pasted NEWSRV01 `--exec-test` output: AVX2 instruction executed, `XCR0=0xFF`, `hypervisor=False` — clears the patch for that host |
 | `../evidence/raw/license-patch-2027-test-copy.json` | copy-only dry-run apply report (backup, before/after SHA-256, 6-byte diff) |
 | `../evidence/raw/license-patch-2027-installed.json` | installed-tree apply report (dated backup, baseline→patched SHA-256, diff) |
 | `../evidence/raw/license-patch-2027-installed-verify.json` | installed-tree verify report (`PASS`, reverted SHA-256 equals baseline) |

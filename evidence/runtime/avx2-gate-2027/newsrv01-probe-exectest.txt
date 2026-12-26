@@ -1,0 +1,40 @@
+# Provenance: console output pasted by the user from NEWSRV01 (Windows Server
+# 2019, 10.0.17763, ProductType=3, Intel Xeon Gold 6140), 2026-12-26.
+# Command: probe_avx2_windows.py --exec-test  (opt-in isolated child process).
+# This is the tail of the run as pasted (from the [48..63] feature-byte row
+# onward); the preceding read-only section matched
+# newsrv01-probe-readonly-v2.txt exactly.
+# User-reported output from a different host, not a tool observation on Kaps_i7.
+#
+# NOTE: this run used the probe revision BEFORE the hypervisor-wording fix, so
+# it still prints "consistent with a hypervisor being active" for PF 20/21.
+# That line is superseded: CPUID leaf 1 ECX bit 31 reports hypervisor=False,
+# which is authoritative. The probe wording was corrected afterwards.
+------------------------------------------------------------------------
+ [48..63] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+------------------------------------------------------------------------
+* OS says PF_AVX2_INSTRUCTIONS_AVAILABLE(40) = False <- this single value decides SCENE's popup.
+* OS says PF_XSAVE_ENABLED(17) = True, PF_AVX(39) = False, PF_SSSE3(36) = False, PF_SSE4_1(37) = False, PF_SSE4_2(38) = False, PF_AVX512F(41) = False
+* NOTE: 36 is PF_SSSE3, not PF_XSAVE_ENABLED (which is 17). Earlier notes that labelled 36 as XSAVE were mis-numbered.
+* KUSER_SHARED_DATA feature bytes agree with the API: True
+* Zero-valued feature indices: [0, 1, 4, 5, 7, 11, 15, 16, 18, 19, 24, 25, 26, 27, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+* The whole modern block 36..42 (SSSE3/SSE4.1/SSE4.2/AVX/AVX2/AVX512F/ERMS) is zero while older bits are set. SSSE3/SSE4 do not need XSAVE, so this is the kernel's extended feature detection not running - not missing silicon and not an AVX state problem. Check the virtualization hints below.
+* PF_SECOND_LEVEL_ADDRESS_TRANSLATION(20)=True, PF_VIRT_FIRMWARE_ENABLED(21)=True - consistent with a hypervisor being active.
+* CPUID: hw_xsave=True hw_osxsave=True hw_avx=True hw_avx2=True hw_avx512f=True hypervisor=False
+* XGETBV XCR0=0xff (x87=True sse=True ymm=True) -> OS-managed AVX state: True
+* RESULT: an actual AVX2 instruction (vpermd ymm) EXECUTED SUCCESSFULLY in the child process while the OS flag says False. The silicon and the OS context-switch state are fine; only the cached feature flag is wrong. Bypassing SCENE's gate is safe on this machine.
+========================================================================
+
+# Analyst reading (derived from the pasted observations above):
+# - hypervisor=False (CPUID.1:ECX[31]) -> no hypervisor; combined with the
+#   absent vmms/VBS/HVCI registry values, the CPUID-filtering hypothesis is
+#   ruled out, not merely weakened.
+# - XCR0=0xff -> bits 0..7 set: x87, SSE, YMM, BNDREG, BNDCSR, opmask,
+#   ZMM_Hi256, Hi16_ZMM. The OS fully manages extended state, including
+#   AVX-512, while reporting PF_AVX/AVX2/AVX512F as False.
+# - hw_avx512f=True and the AVX2 stub executed -> the machine can execute
+#   AVX2 (and AVX-512) safely; only the cached KUSER_SHARED_DATA block is wrong.
+# => The section 4.4 decision rule is satisfied: patching SCENE's AVX2 gate on
+#    NEWSRV01 is cleared. Root cause remains the OS-build hypothesis (17763
+#    does not populate ProcessorFeatures[36..]); confirming it across hosts is
+#    still an open probe.

@@ -1,0 +1,403 @@
+== Snapshot metadata ==
+before: label=before started=2026-12-26T17:31:19.9537489Z free_C=241324204032 installer_path=C:\Users\nitr0\Downloads\SCENE_Installer_Release.exe installer_sha256=D9732A189C90489164EF071807D115D01EC4AD2B7B924FE607839C462C8B0768 installer_size=2200160
+after: label=after started=2026-12-26T17:54:14.9442227Z free_C=225749229568 installer_path=C:\Users\nitr0\Downloads\SCENE_Installer_Release.exe installer_sha256=D9732A189C90489164EF071807D115D01EC4AD2B7B924FE607839C462C8B0768 installer_size=2200160
+free C: delta = -15574974464 bytes (-14.51 GiB)
+
+== Filesystem diff ==
+-- C_top: added 0 (0 files, 0 dirs) removed 1 (0 files, 1 dirs) changed 0 (counts before 25 after 24; noise +0 -0)
+   removed     1  C:
+-- DriverStore_FileRepository: added 0 (0 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 0 (counts before 5265 after 5265; noise +0 -0)
+-- LocalAppData: added 63 (61 files, 2 dirs) removed 24 (24 files, 0 dirs) changed 94 (counts before 128774 after 128813; noise +0 -0)
+   added      25  C:\Users\nitr0\AppData\Local\Microsoft
+   added      19  C:\Users\nitr0\AppData\Local\Temp
+   added      17  C:\Users\nitr0\AppData\Local\Packages
+   added       1  C:\Users\nitr0\AppData\Local\Author Software
+   added       1  C:\Users\nitr0\AppData\Local\OneCommander
+   removed    20  C:\Users\nitr0\AppData\Local\Microsoft
+   removed     2  C:\Users\nitr0\AppData\Local\Packages
+   removed     1  C:\Users\nitr0\AppData\Local\Author Software
+   removed     1  C:\Users\nitr0\AppData\Local\Temp
+   notable added:
+     + C:\Users\nitr0\AppData\Local\Temp\SCENELogs\SCENE_261226_175305_16296.log
+     + C:\Users\nitr0\AppData\Local\Temp\SCENELogs\SCENE_261226_175306_16928.log
+     + C:\Users\nitr0\AppData\Local\Temp\SCENEUsageData\2026-12-26T17-53-06-963Z_0.log
+-- ProgramData: added 1091 (1030 files, 61 dirs) removed 0 (0 files, 0 dirs) changed 37 (counts before 14603 after 15694; noise +0 -0)
+   added    1056  C:\ProgramData\FARO Technologies
+   added      26  C:\ProgramData\Microsoft
+   added       9  C:\ProgramData\Package Cache
+   notable added:
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\CommandLine.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\CommunityToolkit.Mvvm.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\FARO.Chassis.HttpClient.SDK.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\FARO.Chassis.HttpClient.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\FARO.Logging.SeriLog.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\FARO.Logging.Serilog.Configurations.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\FARO.Presentation.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\FARO.Serilog.Sinks.RepeatCounter.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\FARO.Serilog.Sinks.RollingFileAlternate.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\FARO.Serilog.Sinks.Trace.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\Faro.Logging.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\Flow.Reactive.ReactiveProperty.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\Flow.Reactive.StructureMap.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\Flow.Reactive.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\Flow.Rx.Extensions.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\GDPR.Core.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\GDPR.Ux.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\IdentityModel.AspNetCore.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\IdentityModel.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\InTouch.ApiControllers.Domain.dll
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\InTouch.App.deps.json
+     + C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.App\InTouch.App.dll
+     ... 1039 more
+-- ProgramFiles: added 9115 (8343 files, 772 dirs) removed 0 (0 files, 0 dirs) changed 1 (counts before 203632 after 212747; noise +0 -0)
+   added    8626  C:\Program Files\FARO
+   added     484  C:\Program Files\dotnet
+   added       4  C:\Program Files\Common Files
+   added       1  C:\Program Files\FARO Technologies
+   notable added:
+     + C:\Program Files\Common Files\FARO\SCENE\AI\ai-v1\dlls
+     + C:\Program Files\Common Files\FARO\SCENE\AI\ai-v1\dlls\Cuda_12_8.7z
+     + C:\Program Files\Common Files\FARO\SCENE\AI\ai-v1\dlls\TensorRT_10_16_1.7z
+     + C:\Program Files\Common Files\FARO\SCENE\AI\ai-v1\installations\a75036020c25ef785643bed5e3ff840f38f2e00a4056129e3ebf00250763eb7c.txt
+     + C:\Program Files\FARO Technologies\InTouch
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\AnalyticsLib.dll
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\AppInstaller.exe
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\AreaMeasurement
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\AreaMeasurement\AppIcon.ico
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\AreaMeasurement\AppManifest.xml
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\AreaMeasurement\AreaMeasurement.dll
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\AreaMeasurement\E1063_Area_Measurement_1.1_Manual_EN.pdf
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto\AppIcon.ico
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto\AppManifest.xml
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto\Documentation
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto\Documentation\E1695_Orthophoto_1.2_Manual_DEU.pdf
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto\Documentation\E1696_Orthophoto_1.2_Manual_ESP.pdf
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto\Documentation\E1697_Orthophoto_1.2_Manual_FRA.pdf
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto\Documentation\E1698_Orthophoto_1.2_Manual_ITA.pdf
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto\Documentation\E1699_Orthophoto_1.2_Manual_JPN.pdf
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto\Documentation\E1701_Orthophoto_1.2_Manual_PTB.pdf
+     + C:\Program Files\FARO\SCENE\2027.0.2.18133\Apps\Orthophoto\Documentation\E1702_Orthophoto_1.2_Manual_CHS.pdf
+     ... 1975 more
+-- ProgramFiles_x86: added 0 (0 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 1 (counts before 24015 after 24015; noise +0 -0)
+-- Public: added 0 (0 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 1 (counts before 53 after 53; noise +0 -0)
+-- RoamingAppData: added 2 (1 files, 1 dirs) removed 0 (0 files, 0 dirs) changed 11 (counts before 6611 after 6613; noise +0 -0)
+   added       2  C:\Users\nitr0\AppData\Roaming\Microsoft
+   notable added:
+     + C:\Users\nitr0\AppData\Roaming\Microsoft\Installer\{BFA8259E-2ACD-4FA3-A2BB-80F9D96E137B}\FARO.ico
+-- SysWOW64: added 2 (2 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 0 (counts before 5454 after 5456; noise +0 -0)
+   added       2  C:\Windows\SysWOW64
+   notable added:
+     + C:\Windows\SysWOW64\config\systemprofile\AppData\Local\SafeNet Sentinel\Sentinel LDK\access_2147484.log
+     + C:\Windows\SysWOW64\config\systemprofile\AppData\Local\SafeNet Sentinel\Sentinel LDK\access_79264.log
+-- System32_drivers: added 0 (0 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 0 (counts before 636 after 636; noise +0 -0)
+-- System32_top: added 0 (0 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 1 (counts before 4934 after 4934; noise +0 -0)
+-- UserDesktop: added 0 (0 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 0 (counts before 1 after 1; noise +0 -0)
+-- UserDocuments: added 0 (0 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 0 (counts before 4 after 4; noise +0 -0)
+-- UserDownloads_top: added 0 (0 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 0 (counts before 37 after 37; noise +0 -0)
+-- UserProfile_top: added 0 (0 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 2 (counts before 50 after 50; noise +0 -0)
+-- Windows_Installer: added 8 (8 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 0 (counts before 523 after 531; noise +0 -0)
+   added       8  C:\Windows\Installer
+-- Windows_top: added 0 (0 files, 0 dirs) removed 0 (0 files, 0 dirs) changed 1 (counts before 110 after 110; noise +0 -0)
+
+== vendor_paths_probe: 22 paths, present before 5, after 5 ==
+
+== sys/ dumps with changes ==
+-- installed_apps.tsv: +7 -0
+   + InTouch	2.5.69	FARO Technologies, Inc.	C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.Service\InTouch.Service.exe	InTouch
+   + SCENE 2027.0.2.18133 x64	2027.0.2.18133	FARO Technologies, Inc.	C:\Program Files\FARO\SCENE\2027.0.2.18133\	{5DEAF875-4891-4798-A931-C6F04FB4E019}_2027.0.2.18133_is1
+   + SCENE Redistributable Package 2.1.9.18133 (64bit)	2.1.9.18133	FARO Technologies, Inc.		{BFA8259E-2ACD-4FA3-A2BB-80F9D96E137B}
+   + Microsoft .NET Host FX Resolver - 8.0.5 (x64)	64.20.13583	Microsoft Corporation		{25F6351D-21A3-4E92-964E-01E864A21AB1}
+   + Microsoft .NET Runtime - 8.0.5 (x64)	64.20.13583	Microsoft Corporation		{26037618-FB6D-47BC-9F99-4C4323C4CEC6}
+   + Microsoft Windows Desktop Runtime - 8.0.5 (x64)	64.20.13589	Microsoft Corporation		{CE4D0B17-4E11-41F9-8C3B-73F61DFE0797}
+   + Microsoft Windows Desktop Runtime - 8.0.5 (x64)	8.0.5.33617	Microsoft Corporation		{f1becfe0-3a94-4d8f-ba39-c5853803edda}
+-- processes.csv: +17 -16
+   + "InTouch.Service","2512","C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.Service\InTouch.Service.exe"
+   + "hasp_rt","16428","C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.Service\hasp_rt.exe"
+   + "SearchFilterHost","13736","C:\WINDOWS\System32\SearchFilterHost.exe"
+   + "SearchFilterHost","28656","C:\WINDOWS\System32\SearchFilterHost.exe"
+   + "SearchFilterHost","4592","C:\WINDOWS\System32\SearchFilterHost.exe"
+   + "SearchProtocolHost","10020","C:\WINDOWS\System32\SearchProtocolHost.exe"
+   + "WmiPrvSE","12844","C:\WINDOWS\system32\wbem\wmiprvse.exe"
+   + "WmiPrvSE","28304","C:\WINDOWS\system32\wbem\wmiprvse.exe"
+   + "conhost","3096","C:\WINDOWS\system32\conhost.exe"
+   + "msiexec","25308","C:\WINDOWS\system32\msiexec.exe"
+   + "powershell","26644","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+   + "powershell","27212","C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe"
+   + "smartscreen","9392","C:\Windows\System32\smartscreen.exe"
+   + "svchost","23584",
+   + "svchost","26264","C:\WINDOWS\system32\svchost.exe"
+   ... 2 more added
+   - "SearchFilterHost","19232","C:\WINDOWS\System32\SearchFilterHost.exe"
+   - "SearchProtocolHost","27272","C:\WINDOWS\System32\SearchProtocolHost.exe"
+   - "WmiPrvSE","26492","C:\WINDOWS\system32\wbem\wmiprvse.exe"
+   - "WmiPrvSE","6164","C:\WINDOWS\system32\wbem\wmiprvse.exe"
+   - "bash","2996","C:\Program Files\Git\bin\bash.exe"
+   - "bash","3936","C:\Program Files\Git\bin\..\usr\bin\bash.exe"
+   ... 10 more removed
+-- sc_query_all.txt: +2 -0
+   + DISPLAY_NAME: FARO InTouch
+   + SERVICE_NAME: InTouch
+-- scheduled_tasks.csv: +44 -44
+   + "KAPS_I7","\Microsoft\Windows\AppListBackup\BackupNonMaintenance","09/01/2027 01:54:45","Ready","Interactive/Background","26/12/2026 11:10:22","0","$(@%SystemRoot%\system32\AppListBackupLauncher.dll,-600)","COM handler","N/A","$(@%SystemRoot%\system32\AppListBackupLauncher.dll,-602)","Enabled","Disabled","","Users","Disabled","72:00:00","Scheduling data is not available in this format.","Daily ","00:00:00","01/01/2022","N/A","Every 14 day(s)","N/A","Disabled","Disabled","Disabled","Disabled"
+   + "KAPS_I7","\Microsoft\Windows\Application Experience\PcaPatchDbTask","27/12/2026 03:04:03","Ready","Interactive/Background","26/12/2026 16:26:31","0","Microsoft Corporation","%windir%\system32\rundll32.exe %windir%\system32\PcaSvc.dll,PcaPatchSdbTask","N/A","Updates compatibility database","Enabled","Disabled","","SYSTEM","Disabled","24:00:00","Scheduling data is not available in this format.","One Time Only, Hourly ","03:00:00","01/09/2008","N/A","N/A","N/A","12 Hour(s), 0 Minute(s)","None","Disabled","Disabled"
+   + "KAPS_I7","\Microsoft\Windows\CloudRestore\Backup","01/01/2027 14:29:57","Ready","Interactive/Background","21/12/2026 17:13:45","0","Microsoft Corporation","COM handler","N/A","Handles restoring settings from the cloud","Enabled","Disabled","","INTERACTIVE","Disabled","72:00:00","Scheduling data is not available in this format.","Daily ","12:00:00","01/07/2023","N/A","Every 8 day(s)","N/A","Disabled","Disabled","Disabled","Disabled"
+   + "KAPS_I7","\Microsoft\Windows\CloudRestore\Backup","02/01/2027 04:48:44","Ready","Interactive/Background","21/12/2026 17:13:45","0","Microsoft Corporation","COM handler","N/A","Handles restoring settings from the cloud","Enabled","Disabled","","INTERACTIVE","Disabled","72:00:00","Scheduling data is not available in this format.","Undefined","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A"
+   + "KAPS_I7","\Microsoft\Windows\ConsentUX\UnifiedConsent\UnifiedConsentSyncTask","27/12/2026 12:45:03","Ready","Interactive/Background","26/12/2026 17:52:54","0","$(@%systemRoot%\system32\unifiedconsent.dll,-102)","COM handler","N/A","$(@%systemRoot%\system32\unifiedconsent.dll,-101)","Enabled","Disabled","","INTERACTIVE","Disabled","00:05:00","Scheduling data is not available in this format.","Undefined","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A"
+   + "KAPS_I7","\Microsoft\Windows\ConsentUX\UnifiedConsent\UnifiedConsentSyncTask","27/12/2026 13:37:24","Ready","Interactive/Background","26/12/2026 17:52:54","0","$(@%systemRoot%\system32\unifiedconsent.dll,-102)","COM handler","N/A","$(@%systemRoot%\system32\unifiedconsent.dll,-101)","Enabled","Disabled","","INTERACTIVE","Disabled","00:05:00","Scheduling data is not available in this format.","One Time Only, Hourly ","12:00:00","01/09/2024","N/A","N/A","N/A","24 Hour(s), 0 Minute(s)","None","Disabled","Disabled"
+   + "KAPS_I7","\Microsoft\Windows\Data Integrity Scan\Data Integrity Check And Scan","26/12/2026 23:35:25","Ready","Interactive/Background","30/11/1999 00:00:00","267011","Microsoft Corporation","COM handler","N/A","Scans fault-tolerant volumes for latent corruptions","Enabled","Disabled","Stop On Battery Mode, No Start On Batteries","SYSTEM","Disabled","Disabled","Scheduling data is not available in this format.","At system start up","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A"
+   + "KAPS_I7","\Microsoft\Windows\Data Integrity Scan\Data Integrity Check And Scan","26/12/2026 23:55:05","Ready","Interactive/Background","30/11/1999 00:00:00","267011","Microsoft Corporation","COM handler","N/A","Scans fault-tolerant volumes for latent corruptions","Enabled","Disabled","Stop On Battery Mode, No Start On Batteries","SYSTEM","Disabled","Disabled","Scheduling data is not available in this format.","Daily ","23:00:00","01/01/2011","N/A","Every 1 day(s)","N/A","Disabled","Disabled","Disabled","Disabled"
+   + "KAPS_I7","\Microsoft\Windows\Device Information\Device","27/12/2026 03:15:05","Ready","Interactive/Background","26/12/2026 11:10:22","0","N/A","%windir%\system32\devicecensus.exe SystemCxt","N/A","N/A","Enabled","Disabled","","SYSTEM","Disabled","96:00:00","Scheduling data is not available in this format.","One Time Only, Hourly ","03:00:00","01/09/2008","N/A","N/A","N/A","24 Hour(s), 0 Minute(s)","None","Disabled","Disabled"
+   + "KAPS_I7","\Microsoft\Windows\Device Information\Device","27/12/2026 03:54:54","Ready","Interactive/Background","26/12/2026 11:10:22","0","N/A","%windir%\system32\devicecensus.exe SystemCxt","N/A","N/A","Enabled","Disabled","","SYSTEM","Disabled","96:00:00","Scheduling data is not available in this format.","Undefined","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A"
+   + "KAPS_I7","\Microsoft\Windows\DeviceDirectoryClient\RegisterDevicePeriodic24","27/12/2026 16:46:34","Ready","Interactive/Background","26/12/2026 11:45:19","0","N/A","COM handler","N/A","N/A","Enabled","Only Start If Idle for 1 minutes, If Not Idle Retry For 1920 minutes","","SYSTEM","Disabled","Disabled","Scheduling data is not available in this format.","One Time Only, Hourly ","06:00:00","01/01/2015","N/A","N/A","N/A","16 Hour(s), 0 Minute(s)","None","Disabled","Disabled"
+   + "KAPS_I7","\Microsoft\Windows\Flighting\OneSettings\RefreshCache","26/12/2026 20:40:05","Ready","Interactive/Background","26/12/2026 17:35:09","0","Microsoft Corporation","COM handler","N/A","Task periodically refreshing data for OneSettings clients.","Enabled","Disabled","","SYSTEM","Disabled","00:05:00","Scheduling data is not available in this format.","Undefined","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A"
+   + "KAPS_I7","\Microsoft\Windows\Flighting\OneSettings\RefreshCache","26/12/2026 20:51:48","Ready","Interactive/Background","26/12/2026 17:35:09","0","Microsoft Corporation","COM handler","N/A","Task periodically refreshing data for OneSettings clients.","Enabled","Disabled","","SYSTEM","Disabled","00:05:00","Scheduling data is not available in this format.","One Time Only, Minute ","17:36:09","26/12/2026","N/A","N/A","N/A","3 Hour(s), 2 Minute(s)","None","Disabled","Disabled"
+   + "KAPS_I7","\Microsoft\Windows\Flighting\OneSettings\RefreshCache","26/12/2026 21:00:15","Ready","Interactive/Background","26/12/2026 17:35:09","0","Microsoft Corporation","COM handler","N/A","Task periodically refreshing data for OneSettings clients.","Enabled","Disabled","","SYSTEM","Disabled","00:05:00","Scheduling data is not available in this format.","Undefined","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A"
+   + "KAPS_I7","\Microsoft\Windows\Flighting\OneSettings\RefreshCache","26/12/2026 21:31:11","Ready","Interactive/Background","26/12/2026 17:35:09","0","Microsoft Corporation","COM handler","N/A","Task periodically refreshing data for OneSettings clients.","Enabled","Disabled","","SYSTEM","Disabled","00:05:00","Scheduling data is not available in this format.","Undefined","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A"
+   ... 29 more added
+   - "KAPS_I7","\Microsoft\Windows\AppListBackup\BackupNonMaintenance","09/01/2027 03:27:51","Ready","Interactive/Background","26/12/2026 11:10:22","0","$(@%SystemRoot%\system32\AppListBackupLauncher.dll,-600)","COM handler","N/A","$(@%SystemRoot%\system32\AppListBackupLauncher.dll,-602)","Enabled","Disabled","","Users","Disabled","72:00:00","Scheduling data is not available in this format.","Daily ","00:00:00","01/01/2022","N/A","Every 14 day(s)","N/A","Disabled","Disabled","Disabled","Disabled"
+   - "KAPS_I7","\Microsoft\Windows\Application Experience\PcaPatchDbTask","27/12/2026 03:41:37","Ready","Interactive/Background","26/12/2026 16:26:31","0","Microsoft Corporation","%windir%\system32\rundll32.exe %windir%\system32\PcaSvc.dll,PcaPatchSdbTask","N/A","Updates compatibility database","Enabled","Disabled","","SYSTEM","Disabled","24:00:00","Scheduling data is not available in this format.","One Time Only, Hourly ","03:00:00","01/09/2008","N/A","N/A","N/A","12 Hour(s), 0 Minute(s)","None","Disabled","Disabled"
+   - "KAPS_I7","\Microsoft\Windows\CloudRestore\Backup","02/01/2027 00:57:06","Ready","Interactive/Background","21/12/2026 17:13:45","0","Microsoft Corporation","COM handler","N/A","Handles restoring settings from the cloud","Enabled","Disabled","","INTERACTIVE","Disabled","72:00:00","Scheduling data is not available in this format.","Daily ","12:00:00","01/07/2023","N/A","Every 8 day(s)","N/A","Disabled","Disabled","Disabled","Disabled"
+   - "KAPS_I7","\Microsoft\Windows\CloudRestore\Backup","02/01/2027 04:16:16","Ready","Interactive/Background","21/12/2026 17:13:45","0","Microsoft Corporation","COM handler","N/A","Handles restoring settings from the cloud","Enabled","Disabled","","INTERACTIVE","Disabled","72:00:00","Scheduling data is not available in this format.","Undefined","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A"
+   - "KAPS_I7","\Microsoft\Windows\ConsentUX\UnifiedConsent\UnifiedConsentSyncTask","27/12/2026 13:02:14","Ready","Interactive/Background","26/12/2026 12:59:18","0","$(@%systemRoot%\system32\unifiedconsent.dll,-102)","COM handler","N/A","$(@%systemRoot%\system32\unifiedconsent.dll,-101)","Enabled","Disabled","","INTERACTIVE","Disabled","00:05:00","Scheduling data is not available in this format.","One Time Only, Hourly ","12:00:00","01/09/2024","N/A","N/A","N/A","24 Hour(s), 0 Minute(s)","None","Disabled","Disabled"
+   - "KAPS_I7","\Microsoft\Windows\ConsentUX\UnifiedConsent\UnifiedConsentSyncTask","27/12/2026 13:03:41","Ready","Interactive/Background","26/12/2026 12:59:18","0","$(@%systemRoot%\system32\unifiedconsent.dll,-102)","COM handler","N/A","$(@%systemRoot%\system32\unifiedconsent.dll,-101)","Enabled","Disabled","","INTERACTIVE","Disabled","00:05:00","Scheduling data is not available in this format.","Undefined","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A","N/A"
+   ... 38 more removed
+-- services_registry.txt: +1 -0
+   + InTouch	"C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.Service\InTouch.Service.exe"	16	2
+-- services_state.csv: +4 -3
+   + "InTouch","Running","Automatic"
+   + "gpsvc","Running","Automatic"
+   + "msiserver","Running","Manual"
+   + "wlidsvc","Running","Manual"
+   - "gpsvc","Stopped","Automatic"
+   - "msiserver","Stopped","Manual"
+   - "wlidsvc","Stopped","Manual"
+-- tasks_folder.txt: +2 -2
+   + C:\Windows\System32\Tasks\Microsoft\Windows\Flighting\OneSettings\RefreshCache	5030	2026-12-26T17:35:09.6802431Z
+   + C:\Windows\System32\Tasks\Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTask	4676	2026-12-26T17:53:05.8035312Z
+   - C:\Windows\System32\Tasks\Microsoft\Windows\Flighting\OneSettings\RefreshCache	5030	2026-12-26T16:54:50.6886944Z
+   - C:\Windows\System32\Tasks\Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTask	4676	2026-12-26T17:29:46.8860110Z
+-- uninstall_HKLM_32.txt: +19 -0
+   +     DisplayName    REG_SZ    SCENE Redistributable Package 2.1.9.18133 (64bit)
+   +     BundleCachePath    REG_SZ    C:\ProgramData\Package Cache\{f1becfe0-3a94-4d8f-ba39-c5853803edda}\windowsdesktop-runtime-8.0.5-win-x64.exe
+   +     BundleProviderKey    REG_SZ    {f1becfe0-3a94-4d8f-ba39-c5853803edda}
+   +     BundleVersion    REG_SZ    8.0.5.33617
+   +     DisplayIcon    REG_SZ    C:\ProgramData\Package Cache\{f1becfe0-3a94-4d8f-ba39-c5853803edda}\windowsdesktop-runtime-8.0.5-win-x64.exe,0
+   +     DisplayName    REG_SZ    Microsoft Windows Desktop Runtime - 8.0.5 (x64)
+   +     DisplayVersion    REG_SZ    2.1.9.18133
+   +     DisplayVersion    REG_SZ    8.0.5.33617
+   +     EstimatedSize    REG_DWORD    0x35ebf
+   +     EstimatedSize    REG_DWORD    0x6ef12
+   +     InstallDate    REG_SZ    20261226
+   +     InstallSource    REG_SZ    C:\Users\nitr0\AppData\Local\Temp\is-OIOFRT9WU0.tmp\
+   +     ModifyPath    REG_EXPAND_SZ    MsiExec.exe /I{BFA8259E-2ACD-4FA3-A2BB-80F9D96E137B}
+   +     ModifyPath    REG_SZ    "C:\ProgramData\Package Cache\{f1becfe0-3a94-4d8f-ba39-c5853803edda}\windowsdesktop-runtime-8.0.5-win-x64.exe" /modify
+   +     QuietUninstallString    REG_SZ    "C:\ProgramData\Package Cache\{f1becfe0-3a94-4d8f-ba39-c5853803edda}\windowsdesktop-runtime-8.0.5-win-x64.exe" /uninstall /quiet
+   ... 4 more added
+-- uninstall_HKLM_64.txt: +42 -0
+   +     DisplayIcon    REG_SZ    C:\Program Files\FARO\SCENE\2027.0.2.18133\SCENE.exe
+   +     DisplayIcon    REG_SZ    C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.Service\InTouch.Service.exe
+   +     DisplayName    REG_SZ    SCENE 2027.0.2.18133 x64
+   +     Inno Setup: App Path    REG_SZ    C:\Program Files\FARO\SCENE\2027.0.2.18133
+   +     Inno Setup: Icon Group    REG_SZ    FARO\SCENE 2027.0.2.18133 x64
+   +     Inno Setup: Selected Components    REG_SZ    main,help,lidarosplugin,qmapp,scene2goapp,ufapp,areaapp,orthophotoapp,videoproapp,volumeapp
+   +     InstallLocation    REG_SZ    C:\Program Files\FARO\SCENE\2027.0.2.18133\
+   +     InstallLocation    REG_SZ    C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\InTouch.Service\InTouch.Service.exe
+   +     QuietUninstallString    REG_SZ    "C:\Program Files\FARO\SCENE\2027.0.2.18133\unins000.exe" /SILENT
+   +     UninstallString    REG_SZ    "C:\Program Files\FARO\SCENE\2027.0.2.18133\unins000.exe"
+   +     UninstallString    REG_SZ    "C:\ProgramData\FARO Technologies\InTouch\Applications\InTouch\2.5.69\intouch.installutility\InTouch.InstallUtility.exe" --application "InTouch" --mode FullUninstall
+   +     DisplayName    REG_SZ    InTouch
+   +     DisplayName    REG_SZ    Microsoft .NET Host FX Resolver - 8.0.5 (x64)
+   +     DisplayName    REG_SZ    Microsoft .NET Runtime - 8.0.5 (x64)
+   +     DisplayName    REG_SZ    Microsoft Windows Desktop Runtime - 8.0.5 (x64)
+   ... 27 more added
+
+== Registry diff (matched keys/values) ==
+-- HKCR.reg: keys +46 -2 (total 197193 -> 197237)
+   ~ HKEY_CLASSES_ROOT\SCENE.App\DefaultIcon :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe,4" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe,4"
+   ~ HKEY_CLASSES_ROOT\SCENE.App\shell\open\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /dde" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /dde"
+   ~ HKEY_CLASSES_ROOT\SCENE.App\shell\print\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /ddenoshow" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /ddenoshow"
+   ~ HKEY_CLASSES_ROOT\SCENE.App\shell\printto\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /ddenoshow" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /ddenoshow"
+   ~ HKEY_CLASSES_ROOT\SCENE.ScanProjects\DefaultIcon :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe,3" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe,3"
+   ~ HKEY_CLASSES_ROOT\SCENE.ScanProjects\shell\open\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /dde" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /dde"
+   ~ HKEY_CLASSES_ROOT\SCENE.ScanProjects\shell\print\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /ddenoshow" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /ddenoshow"
+   ~ HKEY_CLASSES_ROOT\SCENE.ScanProjects\shell\printto\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /ddenoshow" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /ddenoshow"
+-- HKCU.reg: keys +43 -2 (total 14003 -> 14044)
+   + KEY HKEY_CURRENT_USER\Software\FARO\SCENE\Settings\15.0\Installations\C:/Program Files/FARO/SCENE/2027.0.2.18133/
+       Name = hex(2):49,00,6e,00,73,00,74,00,61,00,6c,00,6c,00,61,00,74,00,69,00,6f,\00,6e,00,53,00,65,00,74,00,74,00,69,00,6e,00,67,0
+       InstalledApps = hex(2):7b,00,20,00,22,00,41,00,72,00,65,00,61,00,4d,00,65,00,\61,00,73,00,75,00,72,00,65,00,6d,00,65,00,6e,00,74,00,22,0
+       ActiveApps = hex(2):7b,00,20,00,22,00,41,00,72,00,65,00,61,00,4d,00,65,00,61,\00,73,00,75,00,72,00,65,00,6d,00,65,00,6e,00,74,00,22,0
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Installer\Products\E9528AFBDCA23AF42ABB089F9DE631B7
+       ProductName = "SCENE Redistributable Package 2.1.9.18133 (64bit)"
+       PackageCode = "496262870453D3148A91499E6753FF3F"
+       Language = dword:00000409
+       Version = dword:02010009
+       Assignment = dword:00000000
+       AdvertiseFlags = dword:00000184
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Installer\Products\E9528AFBDCA23AF42ABB089F9DE631B7\SourceList
+       PackageName = "SCENE Redistributable Package 2.1.9.18133 x64.msi"
+       LastUsedSource = hex(2):6e,00,3b,00,31,00,3b,00,43,00,3a,00,5c,00,55,00,73,00,\65,00,72,00,73,00,5c,00,6e,00,69,00,74,00,72,00,30,00,5c,0
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011134131
+       ListOfEventDrivenBackedUpApps_3011134131 = "[{\"appId\":\"{5DEAF875-4891-4798-A931-C6F04FB4E019}_2027.0.2.18133_is1\", \"installSource\":\"External MSI\", \"appNam
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011191216
+       ListOfEventDrivenBackedUpApps_3011191216 = "[{\"appId\":\"InTouch\", \"installSource\":\"External MSI\", \"appName\":\"InTouch\", \"action\":\"0\", \"lightIconAsse
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011193405
+       ListOfEventDrivenBackedUpApps_3011193405 = "[{\"appId\":\"{5DEAF875-4891-4798-A931-C6F04FB4E019}_2027.0.2.18133_is1\", \"installSource\":\"External MSI\", \"appNam
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011212432
+       ListOfEventDrivenBackedUpApps_3011212432 = "[{\"appId\":\"{BFA8259E-2ACD-4FA3-A2BB-80F9D96E137B}\", \"installSource\":\"External MSI\", \"appName\":\"SCENE Redistr
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011249690
+       ListOfEventDrivenBackedUpApps_3011249690 = "[{\"appId\":\"InTouch\", \"installSource\":\"External MSI\", \"appName\":\"InTouch\", \"action\":\"1\", \"lightIconAsse
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011271279
+       ListOfEventDrivenBackedUpApps_3011271279 = "[{\"appId\":\"{BFA8259E-2ACD-4FA3-A2BB-80F9D96E137B}\", \"installSource\":\"External MSI\", \"appName\":\"SCENE Redistr
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpTiles_3011146419
+       ListOfEventDrivenBackedUpTiles_3011146419 = "{\"tileId\":\"W~{6D809377-6AF0-444B-8957-A3773F02200E}\\FARO\\SCENE\\2027.0.2.18133\\unins000.exe\", \"appIconLightAsse
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CloudStore\Store\DefaultAccount\Current\{0c6ffce6-84f7-4bb6-9e9f-1f4deaa0b999}$windows.data.apps.appleveltileinfo$appleveltilelist\windows.data.apps.appleveltileinfo$w~{6d809377-6af0-444b-8957-a3773f02200e}faroscene2027.0.2.18133unins000.exe
+       Data = hex:43,42,01,00,0a,02,01,00,2a,06,94,fd,bf,d9,06,2a,00,00,00
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\FARO.url
+       Category = dword:00000000
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\LicensingTool
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\LicensingTool\FaroRUS.exe
+       Category = dword:00000000
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\SCENE.exe
+       Category = dword:00000000
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\SCENE.pdf
+       Category = dword:00000000
+   + KEY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\unins000.exe
+       Category = dword:00000000
+   ~ HKEY_CURRENT_USER\Software\FARO\SCENE\Settings\15.0 :: SettingsVersion: hex(2):22,00,69,00,51,00,4c,00,69,00,62,00,22,00,20,00,31,00,\35,00,2e,00,30,00, -> hex(2):22,00,69,00,51,00,4c,00,69,00,62,00,22,00,20,00,31,00,\35,00,2e,00,30,00,
+-- HKLM_SOFTWARE.reg: keys +558 -45 (total 466803 -> 467316)
+   + KEY HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\RADAR\HeapLeakDetection\DiagnosedApplications\SCENE_2027.0.2.18133_Setup_Online.tmp
+       LastDetectionTime = hex(b):58,f1,e7,99,60,95,dd,01
+   + KEY HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\InTouch.Service.exe
+       @ = "C:\\ProgramData\\FARO Technologies\\InTouch\\Applications\\InTouch\\2.5.69\\InTouch.Service\\InTouch.Service.exe"
+   + KEY HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData\S-1-5-21-3637509101-1446750775-3863006301-1001\Products\E9528AFBDCA23AF42ABB089F9DE631B7\InstallProperties
+       LocalPackage = "C:\\WINDOWS\\Installer\\13b355f.msi"
+       AuthorizedCDFPrefix = ""
+       Comments = ""
+       Contact = ""
+       DisplayVersion = "2.1.9.18133"
+       HelpLink = ""
+   + KEY HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\InTouch
+       URLInfoAbout = "http://www.faro.com"
+       Publisher = "FARO Technologies, Inc."
+       InstallLocation = "C:\\ProgramData\\FARO Technologies\\InTouch\\Applications\\InTouch\\2.5.69\\InTouch.Service\\InTouch.Service.exe"
+       DisplayName = "InTouch"
+       DisplayVersion = "2.5.69"
+       DisplayIcon = "C:\\ProgramData\\FARO Technologies\\InTouch\\Applications\\InTouch\\2.5.69\\InTouch.Service\\InTouch.Service.exe"
+   + KEY HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{5DEAF875-4891-4798-A931-C6F04FB4E019}_2027.0.2.18133_is1
+       Inno Setup: Setup Version = "7.1.0"
+       Inno Setup: App Path = "C:\\Program Files\\FARO\\SCENE\\2027.0.2.18133"
+       InstallLocation = "C:\\Program Files\\FARO\\SCENE\\2027.0.2.18133\\"
+       Inno Setup: Icon Group = "FARO\\SCENE 2027.0.2.18133 x64"
+       Inno Setup: User = "nitr0"
+       Inno Setup: Setup Type = "full"
+   + KEY HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths\InTouch.Service.exe
+       @ = "C:\\ProgramData\\FARO Technologies\\InTouch\\Applications\\InTouch\\2.5.69\\InTouch.Service\\InTouch.Service.exe"
+   + KEY HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{BFA8259E-2ACD-4FA3-A2BB-80F9D96E137B}
+       AuthorizedCDFPrefix = ""
+       Comments = ""
+       Contact = ""
+       DisplayVersion = "2.1.9.18133"
+       HelpLink = ""
+       HelpTelephone = ""
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\Aladdin Knowledge Systems\HASP\Driver\Installer :: InstCount: dword:00000002 -> dword:00000003
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SCENE.App\DefaultIcon :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe,4" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe,4"
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SCENE.App\shell\open\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /dde" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /dde"
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SCENE.App\shell\print\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /ddenoshow" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /ddenoshow"
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SCENE.App\shell\printto\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /ddenoshow" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /ddenoshow"
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SCENE.ScanProjects\DefaultIcon :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe,3" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe,3"
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SCENE.ScanProjects\shell\open\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /dde" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /dde"
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SCENE.ScanProjects\shell\print\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /ddenoshow" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /ddenoshow"
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SCENE.ScanProjects\shell\printto\command :: @: "C:\\PROGRA~1\\FARO\\SCENE\\202701~1.179\\SCENE.exe /ddenoshow" -> "C:\\PROGRA~1\\FARO\\SCENE\\202702~1.181\\SCENE.exe /ddenoshow"
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\FARO\MachineWideSettings :: EnableUpdateChecking: hex(2):66,00,61,00,6c,00,73,00,65,00,00,00 -> hex(2):74,00,72,00,75,00,65,00,00,00
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\SCENE.exe :: @: "C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\SCENE.exe" -> "C:\\Program Files\\FARO\\SCENE\\2027.0.2.18133\\SCENE.exe"
+   ~ HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths\SCENE.exe :: @: "C:\\Program Files\\FARO\\SCENE\\2027.0.1.17980\\SCENE.exe" -> "C:\\Program Files\\FARO\\SCENE\\2027.0.2.18133\\SCENE.exe"
+-- HKLM_SYSTEM.reg: keys +4 -0 (total 80368 -> 80372)
+   + KEY HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Services\InTouch
+       Type = dword:00000010
+       Start = dword:00000002
+       ErrorControl = dword:00000001
+       ImagePath = hex(2):22,00,43,00,3a,00,5c,00,50,00,72,00,6f,00,67,00,72,00,61,00,\6d,00,44,00,61,00,74,00,61,00,5c,00,46,00,41,00,52,0
+       DisplayName = "FARO InTouch"
+       ObjectName = "LocalSystem"
+   + KEY HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\InTouch
+       Type = dword:00000010
+       Start = dword:00000002
+       ErrorControl = dword:00000001
+       ImagePath = hex(2):22,00,43,00,3a,00,5c,00,50,00,72,00,6f,00,67,00,72,00,61,00,\6d,00,44,00,61,00,74,00,61,00,5c,00,46,00,41,00,52,0
+       DisplayName = "FARO InTouch"
+       ObjectName = "LocalSystem"
+-- HKU.reg: keys +49 -8 (total 25250 -> 25291)
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\FARO\SCENE\Settings\15.0\Installations\C:/Program Files/FARO/SCENE/2027.0.2.18133/
+       Name = hex(2):49,00,6e,00,73,00,74,00,61,00,6c,00,6c,00,61,00,74,00,69,00,6f,\00,6e,00,53,00,65,00,74,00,74,00,69,00,6e,00,67,0
+       InstalledApps = hex(2):7b,00,20,00,22,00,41,00,72,00,65,00,61,00,4d,00,65,00,\61,00,73,00,75,00,72,00,65,00,6d,00,65,00,6e,00,74,00,22,0
+       ActiveApps = hex(2):7b,00,20,00,22,00,41,00,72,00,65,00,61,00,4d,00,65,00,61,\00,73,00,75,00,72,00,65,00,6d,00,65,00,6e,00,74,00,22,0
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Installer\Products\E9528AFBDCA23AF42ABB089F9DE631B7
+       ProductName = "SCENE Redistributable Package 2.1.9.18133 (64bit)"
+       PackageCode = "496262870453D3148A91499E6753FF3F"
+       Language = dword:00000409
+       Version = dword:02010009
+       Assignment = dword:00000000
+       AdvertiseFlags = dword:00000184
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Installer\Products\E9528AFBDCA23AF42ABB089F9DE631B7\SourceList
+       PackageName = "SCENE Redistributable Package 2.1.9.18133 x64.msi"
+       LastUsedSource = hex(2):6e,00,3b,00,31,00,3b,00,43,00,3a,00,5c,00,55,00,73,00,\65,00,72,00,73,00,5c,00,6e,00,69,00,74,00,72,00,30,00,5c,0
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011134131
+       ListOfEventDrivenBackedUpApps_3011134131 = "[{\"appId\":\"{5DEAF875-4891-4798-A931-C6F04FB4E019}_2027.0.2.18133_is1\", \"installSource\":\"External MSI\", \"appNam
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011191216
+       ListOfEventDrivenBackedUpApps_3011191216 = "[{\"appId\":\"InTouch\", \"installSource\":\"External MSI\", \"appName\":\"InTouch\", \"action\":\"0\", \"lightIconAsse
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011193405
+       ListOfEventDrivenBackedUpApps_3011193405 = "[{\"appId\":\"{5DEAF875-4891-4798-A931-C6F04FB4E019}_2027.0.2.18133_is1\", \"installSource\":\"External MSI\", \"appNam
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011212432
+       ListOfEventDrivenBackedUpApps_3011212432 = "[{\"appId\":\"{BFA8259E-2ACD-4FA3-A2BB-80F9D96E137B}\", \"installSource\":\"External MSI\", \"appName\":\"SCENE Redistr
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011249690
+       ListOfEventDrivenBackedUpApps_3011249690 = "[{\"appId\":\"InTouch\", \"installSource\":\"External MSI\", \"appName\":\"InTouch\", \"action\":\"1\", \"lightIconAsse
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpApps_3011271279
+       ListOfEventDrivenBackedUpApps_3011271279 = "[{\"appId\":\"{BFA8259E-2ACD-4FA3-A2BB-80F9D96E137B}\", \"installSource\":\"External MSI\", \"appName\":\"SCENE Redistr
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\AppListBackup\ListOfEventDrivenBackedUpTiles_3011146419
+       ListOfEventDrivenBackedUpTiles_3011146419 = "{\"tileId\":\"W~{6D809377-6AF0-444B-8957-A3773F02200E}\\FARO\\SCENE\\2027.0.2.18133\\unins000.exe\", \"appIconLightAsse
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\CloudStore\Store\DefaultAccount\Current\{0c6ffce6-84f7-4bb6-9e9f-1f4deaa0b999}$windows.data.apps.appleveltileinfo$appleveltilelist\windows.data.apps.appleveltileinfo$w~{6d809377-6af0-444b-8957-a3773f02200e}faroscene2027.0.2.18133unins000.exe
+       Data = hex:43,42,01,00,0a,02,01,00,2a,06,94,fd,bf,d9,06,2a,00,00,00
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\FARO.url
+       Category = dword:00000000
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\LicensingTool
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\LicensingTool\FaroRUS.exe
+       Category = dword:00000000
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\SCENE.exe
+       Category = dword:00000000
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\SCENE.pdf
+       Category = dword:00000000
+   + KEY HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\Microsoft\Windows\CurrentVersion\Start\TileProperties\W~{6D809377-6AF0-444B-8957-A3773F02200E}\FARO\SCENE\2027.0.2.18133\unins000.exe
+       Category = dword:00000000
+   ~ HKEY_USERS\S-1-5-21-3637509101-1446750775-3863006301-1001\Software\FARO\SCENE\Settings\15.0 :: SettingsVersion: hex(2):22,00,69,00,51,00,4c,00,69,00,62,00,22,00,20,00,31,00,\35,00,2e,00,30,00, -> hex(2):22,00,69,00,51,00,4c,00,69,00,62,00,22,00,20,00,31,00,\35,00,2e,00,30,00,
+
+== Registry export log warnings ==
+   before: HKLM\SOFTWARE -> HKLM_SOFTWARE.reg exit=0 size=292833570 The operation completed successfully.
+   before: HKLM\SYSTEM -> HKLM_SYSTEM.reg exit=0 size=84797502 The operation completed successfully.
+   before: HKLM\SAM -> HKLM_SAM.reg exit=0 size=138 The operation completed successfully.
+   before: HKLM\SECURITY -> HKLM_SECURITY.reg exit=1 size=0 reg.exe : ERROR: Access is denied.
+   before: + CategoryInfo          : NotSpecified: (ERROR: Access is denied.:String) [], RemoteException
+   before: HKLM\HARDWARE -> HKLM_HARDWARE.reg exit=0 size=1343456 The operation completed successfully.
+   before: HKLM\BCD00000000 -> HKLM_BCD00000000.reg exit=0 size=73364 The operation completed successfully.
+   before: HKCU -> HKCU.reg exit=0 size=13229564 The operation completed successfully.
+   before: HKCR -> HKCR.reg exit=0 size=59818100 The operation completed successfully.
+   before: HKU -> HKU.reg exit=0 size=22322724 The operation completed successfully.
+   before: HKCC -> HKCC.reg exit=0 size=2224 The operation completed successfully.
+   after: HKLM\SOFTWARE -> HKLM_SOFTWARE.reg exit=0 size=293193684 The operation completed successfully.
+   after: HKLM\SYSTEM -> HKLM_SYSTEM.reg exit=0 size=84803032 The operation completed successfully.
+   after: HKLM\SAM -> HKLM_SAM.reg exit=0 size=138 The operation completed successfully.
+   after: HKLM\SECURITY -> HKLM_SECURITY.reg exit=1 size=0 reg.exe : ERROR: Access is denied.
+   after: + CategoryInfo          : NotSpecified: (ERROR: Access is denied.:String) [], RemoteException
+   after: HKLM\HARDWARE -> HKLM_HARDWARE.reg exit=0 size=1343456 The operation completed successfully.
+   after: HKLM\BCD00000000 -> HKLM_BCD00000000.reg exit=0 size=73364 The operation completed successfully.
+   after: HKCU -> HKCU.reg exit=0 size=13056128 The operation completed successfully.
+   after: HKCR -> HKCR.reg exit=0 size=59599510 The operation completed successfully.
+   after: HKU -> HKU.reg exit=0 size=21776672 The operation completed successfully.
+   after: HKCC -> HKCC.reg exit=0 size=2224 The operation completed successfully.

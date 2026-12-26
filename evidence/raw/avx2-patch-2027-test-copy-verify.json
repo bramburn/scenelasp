@@ -1,0 +1,57 @@
+{
+ "action": "verify",
+ "authenticode_signature_updated": false,
+ "backup": "extracted\\avx2-patch-2027\\SCENE.exe.bak-avx2-20261226",
+ "backup_sha256": "6e0764fe4903570cc1ef84b79c5bd5331c8b04f6c5da86a9bbe2660d3eab1ece",
+ "branch_target_bytes": "48 8b 0d",
+ "branch_target_va": "0x14001a8a3",
+ "calls": [
+  {
+   "expected": "0x26fe20",
+   "iat_slot": "0x26fe20",
+   "matches": true,
+   "site": "0x140019c2e",
+   "symbol": "startCollecting"
+  },
+  {
+   "expected": "0x26fe28",
+   "iat_slot": "0x26fe28",
+   "matches": true,
+   "site": "0x140019c34",
+   "symbol": "isAvx2Supported"
+  }
+ ],
+ "changed_byte_offsets_vs_backup": [
+  "0x19c3c"
+ ],
+ "checks": {
+  "context_matches_patched": true,
+  "displacement_unchanged": true,
+  "exactly_one_byte_vs_backup": true,
+  "reverted_equals_backup": true,
+  "site_is_jmp": true,
+  "state_patched": true
+ },
+ "context_hex": "ff 15 ec 55 25 00 ff 15 ee 55 25 00 84 c0 eb 65",
+ "file_offset": "0x19c3c",
+ "file_offset_dec": 105532,
+ "image_base": "0x140000000",
+ "iqlib_patched": false,
+ "known_build": null,
+ "ok": true,
+ "patch": "AVX2 startup gate: jnz->jmp (1 byte)",
+ "pe_checksum_updated": false,
+ "result": "PASS",
+ "reverted_known_build": "2027.0.1.17980 with the licence-gate patch applied",
+ "reverted_sha256": "6e0764fe4903570cc1ef84b79c5bd5331c8b04f6c5da86a9bbe2660d3eab1ece",
+ "rva": "0x1a83c",
+ "section": ".text",
+ "sections": 7,
+ "sha256": "80180f9b49e3d437f3976851938d0f3e1680e2cee24ca7faf4527b9f040b8039",
+ "site_bytes": "eb 65",
+ "size": 6115200,
+ "state": "patched",
+ "target": "extracted\\avx2-patch-2027\\SCENE.exe",
+ "utc": "2026-12-26T17:03:17Z",
+ "va": "0x14001a83c"
+}

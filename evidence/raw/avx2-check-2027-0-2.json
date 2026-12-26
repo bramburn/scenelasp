@@ -1,0 +1,6 @@
+{
+ "action": "check",
+ "error": "AVX2 gate context does not match this build:\n  found    ff 15 f4 55 25 00 ff 15 f6 55 25 00 84 c0 75 65\n  expected ff 15 ec 55 25 00 ff 15 ee 55 25 00 84 c0 75 65 (or ...eb65)",
+ "result": "refused_unknown_build",
+ "target": "C:\\Program Files\\FARO\\SCENE\\2027.0.2.18133\\SCENE.exe"
+}

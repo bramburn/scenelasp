@@ -2,6 +2,103 @@
 
 All times UTC unless noted. Newest entries on top.
 
+## 2026-12-26 18:05 — SCENE 2027.0.2.18133 online install snapshotted; patchers re-checked (both refuse)
+
+- User ran `C:\Users\nitr0\Downloads\SCENE_Installer_Release.exe`
+ (2,200,160 B, SHA-256 `D9732A189C90489164EF071807D115D01EC4AD2B7B924FE607839C462C8B0768`,
+ Inno Setup 7.0.0.3 stub, VersionInfo `2027.0.2.18133`, "Downloads and installs
+ the newest SCENE (Release)"). Copy kept at
+ `extracted/web-installer-2027.0.2.18133/`. Its downloaded payload is
+ `SCENE_2027.0.2.18133_Setup_Online.tmp` (Inno 7.1.0) and was deleted by the
+ installer; `before` snapshot 17:31:19Z, `after` 17:54:14Z, root
+ `C:/Users/nitr0/install-snapshots/scene-2027.0.2.18133`.
+- `tools/snapshot_diff.py` → `evidence/raw/snapshot-diff-2027-0-2.{json,txt}`;
+ new doc `docs-rea/install-diff-2027-0-2.md`: 2027.0.2.18133 installed (7,872
+ files, 11,895,490,935 B) beside the kept 2027.0.1 tree; new `InTouch` service
+ (auto/LocalSystem, running) with InTouch 2.5.69 apps, SCENE Redistributable
+ 2.1.9.18133 MSI, .NET 8.0.5 runtime, ~2.1 GB `Cuda_12_8.7z` +
+ `TensorRT_10_16_1.7z` under `Common Files\FARO\SCENE\AI`, and
+ `HKLM\SOFTWARE\FARO\MachineWideSettings\EnableUpdateChecking` flipped
+ `false` → `true`. No new driver, task, firewall rule or certificate.
+- Patcher `check` runs against the new `SCENE.exe` (6,115,200 B, SHA-256
+ `cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c172977`):
+ `patch_scene_2027_license.py` → `state=unknown` (gate moved
+ `0x1400bf260`→`0x1400bf270`, file offset `0xBE660`→`0xBE670`, same
+ `48 89 5c 24 08 44` prologue, same single caller `0x140017cd0`);
+ `patch_scene_2027_avx2.py` → `refused_unknown_build` (RVA `0x1A83C` `75 65`
+ and target prologue unchanged, but IAT slots moved +8 to `0x26FE28` /
+ `0x26FE30`). Nothing applied. New doc `docs-rea/patch-recheck-2027-0-2.md`,
+ evidence `evidence/raw/{license-check,avx2-check,patch-recheck}-2027-0-2.json`.
+- Updated `docs-rea/README.md` (version table, doc index, evidence map),
+ `notes.md`, `install-report.md` and this changelog.
+
+## 2026-12-26 17:25 — NEWSRV01 AVX2 `--exec-test` passed: patch cleared for that host (still not applied)
+
+- User ran `probe_avx2_windows.py --exec-test` on `NEWSRV01`. Observed:
+ `hw_xsave/hw_osxsave/hw_avx/hw_avx2/hw_avx512f = True`,
+ **`hypervisor=False`** (CPUID.1:ECX[31]), **`XCR0=0xFF`** (x87, SSE, YMM,
+ BNDREG, BNDCSR, opmask, ZMM_Hi256, Hi16_ZMM all enabled), and a real AVX2
+ instruction (`vpermd ymm0,ymm0,ymm0`) **executed successfully** while
+ `PF_AVX2_INSTRUCTIONS_AVAILABLE(40)` still reports `False`.
+ Evidence: `evidence/runtime/avx2-gate-2027/newsrv01-probe-exectest.txt`
+ (3,413 B, SHA-256 `b477531f…7f04`).
+- This **rules out** the hypervisor-CPUID-filtering hypothesis (bare metal,
+ plus absent `vmms`/VBS/HVCI) and shows extended-state context switching is
+ fully working. The remaining explanation is the OS-build one: the 17763
+ kernel does not populate `ProcessorFeatures[36..]`. That stays **inferred**
+ until the same probe is run on a second 17763 host and a newer build.
+- The §4.4 decision rule is satisfied, so the 1-byte `jnz`→`jmp` patch at
+ RVA `0x1A83C` is **cleared for NEWSRV01**. Nothing has been applied to any
+ installed tree; the user runs `check`/`apply`/`verify` there.
+- Corrected the probe's over-strong "consistent with a hypervisor being
+ active" wording for PF 20/21 (capability/firmware bits, not proof); CPUID
+ leaf 1 ECX bit 31 is authoritative. Updated
+ `docs-rea/avx2-gate-bypass-2027.md` (status, §3.3, new §4.5, §6, evidence
+ map, unknowns), `docs-rea/README.md`, `notes.md`.
+
+## 2026-12-26 17:10 — SCENE 2027 AVX2 startup gate on Windows Server 2019: traced, probed, patcher copy-tested (not applied)
+
+- Traced the user's `NEWSRV01` popup ("The processor of this computer does not
+ support the AVX2 instruction set…") to a single branch in `SCENE.exe`
+ `CAppApp::InitInstance`: `0x14001A834 call [iQLib!isAvx2Supported]`,
+ `0x14001A83A test al,al`, `0x14001A83C jnz 0x14001A8A3`; the fallthrough is
+ `MessageBoxW(..., MB_ICONERROR)` and `InitInstance` returning 0. Zword
+ `find-string`/`xrefs` each return exactly one reference
+ (`evidence/raw/zword-scene-2027-avx-*.json`).
+- `iQLib.dll!?isAvx2Supported@HardwareCheck@iQ@@YA_NXZ` (VA `0x180412E80`,
+ export ord 21003) decompiles to `IsProcessorFeaturePresent(40)` only — no
+ CPUID/XGETBV/VM heuristic. iQLib's own "…crashes with an illegal instruction"
+ text is a `Risk` **description** (`toDescription`), and
+ `logHardwareInformation` (`sub_14002F230`) only logs; neither is a second gate.
+ The two direct `IsProcessorFeaturePresent` imports in `SCENE.exe` pass 23
+ (`PF_FASTFAIL_AVAILABLE`), unrelated.
+- Added `tools/probe_avx2_windows.py` (pure stdlib): read-only report of all 64
+ `IsProcessorFeaturePresent` indices, the raw `KUSER_SHARED_DATA` feature
+ bytes at `0x7FFE0274`, true build via `RtlGetVersion`, CPU registry brand and
+ read-only Hyper-V/VBS registry hints; opt-in `--exec-test` runs CPUID/XGETBV
+ and one real AVX2 instruction in an isolated child process. Self-tested
+ positively on `Kaps_i7` and negatively with a `ud2`-substituted copy
+ (child reported `0xC000001D`, parent exited 0).
+- User ran the probe on `NEWSRV01` (Server 2019 `17763`, Xeon Gold 6140):
+ `PF_XSAVE_ENABLED(17)=True` but **every index ≥ 36 is zero** (SSSE3, SSE4.1,
+ SSE4.2, AVX, AVX2, AVX512F, ERMS), and `vmms`/VBS/HVCI/Credential Guard are all
+ absent. Corrects the earlier note that labelled 36 as XSAVE (36 is SSSE3;
+ XSAVE is 17) and rules out an AVX-state or hypervisor-filtering explanation.
+ Leading (still inferred) hypothesis: the 17763 kernel does not populate that
+ feature block at all, i.e. a general Server 2019 limitation.
+- Added `tools/patch_scene_2027_avx2.py`: reversible **1-byte** patch
+ `75 65` → `EB 65` at RVA `0x1A83C` / file `0x19C3C`, signature-based build
+ matching (PE geometry + 16-byte context + both IAT call targets + branch
+ prologue), running-process refusal, `copy2` backup, in-place `fsync` write,
+ idempotent apply, revert-to-backup-hash verify. Copy-tested full cycle on the
+ licence-patched image (`6e0764fe…` → `80180f9b…`) and on the vendor image
+ (`e8ce4543…` → `ff4ddbd9…`), plus unknown-build refusal.
+- **Nothing was applied to any installed tree and no FARO binary was
+ executed.** Applying on `NEWSRV01` is gated on `--exec-test` proving AVX2
+ actually executes there. New doc
+ `docs-rea/avx2-gate-bypass-2027.md` indexed; `notes.md` updated; evidence
+ under `evidence/raw/avx2-*` and `evidence/runtime/avx2-gate-2027/`.
+
 ## 2026-12-23 09:10 — SCENE 2027 licence patch: bounded host launch report and docs reconciled
 
 - Fixed `tools/verify_scene_launch.ps1` (removed hanging UIA enumeration,

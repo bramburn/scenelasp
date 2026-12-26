@@ -1,0 +1,49 @@
+{
+ "tool": "manual python checks (read-only) + tools/patch_scene_2027_license.py check + tools/patch_scene_2027_avx2.py check",
+ "generated_utc": "2026-12-26T18:05:00Z",
+ "target": "C:/Program Files/FARO/SCENE/2027.0.2.18133/SCENE.exe",
+ "target_size": 6115200,
+ "target_sha256_vendor": "cd10349aa89d2cb4fe69ed3dd443e4b11fec40e8bb4ef513798dff3c7c172977",
+ "baseline_2027_0_1_vendor_sha256": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+ "baseline_2027_0_1_license_patched_sha256": "6e0764fe4903570cc1ef84b79c5bd5331c8b04f6c5da86a9bbe2660d3eab1ece",
+ "iqlib": {
+  "2027.0.1.17980": {"size": 27059072, "sha256": "5b42c667d0690658028ef30dcf152862c76173d3229ff87a9a497c350a427526"},
+  "2027.0.2.18133": {"size": 27056000, "sha256": "addfd06d548002f6222c448473067fd8bf32ef77add6dd22beafd7199201e115"}
+ },
+ "license_gate": {
+  "locator": "zword find-string 'startupLicenseGate' -> string 0x140286b68, referencing function 0x1400bf270 (old build: string 0x140286b48, function 0x1400bf260)",
+  "zword_callers": {"address": "0x1400bf270", "callers": [{"address": "0x140017c40", "call_sites": ["0x140017cd0"], "via": "call"}], "total": 1},
+  "new_va": "0x1400bf270",
+  "new_rva": "0xbf270",
+  "new_file_offset": "0xbe670",
+  "delta_from_old": "0x10",
+  "site_bytes_original": "48895c240844",
+  "site_bytes_current": "48895c240844",
+  "original_bytes_match": true,
+  "patch_bytes": "b801000000c3",
+  "patcher_check_state": "unknown",
+  "patcher_check_reason": "baseline SHA-256 and site bytes of the 2027.0.1.17980 build do not match this file (check at old site 0xbe660 read 5000a302000f)",
+  "candidate_patched_sha256": "6f067e03cd4f9b7c84b58ba6b0620f7bcdc146966b4ba3153d69d9a764e5ddcd",
+  "candidate_patched_sha256_basis": "in-memory only: new vendor image with 6 bytes at file offset 0xbe670 replaced by b801000000c3; reverting those 6 bytes reproduces the vendor SHA-256"
+ },
+ "avx2_gate": {
+  "rva": "0x1a83c",
+  "file_offset": "0x19c3c",
+  "context_current": "ff15f4552500ff15f655250084c07565",
+  "context_expected_by_patcher": "ff15ec552500ff15ee55250084c07565",
+  "branch_bytes": "7565",
+  "branch_target_rva": "0x1a8a3",
+  "branch_target_prologue": "488b0d",
+  "branch_target_prologue_match": true,
+  "iat_startCollecting_rva": "0x26fe28",
+  "iat_isAvx2Supported_rva": "0x26fe30",
+  "iat_startCollecting_import": "?startCollecting@HardwareCheck@iQ@@YAXXZ",
+  "iat_isAvx2Supported_import": "?isAvx2Supported@HardwareCheck@iQ@@YA_NXZ",
+  "iat_shift_vs_2027_0_1": "0x8",
+  "patcher_check_result": "refused_unknown_build",
+  "candidate_patched_sha256_license_plus_avx2": "e5c62fc74f7332b15b624349593221630acadce33b5176d74dfd824350301d66",
+  "candidate_patched_sha256_avx2_only": "683d4ca48e5924b8d19c48079706b2294206616597c478a53489bd521aa360b8"
+ },
+ "applied": false,
+ "files_modified_under_install_tree": []
+}

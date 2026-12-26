@@ -1,0 +1,62 @@
+{
+ "action": "apply",
+ "after_matches_expected": true,
+ "after_sha256": "ff4ddbd91978040f4c47c06d31e06570108357433e769a2b61b1571804a51e85",
+ "authenticode_signature_updated": false,
+ "backup": "extracted\\avx2-patch-2027\\SCENE-vendor.exe.bak-avx2-20261226",
+ "backup_reused": true,
+ "backup_sha256": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+ "backup_sha256_after_write": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+ "before_sha256": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+ "branch_target_bytes": "48 8b 0d",
+ "branch_target_va": "0x14001a8a3",
+ "byte_diff": [
+  {
+   "after": "eb",
+   "before": "75",
+   "offset": "0x19c3c"
+  }
+ ],
+ "calls": [
+  {
+   "expected": "0x26fe20",
+   "iat_slot": "0x26fe20",
+   "matches": true,
+   "site": "0x140019c2e",
+   "symbol": "startCollecting"
+  },
+  {
+   "expected": "0x26fe28",
+   "iat_slot": "0x26fe28",
+   "matches": true,
+   "site": "0x140019c34",
+   "symbol": "isAvx2Supported"
+  }
+ ],
+ "changed_byte_count": 1,
+ "changed_byte_offsets": [
+  "0x19c3c"
+ ],
+ "context_hex": "ff 15 ec 55 25 00 ff 15 ee 55 25 00 84 c0 75 65",
+ "file_offset": "0x19c3c",
+ "file_offset_dec": 105532,
+ "image_base": "0x140000000",
+ "iqlib_patched": false,
+ "known_build": "vendor original 2027.0.1.17980",
+ "patch": "AVX2 startup gate: jnz->jmp (1 byte)",
+ "pe_checksum_updated": false,
+ "result": "patched",
+ "reverted_known_build": "vendor original 2027.0.1.17980",
+ "reverted_sha256": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+ "running_processes": [],
+ "rva": "0x1a83c",
+ "section": ".text",
+ "sections": 7,
+ "sha256": "e8ce4543301cac2e6c4047254cf9816d107f8ddc24a4adab84cea17ee2d743cf",
+ "site_bytes": "75 65",
+ "size": 6115200,
+ "state": "original",
+ "target": "extracted\\avx2-patch-2027\\SCENE-vendor.exe",
+ "utc": "2026-12-26T17:03:16Z",
+ "va": "0x14001a83c"
+}

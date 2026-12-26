@@ -1,0 +1,443 @@
+struct s_14002f230_1 {
+    struct s_14002f230_1 *field_0;
+    uint8_t pad_8[0x10];
+    uint64_t field_18;
+    uint8_t field_20;
+};
+struct s_14002f230_2 {
+    struct s_14002f230_2 *field_0;
+    uint8_t pad_8[0x10];
+    uint64_t field_18;
+    uint8_t field_20;
+};
+struct s_14002f230_3 {
+    uint64_t field_0;
+    uint32_t field_8;
+    uint32_t field_c;
+};
+// assumes: microsoft_x64 at 109 calls with inferred arguments; 15 stores of stack arguments shown only as the arguments of their calls; saves of rbx, rbp, rsi, rdi, r12, r13, r14, r15, xmm6 not shown
+uint64_t sub_14002f230() {
+    uint64_t v18, v19, v25, v26, v32, v33, v35, v36, v42, v43, v50, v51, v53, v61, v62, v68, v71, v72, v77, v78, v80, v84, v91, v92, v100, v101, v104;
+    const wchar_t *v56;
+    struct s_14002f230_1 *v29;
+    struct s_14002f230_2 *v45;
+    uint16_t *v81;
+    uint16_t *v85;
+    uint32_t *v47;
+    uint64_t v1 = *(uint64_t*)(iQ::Models::the(/* unknown arguments */) + 0xe0);
+    *(uint64_t*)(rsp + 0x18) = v1;
+    uint32_t *v2 = (uint32_t *)iQ::HardwareCheck::getHardwareInfo();
+    *(uint64_t*)(rsp + 0x10) = (uint64_t)v2;
+    iQ::HardwareCheck::check(rsp - 0xf8, v1) /* arguments inferred */;
+    LS_1_1::String::String(rsp - 0x78, L"Hardware information:" /* 0x140276498 */) /* arguments inferred */;
+    iQ::HardwareCheck::describe(rsp - 0x1b8, v2, rsp - 0xf8) /* arguments inferred */;
+    uint64_t v3 = *(uint64_t*)(rsp - 0x1b8);
+    uint64_t v4 = *(uint64_t*)(rsp - 0x1b0);
+    while (v3 != v4) {
+        uint64_t v5 = LS_1_1::operator_plus(rsp - 0xa0, L"\n  " /* 0x1402764c8 */, v3) /* arguments inferred */;
+        uint64_t v6 = LS_1_1::operator_plus(rsp - 0xc8, v5, L": " /* 0x140273ce8 */) /* arguments inferred */;
+        uint64_t v7 = LS_1_1::operator_plus(rsp - 0x180, v6, v3 + 0x28) /* arguments inferred */;
+        LS_1_1::String::operator_plus_assign(rsp - 0x78, v7) /* arguments inferred */;
+        if (*(uint8_t*)(rsp - 0x160) != 0) sub_140020e40(rsp - 0x180) /* arguments inferred */;
+        if (*(uint8_t*)(rsp - 0xa8) != 0) sub_140020e40(rsp - 0xc8) /* arguments inferred */;
+        if (*(uint8_t*)(rsp - 0x80) != 0) sub_140020e40(rsp - 0xa0) /* arguments inferred */;
+        v3 = v3 + 0x50;
+    }
+    sub_140016300(rsp - 0x1b8) /* arguments inferred */;
+    uint64_t v8 = iQ::Models::appendLogMsgExt(iQ::Models::the(), rsp - 0x78, 5, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\App.cpp" /* 0x140275150 */, /*?*/ 0x11eb, /*?*/ 0) /* arguments inferred */;
+    uint64_t v9 = *(uint64_t*)(rsp - 0xf0);
+    uint64_t v10 = *(uint64_t*)(rsp - 0xe8);
+    if (v9 != v10) {
+        do {
+            uint64_t v11 = iQ::Models::the();
+            uint8_t v12 = *(uint8_t*)(rsp - 0xf4);
+            uint64_t v13 = iQ::HardwareCheck::toDescription(rsp - 0x128, *(uint32_t*)v9) /* arguments inferred */;
+            uint64_t v14 = LS_1_1::operator_plus(rsp - 0x1b8, L"Risky hardware: " /* 0x140276520 */, v13) /* arguments inferred */;
+            uint64_t v15 = LS_1_1::operator_plus(rsp - 0x180, v14, L": " /* 0x140273ce8 */) /* arguments inferred */;
+            uint64_t v16 = LS_1_1::operator_plus(rsp - 0xc8, v15, v9 + 8) /* arguments inferred */;
+            uint64_t v17 = LS_1_1::operator_plus(rsp - 0xa0, v16, (uint64_t)(v12 != 0 ? (uint64_t)L" (simulated)" /* 0x140276500 */ : (uint64_t)&g_14027399c)) /* arguments inferred */;
+            v8 = iQ::Models::appendLogMsgExt(v11, v17, 3, "C:\\Dev\\BuildAgent\\work\\87ba3ea94c3eb191\\ScanSoftware\\FAROScene\\App\\App.cpp" /* 0x140275150 */, /*?*/ 0x11ef, /*?*/ (uint64_t)"`anonymous-namespace'::logHardwareInformation" /* 0x1402764d0 */) /* arguments inferred */;
+            if (*(uint8_t*)(rsp - 0x80) != 0) v8 = sub_140020e40(rsp - 0xa0) /* arguments inferred */;
+            if (*(uint8_t*)(rsp - 0xa8) != 0) v8 = sub_140020e40(rsp - 0xc8) /* arguments inferred */;
+            if (*(uint8_t*)(rsp - 0x160) != 0) v8 = sub_140020e40(rsp - 0x180) /* arguments inferred */;
+            if (*(uint8_t*)(rsp - 0x198) != 0) v8 = sub_140020e40(rsp - 0x1b8) /* arguments inferred */;
+            if (*(uint8_t*)(rsp - 0x108) != 0) v8 = sub_140020e40(rsp - 0x128) /* arguments inferred */;
+            v9 = v9 + 0x38;
+        } while (v9 != v10);
+        v9 = *(uint64_t*)(rsp - 0xf0);
+        v2 = *(uint32_t **)(rsp + 0x10);
+    }
+    if (v1 != 0) {
+        ZLog::Message::Message(rsp - 0x158) /* arguments inferred */;
+        v18 = v2[0x14];
+        v19 = rsp - 0xfe;
+        while (true) {
+            v19 = v19 - 2;
+            uint32_t v20 = (uint32_t)(((uint64_t)(uint32_t)0xcccccccd * (uint64_t)(uint32_t)((uint32_t)v18)) >> 32);
+            uint32_t v21 = v20 >> 3;
+            uint16_t v22 = (((uint64_t)(uint16_t)v21 & 0xffffffffffff0000) | (uint16_t)(v21 << 2)) + (uint64_t)v21;
+            *(uint16_t*)v19 = v18 - (uint16_t)(v22 + v22) + 0x30;
+            if (v21 == 0) break;
+            v18 = v21;
+        }
+        sub_14000c8c0(rsp - 0x180, v19, rsp - 0xfe, rsp + 8) /* arguments inferred */;
+        ZLog::Message::Message(rsp - 0x190, rsp - 0x180) /* arguments inferred */;
+        *(uint128_t*)(rsp - 0x1b8) = *(uint128_t*)(rsp - 0x1a8) = 0;
+        sub_14000f110(rsp - 0x1b8, L"cpuFamily" /* 0x140276548 */, 9) /* arguments inferred */;
+        uint64_t v23 = ZLog::Message::operator_index(rsp - 0x158, rsp - 0x1b8) /* arguments inferred */;
+        ZLog::Message::operator_assign(v23, rsp - 0x190) /* arguments inferred */;
+        if (*(uint64_t*)(rsp - 0x1a0) > 7) {
+            uint64_t v24 = *(uint64_t*)(rsp - 0x1a0) * 2;
+            v25 = v24 + 2;
+            v26 = *(uint64_t*)(rsp - 0x1b8);
+            if (v25 >= 0x1000) {
+                v25 = v24 + 0x29;
+                uint64_t v27 = *(uint64_t*)(v26 - 8);
+                if (v26 - v27 - 8 > 0x1f) {
+                    _invoke_watson(0, 0, 0, 0, 0);
+                    __no_fallthrough(); /* inferred after call */
+                }
+                v26 = v27;
+            }
+            mi_free_size(v26, v25) /* arguments inferred */;
+        }
+        uint128_t v28 = *(uint128_t*)&g_1402785c0;
+        *(uint128_t*)(rsp - 0x1a8) = v28;
+        *(uint16_t*)(rsp - 0x1b8) = 0;
+        ZLog::Message::~Message(rsp - 0x190) /* arguments inferred */;
+        v29 = (struct s_14002f230_1 *)iQ::HardwareCheck::toHex(rsp - 0x128, v2[0x15]) /* arguments inferred */;
+        if (v29->field_20 != 0) {
+            if (v29->field_18 > 7) v29 = v29->field_0;
+        } else {
+            v29 = (struct s_14002f230_1 *)&g_14027399c;
+        }
+        ZLog::Message::Message(rsp - 0x190, v29) /* arguments inferred */;
+        *(uint128_t*)(rsp - 0x1b8) = *(uint128_t*)(rsp - 0x1a8) = 0;
+        sub_14000f110(rsp - 0x1b8, L"cpuModel" /* 0x140276560 */, 8) /* arguments inferred */;
+        uint64_t v30 = ZLog::Message::operator_index(rsp - 0x158, rsp - 0x1b8) /* arguments inferred */;
+        ZLog::Message::operator_assign(v30, rsp - 0x190) /* arguments inferred */;
+        if (*(uint64_t*)(rsp - 0x1a0) > 7) {
+            uint64_t v31 = *(uint64_t*)(rsp - 0x1a0) * 2;
+            v32 = v31 + 2;
+            v33 = *(uint64_t*)(rsp - 0x1b8);
+            if (v32 >= 0x1000) {
+                v32 = v31 + 0x29;
+                uint64_t v34 = *(uint64_t*)(v33 - 8);
+                if (v33 - v34 - 8 > 0x1f) {
+                    _invoke_watson(0, 0, 0, 0, 0);
+                    __no_fallthrough(); /* inferred after call */
+                }
+                v33 = v34;
+            }
+            mi_free_size(v33, v32) /* arguments inferred */;
+        }
+        *(uint128_t*)(rsp - 0x1a8) = v28;
+        *(uint16_t*)(rsp - 0x1b8) = 0;
+        ZLog::Message::~Message(rsp - 0x190) /* arguments inferred */;
+        if (*(uint8_t*)(rsp - 0x108) != 0) sub_140020e40(rsp - 0x128) /* arguments inferred */;
+        v35 = v2[0x16];
+        v36 = rsp - 0xfe;
+        while (true) {
+            v36 = v36 - 2;
+            uint32_t v37 = (uint32_t)(((uint64_t)(uint32_t)0xcccccccd * (uint64_t)(uint32_t)((uint32_t)v35)) >> 32);
+            uint32_t v38 = v37 >> 3;
+            uint16_t v39 = (((uint64_t)(uint16_t)v38 & 0xffffffffffff0000) | (uint16_t)(v38 << 2)) + (uint64_t)v38;
+            *(uint16_t*)v36 = v35 - (uint16_t)(v39 + v39) + 0x30;
+            if (v38 == 0) break;
+            v35 = v38;
+        }
+        sub_14000c8c0(rsp - 0x180, v36, rsp - 0xfe, rsp + 8) /* arguments inferred */;
+        ZLog::Message::Message(rsp - 0x190, rsp - 0x180) /* arguments inferred */;
+        *(uint128_t*)(rsp - 0x1b8) = *(uint128_t*)(rsp - 0x1a8) = 0;
+        sub_14000f110(rsp - 0x1b8, L"cpuStepping" /* 0x140276578 */, 0xb) /* arguments inferred */;
+        uint64_t v40 = ZLog::Message::operator_index(rsp - 0x158, rsp - 0x1b8) /* arguments inferred */;
+        ZLog::Message::operator_assign(v40, rsp - 0x190) /* arguments inferred */;
+        if (*(uint64_t*)(rsp - 0x1a0) > 7) {
+            uint64_t v41 = *(uint64_t*)(rsp - 0x1a0) * 2;
+            v42 = v41 + 2;
+            v43 = *(uint64_t*)(rsp - 0x1b8);
+            if (v42 >= 0x1000) {
+                v42 = v41 + 0x29;
+                uint64_t v44 = *(uint64_t*)(v43 - 8);
+                if (v43 - v44 - 8 > 0x1f) {
+                    _invoke_watson(0, 0, 0, 0, 0);
+                    __no_fallthrough(); /* inferred after call */
+                }
+                v43 = v44;
+            }
+            mi_free_size(v43, v42) /* arguments inferred */;
+        }
+        *(uint128_t*)(rsp - 0x1a8) = v28;
+        *(uint16_t*)(rsp - 0x1b8) = 0;
+        ZLog::Message::~Message(rsp - 0x190) /* arguments inferred */;
+        if (*(uint8_t*)(v2 + 0x18 /* 0x60 bytes */) != 0) {
+            v45 = (struct s_14002f230_2 *)iQ::HardwareCheck::toHex(rsp - 0x128, v2[0x17]) /* arguments inferred */;
+            if (v45->field_20 != 0) {
+                if (v45->field_18 > 7) v45 = v45->field_0;
+            } else {
+                v45 = (struct s_14002f230_2 *)&g_14027399c;
+            }
+            ZLog::Message::Message(rsp - 0x190, v45) /* arguments inferred */;
+            *(uint128_t*)(rsp - 0x1b8) = *(uint128_t*)(rsp - 0x1a8) = 0;
+            sub_14000f110(rsp - 0x1b8, L"cpuMicrocode" /* 0x140276590 */, 0xc) /* arguments inferred */;
+            uint64_t v46 = ZLog::Message::operator_index(rsp - 0x158, rsp - 0x1b8) /* arguments inferred */;
+            ZLog::Message::operator_assign(v46, rsp - 0x190) /* arguments inferred */;
+            if (*(uint64_t*)(rsp - 0x1a0) > 7) sub_14001f8e0(rsp - 0x1b8, *(uint64_t*)(rsp - 0x1b8), *(uint64_t*)(rsp - 0x1a0)) /* arguments inferred */;
+            *(uint128_t*)(rsp - 0x1a8) = v28;
+            *(uint16_t*)(rsp - 0x1b8) = 0;
+            ZLog::Message::~Message(rsp - 0x190) /* arguments inferred */;
+            if (*(uint8_t*)(rsp - 0x108) != 0) sub_140020e40(rsp - 0x128) /* arguments inferred */;
+        }
+        v47 = v2 + 0x28 /* 0xa0 bytes */;
+        if (*(uint8_t*)(v2 + 0x30 /* 0xc0 bytes */) != 0) {
+            if (*(uint64_t*)(v2 + 0x2e /* 0xb8 bytes */) > 7) v47 = *(uint32_t **)v47;
+        } else {
+            v47 = &g_14027399c;
+        }
+        ZLog::Message::Message(rsp - 0x190, v47) /* arguments inferred */;
+        *(uint128_t*)(rsp - 0x1b8) = *(uint128_t*)(rsp - 0x1a8) = 0;
+        sub_14000f110(rsp - 0x1b8, L"biosVersion" /* 0x1402765b0 */, 0xb) /* arguments inferred */;
+        uint64_t v48 = ZLog::Message::operator_index(rsp - 0x158, rsp - 0x1b8) /* arguments inferred */;
+        ZLog::Message::operator_assign(v48, rsp - 0x190) /* arguments inferred */;
+        if (*(uint64_t*)(rsp - 0x1a0) > 7) {
+            uint64_t v49 = *(uint64_t*)(rsp - 0x1a0) * 2;
+            v50 = v49 + 2;
+            v51 = *(uint64_t*)(rsp - 0x1b8);
+            if (v50 >= 0x1000) {
+                v50 = v49 + 0x29;
+                uint64_t v52 = *(uint64_t*)(v51 - 8);
+                if (v51 - v52 - 8 > 0x1f) {
+                    _invoke_watson(0, 0, 0, 0, 0);
+                    __no_fallthrough(); /* inferred after call */
+                }
+                v51 = v52;
+            }
+            mi_free_size(v51, v50) /* arguments inferred */;
+        }
+        *(uint128_t*)(rsp - 0x1a8) = v28;
+        *(uint16_t*)(rsp - 0x1b8) = 0;
+        ZLog::Message::~Message(rsp - 0x190) /* arguments inferred */;
+        *(uint128_t*)(rsp - 0x148) = 0;
+        *(uint64_t*)(rsp - 0x138) = 0;
+        *(uint64_t*)(rsp - 0x130) = 7;
+        *(uint16_t*)(rsp - 0x148) = 0;
+        v53 = *(uint64_t*)(rsp - 0xf0);
+        *(uint64_t*)(rsp + 8) = *(uint64_t*)(rsp - 0xe8);
+        if (v53 != *(uint64_t*)(rsp - 0xe8)) {
+            uint64_t v54 = *(uint8_t*)(rsp + 8);
+            while (true) {
+                const wchar_t *v55 = (const wchar_t *)iQ::HardwareCheck::toId(rsp - 0x128, *(uint32_t*)v53) /* arguments inferred */;
+                if (*(uint8_t*)(v55 + 0x10) != 0) {
+                    v56 = (*(uint64_t*)(v55 + 0xc) <= 7) ? v55 : (const wchar_t *)*(uint64_t*)v55;
+                } else {
+                    v56 = &g_14027399c;
+                }
+                *(uint128_t*)(rsp - 0x1b8) = *(uint128_t*)(rsp - 0x1a8) = 0;
+                sub_14000f110(rsp - 0x1b8, v56, wcslen(v56)) /* arguments inferred */;
+                const wchar_t *v57 = (uint64_t)(*(uint64_t*)(rsp - 0x138) == 0 ? (uint64_t)&g_14027399c : (uint64_t)&g_1402765c8);
+                uint64_t *v58 = (uint64_t *)sub_14002e8a0(rsp - 0x1b8, 0, v57, wcslen(v57)) /* arguments inferred */;
+                uint128_t v59 = *(uint128_t*)v58;
+                *(uint128_t*)(rsp - 0x180) = v59;
+                uint128_t v60 = *(uint128_t*)(v58 + 2 /* 0x10 bytes */);
+                *(uint128_t*)(rsp - 0x170) = v60;
+                *(uint16_t*)v58 = 0;
+                v58[2] = 0;
+                v58[3] = 7;
+                v61 = v59;
+                v62 = v60 >> 0x40;
+                const void *v63 = v62 > 7 ? v61 : rsp - 0x180;
+                uint64_t v64 = *(uint64_t*)(rsp - 0x138);
+                if ((uint64_t)v60 > *(uint64_t*)(rsp - 0x130) - v64) {
+                    sub_1400115c0(rsp - 0x148, v60, v54, v63, /*?*/ v60) /* arguments inferred */;
+                    v62 = *(uint64_t*)(rsp - 0x168);
+                    v61 = *(uint64_t*)(rsp - 0x180);
+                } else {
+                    uint64_t v65 = v60 + v64;
+                    *(uint64_t*)(rsp - 0x138) = v65;
+                    uint64_t v66 = *(uint64_t*)(rsp - 0x130) > 7 ? *(uint64_t*)(rsp - 0x148) : rsp - 0x148;
+                    memmove(v66 + v64 * 2, v63, v60 + v60);
+                    *(uint16_t*)(v66 + v65 * 2) = 0;
+                }
+                if (v62 > 7) {
+                    uint64_t v67 = v62 * 2;
+                    v68 = v67 + 2;
+                    if (v68 >= 0x1000) {
+                        v68 = v67 + 0x29;
+                        uint64_t v69 = *(uint64_t*)(v61 - 8);
+                        if (v61 - v69 - 8 > 0x1f) {
+                            _invoke_watson(0, 0, 0, 0, 0);
+                            __no_fallthrough(); /* inferred after call */
+                        }
+                        v61 = v69;
+                    }
+                    mi_free_size(v61, v68) /* arguments inferred */;
+                }
+                if (*(uint64_t*)(rsp - 0x1a0) > 7) {
+                    uint64_t v70 = *(uint64_t*)(rsp - 0x1a0) * 2;
+                    v71 = v70 + 2;
+                    v72 = *(uint64_t*)(rsp - 0x1b8);
+                    if (v71 >= 0x1000) {
+                        v71 = v70 + 0x29;
+                        uint64_t v73 = *(uint64_t*)(v72 - 8);
+                        if (v72 - v73 - 8 > 0x1f) {
+                            _invoke_watson(0, 0, 0, 0, 0);
+                            __no_fallthrough(); /* inferred after call */
+                        }
+                        v72 = v73;
+                    }
+                    mi_free_size(v72, v71) /* arguments inferred */;
+                }
+                *(uint128_t*)(rsp - 0x1a8) = v28;
+                *(uint16_t*)(rsp - 0x1b8) = 0;
+                if (*(uint8_t*)(rsp - 0x108) != 0) sub_140020e40(rsp - 0x128) /* arguments inferred */;
+                v53 = v53 + 0x38;
+                if (v53 == *(uint64_t*)(rsp + 8)) break;
+            }
+            v2 = *(uint32_t **)(rsp + 0x10);
+            v1 = *(uint64_t*)(rsp + 0x18);
+        }
+        uint64_t v74 = sub_140013bd0(rsp - 0x180, rsp - 0x148) /* arguments inferred */;
+        ZLog::Message::Message(rsp - 0x190, v74) /* arguments inferred */;
+        *(uint128_t*)(rsp - 0x1b8) = *(uint128_t*)(rsp - 0x1a8) = 0;
+        sub_14000f110(rsp - 0x1b8, L"hardwareWarnings" /* 0x1402765d0 */, 0x10) /* arguments inferred */;
+        uint64_t v75 = ZLog::Message::operator_index(rsp - 0x158, rsp - 0x1b8) /* arguments inferred */;
+        ZLog::Message::operator_assign(v75, rsp - 0x190) /* arguments inferred */;
+        if (*(uint64_t*)(rsp - 0x1a0) > 7) {
+            uint64_t v76 = *(uint64_t*)(rsp - 0x1a0) * 2;
+            v77 = v76 + 2;
+            v78 = *(uint64_t*)(rsp - 0x1b8);
+            if (v77 >= 0x1000) {
+                v77 = v76 + 0x29;
+                uint64_t v79 = *(uint64_t*)(v78 - 8);
+                if (v78 - v79 - 8 > 0x1f) {
+                    _invoke_watson(0, 0, 0, 0, 0);
+                    __no_fallthrough(); /* inferred after call */
+                }
+                v78 = v79;
+            }
+            mi_free_size(v78, v77) /* arguments inferred */;
+        }
+        *(uint128_t*)(rsp - 0x1a8) = v28;
+        *(uint16_t*)(rsp - 0x1b8) = 0;
+        ZLog::Message::~Message(rsp - 0x190) /* arguments inferred */;
+        v80 = *(uint64_t*)(v2 + 0x80 /* 0x200 bytes */);
+        if ((int64_t)v80 >= 0) {
+            v81 = (uint16_t *)(rsp - 0xfe);
+            while (true) {
+                v81 = v81 - 1 /* 2 bytes */;
+                uint64_t v82 = (uint64_t)(((unsigned __int128)(uint64_t)0xcccccccccccccccd * (unsigned __int128)(uint64_t)(v80)) >> 64);
+                uint16_t v83 = (((uint64_t)(uint16_t)(v82 >> 3) & 0xffffffffffff0000) | (uint16_t)((v82 >> 3) << 2)) + (v82 >> 3);
+                *v81 = v80 - (uint16_t)(v83 + v83) + 0x30;
+                if ((v82 >> 3) == 0) break;
+                v80 = v82 >> 3;
+            }
+        } else {
+            v84 = 0 - v80;
+            v85 = (uint16_t *)(rsp - 0xfe);
+            while (true) {
+                uint16_t *v86 = v85 - 1 /* 2 bytes */;
+                uint64_t v87 = (uint64_t)(((unsigned __int128)(uint64_t)0xcccccccccccccccd * (unsigned __int128)(uint64_t)(v84)) >> 64);
+                uint16_t v88 = (((uint64_t)(uint16_t)(v87 >> 3) & 0xffffffffffff0000) | (uint16_t)((v87 >> 3) << 2)) + (v87 >> 3);
+                *v86 = v84 - (uint16_t)(v88 + v88) + 0x30;
+                if ((v87 >> 3) == 0) break;
+                v84 = v87 >> 3;
+                v85 = v86;
+            }
+            v81 = v85 - 2 /* 4 bytes */;
+            *v81 = 0x2d;
+        }
+        sub_14000c8c0(rsp - 0x180, v81, rsp - 0xfe, rsp + 8) /* arguments inferred */;
+        ZLog::Message::Message(rsp - 0x190, rsp - 0x180) /* arguments inferred */;
+        *(uint128_t*)(rsp - 0x1b8) = *(uint128_t*)(rsp - 0x1a8) = 0;
+        sub_14000f110(rsp - 0x1b8, L"hardwareCheckMs" /* 0x1402765f8 */, 0xf) /* arguments inferred */;
+        uint64_t v89 = ZLog::Message::operator_index(rsp - 0x158, rsp - 0x1b8) /* arguments inferred */;
+        ZLog::Message::operator_assign(v89, rsp - 0x190) /* arguments inferred */;
+        if (*(uint64_t*)(rsp - 0x1a0) > 7) {
+            uint64_t v90 = *(uint64_t*)(rsp - 0x1a0) * 2;
+            v91 = v90 + 2;
+            v92 = *(uint64_t*)(rsp - 0x1b8);
+            if (v91 >= 0x1000) {
+                v91 = v90 + 0x29;
+                uint64_t v93 = *(uint64_t*)(v92 - 8);
+                if (v92 - v93 - 8 > 0x1f) {
+                    _invoke_watson(0, 0, 0, 0, 0);
+                    __no_fallthrough(); /* inferred after call */
+                }
+                v92 = v93;
+            }
+            mi_free_size(v92, v91) /* arguments inferred */;
+        }
+        *(uint128_t*)(rsp - 0x1a8) = v28;
+        *(uint16_t*)(rsp - 0x1b8) = 0;
+        ZLog::Message::~Message(rsp - 0x190) /* arguments inferred */;
+        iQ::AppInterface::logger(v1, rsp - 0x190) /* arguments inferred */;
+        uint64_t v94 = *(uint64_t*)(rsp - 0x190);
+        if (v94 != 0) {
+            *(uint64_t*)(rsp + 8) = rsp - 0x1b8;
+            uint64_t v95 = ZLog::Message::Message(rsp - 0x1b8, rsp - 0x158) /* arguments inferred */;
+            *(uint128_t*)(rsp - 0x180) = 0;
+            *(uint64_t*)(rsp - 0x170) = *(uint64_t*)(rsp - 0x168) = 0;
+            sub_14000f110(rsp - 0x180, L"Hardware information" /* 0x140276618 */, 0x14) /* arguments inferred */;
+            iQ::iQLogger::logInfo(v94, rsp - 0x180, v95) /* arguments inferred */;
+        }
+        struct s_14002f230_3 *v96 = (struct s_14002f230_3 *)*(uint64_t*)(rsp - 0x188);
+        if (v96 != 0) {
+            uint32_t v97 = v96->field_8;
+            v96->field_8 = v97 - 1;
+            if (v97 == 1) {
+                ((uint64_t (*)())*(uint64_t*)(v96->field_0))(v96) /* arguments inferred */;
+                uint32_t v98 = v96->field_c;
+                v96->field_c = v98 - 1;
+                if (v98 == 1) ((uint64_t (*)())*(uint64_t*)(v96->field_0 + 8))(v96) /* arguments inferred */;
+            }
+        }
+        if (*(uint64_t*)(rsp - 0x130) > 7) {
+            uint64_t v99 = *(uint64_t*)(rsp - 0x130) * 2;
+            v100 = v99 + 2;
+            v101 = *(uint64_t*)(rsp - 0x148);
+            if (v100 >= 0x1000) {
+                v100 = v99 + 0x29;
+                uint64_t v102 = *(uint64_t*)(v101 - 8);
+                if (v101 - v102 - 8 > 0x1f) {
+                    _invoke_watson(0, 0, 0, 0, 0);
+                    __no_fallthrough(); /* inferred after call */
+                }
+                v101 = v102;
+            }
+            mi_free_size(v101, v100) /* arguments inferred */;
+        }
+        *(uint64_t*)(rsp - 0x138) = 0;
+        *(uint64_t*)(rsp - 0x130) = 7;
+        *(uint16_t*)(rsp - 0x148) = 0;
+        v8 = ZLog::Message::~Message(rsp - 0x158) /* arguments inferred */;
+        v9 = *(uint64_t*)(rsp - 0xf0);
+    }
+    if (*(uint8_t*)(rsp - 0x58) != 0) {
+        v8 = sub_140020e40(rsp - 0x78) /* arguments inferred */;
+        v9 = *(uint64_t*)(rsp - 0xf0);
+    }
+    if (v9 == 0) return v8;
+    uint64_t v103 = *(uint64_t*)(rsp - 0xe8);
+    if (v9 != v103) {
+        v104 = v9 + 8;
+        while (true) {
+            if (*(uint8_t*)(v104 + 0x20) != 0) sub_140020e40(v104) /* arguments inferred */;
+            if (v104 + 0x30 == v103) break;
+            v104 = v104 + 0x38;
+        }
+        v9 = *(uint64_t*)(rsp - 0xf0);
+    }
+    int64_t v105 = (uint64_t)(((__int128)(int64_t)0x4924924924924925 * (__int128)(int64_t)(*(uint64_t*)(rsp - 0xe0) - v9)) >> 64);
+    uint64_t v106 = (uint64_t)(v105 >> 4);
+    uint64_t v107 = (v106 + (v106 >> 0x3f)) * 0x38;
+    if (v107 >= 0x1000) {
+        v107 = v107 + 0x27;
+        uint64_t v108 = *(uint64_t*)(v9 - 8);
+        if (v9 - v108 - 8 > 0x1f) {
+            _invoke_watson(0, 0, 0, 0, 0);
+            __no_fallthrough(); /* inferred after call */
+        }
+        v9 = v108;
+    }
+    return mi_free_size(v9, v107) /* arguments inferred */;
+}

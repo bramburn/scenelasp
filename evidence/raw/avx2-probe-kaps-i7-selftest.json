@@ -1,0 +1,300 @@
+{
+ "probe": "probe_avx2_windows.py",
+ "version": 1,
+ "mode": "read-only+exec-test",
+ "host": "Kaps_i7",
+ "os": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "major": 10,
+  "minor": 0,
+  "build": 26300,
+  "product_type": 1,
+  "suite_mask": 256,
+  "csd": "",
+  "python_bits": 64,
+  "python": "3.15.3",
+  "processor_identifier_env": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "number_of_processors_env": "12"
+ },
+ "cpu_registry": {
+  "ProcessorNameString": "AMD Ryzen 5 PRO 5650U with Radeon Graphics     ",
+  "Identifier": "AMD64 Family 25 Model 80 Stepping 0",
+  "VendorIdentifier": "AuthenticAMD",
+  "~MHz": 2296,
+  "FeatureSet": 943406591,
+  "Platform Specific Field 1": 0
+ },
+ "virtualization_hints": {
+  "hypervisor_launch_type": 3,
+  "vmms_start": null,
+  "vbs_enable": 1,
+  "hvci_enabled": 1,
+  "credential_guard_running": null,
+  "_note": "hvhost Start: 0=boot 1=system 2=auto 3=demand 4=disabled; None = key/value absent"
+ },
+ "is_processor_feature_present": {
+  "0": false,
+  "1": false,
+  "2": true,
+  "3": true,
+  "4": false,
+  "5": false,
+  "6": true,
+  "7": false,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": false,
+  "12": true,
+  "13": true,
+  "14": true,
+  "15": false,
+  "16": false,
+  "17": true,
+  "18": false,
+  "19": false,
+  "20": false,
+  "21": true,
+  "22": true,
+  "23": true,
+  "24": false,
+  "25": false,
+  "26": false,
+  "27": false,
+  "28": true,
+  "29": false,
+  "30": false,
+  "31": false,
+  "32": true,
+  "33": true,
+  "34": false,
+  "35": true,
+  "36": true,
+  "37": true,
+  "38": true,
+  "39": true,
+  "40": true,
+  "41": false,
+  "42": true,
+  "43": false,
+  "44": false,
+  "45": false,
+  "46": false,
+  "47": false,
+  "48": false,
+  "49": false,
+  "50": false,
+  "51": false,
+  "52": false,
+  "53": false,
+  "54": false,
+  "55": false,
+  "56": false,
+  "57": false,
+  "58": false,
+  "59": false,
+  "60": true,
+  "61": false,
+  "62": false,
+  "63": false
+ },
+ "key_features": {
+  "17:PF_XSAVE_ENABLED": true,
+  "36:PF_SSSE3_INSTRUCTIONS_AVAILABLE": true,
+  "37:PF_SSE4_1_INSTRUCTIONS_AVAILABLE": true,
+  "38:PF_SSE4_2_INSTRUCTIONS_AVAILABLE": true,
+  "39:PF_AVX_INSTRUCTIONS_AVAILABLE": true,
+  "40:PF_AVX2_INSTRUCTIONS_AVAILABLE": true,
+  "41:PF_AVX512F_INSTRUCTIONS_AVAILABLE": false
+ },
+ "kuser_shared_data": {
+  "address": "0x7ffe0000",
+  "processor_features_offset": "0x274",
+  "available": true,
+  "processor_features_bytes": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "processor_features_hex": "00000101000001000101010001010100000100000001010100000000010000000101000101010101010001000000000000000000000000000000000001000000",
+  "nt_build_number": 26300,
+  "native_processor_architecture": 9
+ },
+ "exec_test": {
+  "available": true,
+  "command": [
+   "C:\\Users\\nitr0\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+   "C:\\dev\\scenelasp\\tools\\probe_avx2_windows.py",
+   "--_child"
+  ],
+  "steps": [
+   {
+    "step": "child_start",
+    "pid": 22416
+   },
+   {
+    "step": "cpuid_leaf0:before"
+   },
+   {
+    "step": "cpuid_leaf0",
+    "ok": true,
+    "result": 0
+   },
+   {
+    "step": "cpuid0",
+    "max_leaf": 13,
+    "vendor": "AuthenticAMD"
+   },
+   {
+    "step": "cpuid_leaf1:before"
+   },
+   {
+    "step": "cpuid_leaf1",
+    "ok": true,
+    "result": 0
+   },
+   {
+    "step": "cpuid1",
+    "eax": "0xa50f00",
+    "ecx": "0xfed8320b",
+    "edx": "0x178bfbff",
+    "hw_xsave": true,
+    "hw_osxsave": true,
+    "hw_avx": true,
+    "hw_fma": true,
+    "hypervisor_present": true
+   },
+   {
+    "step": "cpuid_leaf7:before"
+   },
+   {
+    "step": "cpuid_leaf7",
+    "ok": true,
+    "result": 0
+   },
+   {
+    "step": "cpuid7",
+    "ebx": "0x219c97a9",
+    "ecx": "0x400684",
+    "hw_avx2": true,
+    "hw_bmi1": true,
+    "hw_bmi2": true,
+    "hw_avx512f": false
+   },
+   {
+    "step": "xgetbv:before"
+   },
+   {
+    "step": "xgetbv",
+    "ok": true,
+    "result": 7
+   },
+   {
+    "step": "xcr0",
+    "value": "0x7",
+    "x87": true,
+    "sse": true,
+    "ymm": true,
+    "avx512_opmask": false,
+    "avx512_zmm_hi256": false,
+    "avx512_hi16_zmm": false,
+    "avx_usable_per_os": true
+   },
+   {
+    "step": "avx2_execute:before"
+   },
+   {
+    "step": "avx2_execute",
+    "ok": true,
+    "result": 0
+   },
+   {
+    "step": "avx2_execute_verified",
+    "ok": true
+   },
+   {
+    "step": "child_done",
+    "ok": true
+   }
+  ],
+  "child_exit_code": 0,
+  "child_exit_code_hex": "0x0",
+  "child_crashed": false,
+  "avx2_executed_ok": true
+ },
+ "verdict": [
+  "OS says PF_AVX2_INSTRUCTIONS_AVAILABLE(40) = True  <- this single value decides SCENE's popup.",
+  "OS says PF_XSAVE_ENABLED(17) = True, PF_AVX(39) = True, PF_SSSE3(36) = True, PF_SSE4_1(37) = True, PF_SSE4_2(38) = True, PF_AVX512F(41) = False",
+  "NOTE: 36 is PF_SSSE3, not PF_XSAVE_ENABLED (which is 17). Earlier notes that labelled 36 as XSAVE were mis-numbered.",
+  "KUSER_SHARED_DATA feature bytes agree with the API: True",
+  "Zero-valued feature indices: [0, 1, 4, 5, 7, 11, 15, 16, 18, 19, 20, 24, 25, 26, 27, 29, 30, 31, 34, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63]",
+  "Zero within 36..42: [41]",
+  "PF_SECOND_LEVEL_ADDRESS_TRANSLATION(20)=False, PF_VIRT_FIRMWARE_ENABLED(21)=True. These are capability/firmware indications and do NOT by themselves prove a hypervisor is running; use CPUID leaf 1 ECX bit 31 (--exec-test) for that.",
+  "Virtualization configured: {'hypervisor_launch_type': 3, 'vmms_start': None, 'vbs_enable': 1, 'hvci_enabled': 1, 'credential_guard_running': None}",
+  "CPUID: hw_xsave=True hw_osxsave=True hw_avx=True hw_avx2=True hw_avx512f=False hypervisor=True",
+  "XGETBV XCR0=0x7 (x87=True sse=True ymm=True) -> OS-managed AVX state: True",
+  "RESULT: an actual AVX2 instruction (vpermd ymm) EXECUTED SUCCESSFULLY and the OS flag agrees (True). This machine is consistent and would NOT show SCENE's AVX2 popup - use it as the known-good reference, and run the same probe on the failing host."
+ ]
+}

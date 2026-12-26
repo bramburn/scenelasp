@@ -1,0 +1,44 @@
+# Provenance: console output pasted by the user from NEWSRV01 (Windows Server
+# 2019, 10.0.17763, ProductType=3). Captured 2026-12-23 in the analysis session.
+# Command run on NEWSRV01: `uv run .\probe_avx2_windows.py`
+# (probe copied from C:\dev\scenelasp\tools\probe_avx2_windows.py, read-only mode;
+#  no --exec-test yet). This is user-reported output from a different host, not
+# a tool observation on the analysis host Kaps_i7.
+------------------------------------------------------------------------
+========================================================================
+AVX2 / OS processor-feature probe (mode: read-only)
+========================================================================
+Host : NEWSRV01
+OS : 10.0 build 17763 (ProductType=3)
+Python : 3.15.3 (64-bit)
+CPU (registry): Intel(R) Xeon(R) Gold 6140 CPU @ 2.30GHz
+PROCESSOR_IDENTIFIER: Intel64 Family 6 Model 85 Stepping 4, GenuineIntel
+------------------------------------------------------------------------
+IsProcessorFeaturePresent - key indices:
+ 17 PF_XSAVE_ENABLED True
+ 36 PF_SSSE3_INSTRUCTIONS_AVAILABLE False
+ 37 PF_SSE4_1_INSTRUCTIONS_AVAILABLE False
+ 38 PF_SSE4_2_INSTRUCTIONS_AVAILABLE False
+ 39 PF_AVX_INSTRUCTIONS_AVAILABLE False
+ 40 PF_AVX2_INSTRUCTIONS_AVAILABLE False
+ 41 PF_AVX512F_INSTRUCTIONS_AVAILABLE False
+------------------------------------------------------------------------
+KUSER_SHARED_DATA ProcessorFeatures[64] @ 0x7FFE0274:
+ [ 0..15] 0 0 1 1 0 0 1 0 1 1 1 0 1 1 1 0
+ [16..31] 0 1 0 0 1 1 1 1 0 0 0 0 1 0 0 0
+ [32..47] 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ [48..63] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+------------------------------------------------------------------------
+* OS says PF_AVX2_INSTRUCTIONS_AVAILABLE(40) = False <- this single value decides SCENE's popup.
+* OS says PF_XSAVE_ENABLED(17) = True, PF_AVX(39) = False, PF_SSSE3(36) = False, PF_SSE4_1(37) = False, PF_SSE4_2(38) = False, PF_AVX512F(41) = False
+* NOTE: 36 is PF_SSSE3, not PF_XSAVE_ENABLED (which is 17). Earlier notes that labelled 36 as XSAVE were mis-numbered.
+* KUSER_SHARED_DATA feature bytes agree with the API: True
+* Zero-valued feature indices: [0, 1, 4, 5, 7, 11, 15, 16, 18, 19, 24, 25, 26, 27, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+* The whole modern block 36..41 (SSSE3/SSE4.1/SSE4.2/AVX/AVX2/AVX512F) is zero while older bits are set - that pattern is an OS feature-initialisation problem, not missing silicon.
+* Re-run with --exec-test to compare CPUID/XGETBV against the OS flag and to prove whether AVX2 really executes (isolated child process; this parent survives a crash).
+========================================================================
+
+# NOTE: this run used probe revision 1 (before the virtualization-hints and
+# 36..42 block wording were added). The byte array above is authoritative:
+# index 42 (PF_ERMS_AVAILABLE) is also 0, and indices 20 (SLAT) and 21
+# (VIRT_FIRMWARE) are 1.

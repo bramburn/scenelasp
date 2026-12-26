@@ -1,0 +1,5 @@
+// assumes: microsoft_x64 at 1 call with inferred arguments
+uint64_t sub_180412e80() {
+    uint64_t v1 = IsProcessorFeaturePresent(0x28);
+    return (v1 & 0xffffffffffffff00) | ((uint32_t)v1 != 0);
+}

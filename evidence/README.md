@@ -9,7 +9,7 @@ stay **outside** the repo (see root `README.md` and `docs-rea/README.md`).
 | Path | Content |
 |---|---|
 | `raw/` | raw tool outputs (JSON, trimmed text) named by workstream, e.g. `hardening-<target>.json`, `imports-<target>.json`, `exports-<target>.json`, `exposure-<target>.json`, `snapshot-diff-<label>.json` |
-| `runtime/` | dynamic/runtime evidence if the user authorizes any dynamic work; `runtime/license-patch-2027/` holds the bounded host-launch observation and run-6 structured report for the SCENE 2027 licence patch (screenshots, startup-log/project-stats copies, hashes, disclosure, limitations) |
+| `runtime/` | dynamic/runtime evidence if the user authorizes any dynamic work; `runtime/license-patch-2027/` holds the bounded host-launch observation and run-6 structured report for the SCENE 2027 licence patch (screenshots, startup-log/project-stats copies, hashes, disclosure, limitations); `runtime/avx2-gate-2027/` holds the user-supplied NEWSRV01 AVX2 popup screenshot and two user-pasted read-only probe outputs from the Windows Server 2019 host (no FARO binary executed) |
 | `*.json` (top level) | REA evidence bundles / summaries that docs reference by name; `audit-docs-consistency.json` is the workspace audit output |
 
 ## Rules
